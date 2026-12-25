@@ -1,0 +1,123 @@
+.sidebar { overflow-y: auto; }
+.sidebar .brand { margin-bottom: 1.35rem; }
+.guild-navigation { margin-bottom: 1rem; }
+.guild-navigation + nav { border-top: 1px solid var(--brass); padding-top: .8rem; }
+#guild-view { max-width: 68rem; }
+#guild-view label { display: grid; gap: .3rem; }
+#guild-view textarea { width: 100%; resize: vertical; }
+#guild-view details > summary { cursor: pointer; color: var(--gold); }
+#guild-view details > :not(summary) { margin-top: .45rem; }
+#guild-view p, #guild-view summary { overflow-wrap: anywhere; }
+#guild-view form { display: grid; gap: .78rem; }
+#guild-view form > button { justify-self: start; }
+#guild-view .error { margin-bottom: .7rem; }
+#guild-feedback:not(:empty) { margin-bottom: .7rem; }
+
+.guild-board > label { max-width: 25rem; }
+#guild-view .guild-project-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: .85rem 0;
+}
+.guild-project-form label { flex: 1 1 15rem; max-width: 25rem; }
+.guild-projects, #guild-history-jobs { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.guild-projects > li, #guild-history-jobs > li {
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: #1a1711;
+}
+.guild-projects > li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; overflow-wrap: anywhere; }
+.guild-room { display: grid; grid-template-columns: minmax(16rem, .95fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
+.guild-role { grid-column: 1; grid-row: 1; }
+.guild-dispatch { grid-column: 2; grid-row: 1; }
+.guild-dispatch, .guild-role { min-width: 0; }
+#guild-chat { width: min(100%, 48rem); margin: 0 auto; overflow-wrap: anywhere; }
+#guild-chat .chat-manager { padding-block: .5rem; border-bottom: 1px solid #be945969; }
+#guild-chat .chat-manager-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+#guild-chat .chat-manager-bar strong { flex: 1; min-width: 7rem; overflow-wrap: anywhere; }
+#guild-chat-list-panel { padding: .75rem 0; }
+#guild-chat-list-panel input[type="search"] { width: 100%; margin-bottom: .5rem; }
+.chat-thread-list { list-style: none; padding: 0; max-height: 34vh; overflow-y: auto; }
+.chat-thread-list button { text-align: left; width: 100%; margin-bottom: .25rem; overflow-wrap: anywhere; }
+.chat-thread-list [aria-current="true"] { border-color: var(--gold); }
+#guild-chat-more { margin-block: .75rem; }
+#guild-chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .7rem;
+  align-items: center;
+  padding-block: .5rem 1.1rem;
+}
+#guild-work #guild-chat-form #guild-chat-model { grid-area: 2 / 1; width: min(100%, 19rem); min-width: 0; }
+#guild-work #guild-chat-form #guild-chat-input {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 7rem;
+  max-height: 32vh;
+  padding: .9rem 1rem;
+  line-height: 1.7;
+  resize: vertical;
+  border-radius: .7rem;
+}
+#guild-chat-form .chat-compose {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  border: 1px solid #be945978;
+  border-radius: .8rem;
+  background: #bd90440d;
+}
+#guild-chat-form .chat-compose:focus-within, #guild-chat-form.dragging .chat-compose { outline: 2px solid var(--gold); }
+#guild-chat .chat-files { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .4rem .6rem; font-size: .85rem; }
+#guild-chat .chat-files button { min-height: 2rem; padding: .25rem .6rem; font-size: .85rem; }
+#guild-chat-name { flex: 1; min-width: 5rem; }
+#guild-chat-scope { font-size: .82rem; margin: -.45rem 0 1rem; }
+#guild-chat-consent { border: 1px solid var(--gold); border-radius: .6rem; padding: .75rem; }
+#guild-chat pre, .desk-artifacts pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28vh; overflow: auto; padding: .7rem; background: #bd90441f; }
+#guild-chat-replies .chat-answer > * { margin: .35rem 0; }
+#guild-chat-replies .chat-answer code { background: #bd904424; padding-inline: .2rem; }
+#guild-chat-replies .chat-answer ul, #guild-chat-replies .chat-answer ol { padding-left: 1.4rem; white-space: normal; }
+#guild-chat-replies .chat-answer h4 { font-size: 1.13rem; }
+#guild-chat-replies .chat-answer table { border-collapse: collapse; display: block; overflow-x: auto; white-space: normal; }
+#guild-chat-replies .chat-answer :is(td, th) { border: 1px solid #be945978; padding: .3rem .6rem; }
+#guild-chat-send { grid-area: 2 / 2; min-width: 5rem; min-height: 2.6rem; }
+#guild-chat-status { margin: .3rem 0 1rem; }
+#guild-chat-replies article { padding: 1.1rem 0; border-top: 1px solid #be945969; }
+#guild-chat-replies h3 { margin: 1rem 0 .5rem; font-size: .94rem; color: var(--gold); }
+#guild-chat-replies .chat-question {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 0 0 auto;
+  padding: .6rem .95rem;
+  white-space: pre-wrap;
+  background: #bd904427;
+  border-radius: 1.05rem 1.05rem .2rem 1.05rem;
+}
+#guild-chat-replies .chat-answer { white-space: pre-wrap; line-height: 1.8; }
+#guild-chat-replies [data-state="running"] .chat-answer::after { content: '▍'; color: var(--gold); }
+.desk-artifacts:not(:empty) { display: grid; gap: .6rem; margin-top: .85rem; overflow-wrap: anywhere; }
+#guild-room:has(> .guild-dispatch[hidden]) .guild-role { grid-column: 1 / -1; }
+.desk-artifacts img { display: block; max-width: 100%; max-height: 22rem; object-fit: contain; }
+.desk-artifacts a { color: inherit; text-decoration: underline; }
+.guild-role > p, .guild-dispatch > p { margin: .75rem 0; }
+.guild-flow, .guild-history, .guild-meeting { grid-column: 1 / -1; }
+.guild-flow ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem 1.3rem; padding-inline-start: 1.25rem; }
+.guild-person { display: flex; align-items: center; gap: .8rem; }
+.guild-person .scene-avatar { width: 4.25rem; height: 4.25rem; flex-basis: 4.25rem; }
+.guild-person h2 { color: var(--gold); }
+.guild-form-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.guild-history-controls { display: flex; align-items: end; gap: .65rem; flex-wrap: wrap; margin-bottom: .7rem; }
+#guild-skills { display: grid; gap: .3rem; max-height: 15rem; overflow-y: auto; }
+#guild-skills label { grid-template-columns: auto 1fr; align-items: baseline; }
+#guild-reception-settings label { display: flex; align-items: center; gap: .45rem; }
+
+@media (max-width: 1000px) {
+  .guild-room { grid-template-columns: minmax(0, 1fr); }
+  .guild-role, .guild-dispatch { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 480px) {
+  .guild-form-columns { grid-template-columns: minmax(0, 1fr); }
+}

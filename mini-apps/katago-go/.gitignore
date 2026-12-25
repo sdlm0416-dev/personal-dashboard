@@ -1,0 +1,8 @@
+/data/*.json
+/data/*.tmp
+/runtime/windows/*
+/runtime/linux/*
+/runtime/models/*
+/node_modules/
+/data/
+!/examples/sample.sgf

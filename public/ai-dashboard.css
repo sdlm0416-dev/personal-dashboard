@@ -1,0 +1,201 @@
+  #ai-dashboard { container-type: inline-size; }
+  #pd-ai-forge {
+    --forge-art: url("/forge-background.jpg");
+    --vellum: url("/forge-parchment.png");
+    --scroll-slice: 80 70 72 70;
+    --ink: #35200f; --soft-ink: #563715; --cream: #fff1ca;
+    --serif: "Noto Serif TC", "PMingLiU", "Microsoft JhengHei", serif;
+    position: relative; isolation: isolate; color-scheme: light; color: var(--cream);
+    font: 14px/1.45 system-ui, "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(0deg, #140d0bd9, transparent 45%), var(--forge-art) center top/cover no-repeat, #291c17;
+    border: solid transparent; border-width: 29px 13px;
+    border-image: var(--vellum) var(--scroll-slice) stretch;
+    background-clip: padding-box;
+  }
+  #pd-ai-forge *, #pd-ai-forge *::before, #pd-ai-forge *::after { box-sizing: border-box; }
+  #pd-ai-forge [hidden] { display: none !important; }
+  #pd-ai-forge :is(h1,h2,h3,p) { margin: 0; }
+  #pd-ai-forge :is(h1,h2,h3) { font-family: var(--serif); }
+  #pd-ai-forge h1 { font-size: clamp(24px, 4vw, 37px); letter-spacing: .07em; color: #ffe6af; }
+  #pd-ai-forge h2 { font-size: 20px; }
+  #pd-ai-forge h3 { font-size: 15px; }
+  #pd-ai-forge .forge-heading {
+    display: flex; flex-wrap: wrap; gap: 7px 13px; align-items: center;
+    min-width: 0; padding: 10px clamp(12px, 2vw, 22px);
+    background: linear-gradient(90deg,#25130de8,#3b2318d9 55%,#211610de);
+    border-bottom: 5px solid transparent; border-image: var(--vellum) var(--scroll-slice) stretch;
+    background-clip: padding-box; text-shadow: 0 2px #321710;
+  }
+  #pd-ai-forge .forge-brand { color: #ead1a1; font-size: 13px; }
+  #pd-ai-forge #agent-cockpit { display: grid; gap: 10px; padding: 0 12px 14px; }
+  #pd-ai-forge #agent-cockpit a { color: #ffdf9d; }
+  #pd-ai-forge .agent-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 8px;
+  }
+  #pd-ai-forge .agent-card, #pd-ai-forge .agent-settings { padding: 10px; }
+  #pd-ai-forge .agent-role-picker { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  #pd-ai-forge .agent-usage-table { overflow-x: auto; }
+  #pd-ai-forge .agent-usage-table table { width: 100%; }
+  #pd-ai-forge .agent-usage-table :is(th, td) { padding: 5px; text-align: start; }
+  #pd-ai-forge .agent-catalog-list { list-style: none; padding: 0; display: grid; gap: 6px; }
+  #pd-ai-forge .agent-catalog-list li, #pd-ai-forge .agent-custom-detail article { padding: 8px; overflow-wrap: anywhere; }
+  #pd-ai-forge .agent-custom-detail :is(h3, p) { margin: 6px 0; }
+  #pd-ai-forge .agent-card p { margin: 5px 0; }
+  #pd-ai-forge .agent-skills { display: grid; gap: 6px; }
+  #pd-ai-forge .agent-skills label { display: flex; align-items: baseline; gap: 6px; }
+  #pd-ai-forge .agent-skills input[type="checkbox"] { width: auto; }
+  #pd-ai-forge .agent-settings textarea { width: 100%; resize: vertical; }
+  #pd-ai-forge .forge-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(238px, 29%, 295px);
+    align-items: start; gap: clamp(10px, 1.5vw, 17px); padding: clamp(10px, 1.7vw, 18px);
+  }
+  #pd-ai-forge .forge-table { min-width: 0; }
+  #pd-ai-forge .forge-scene { height: clamp(195px, 30vw, 306px); }
+  #pd-ai-forge .forge-work { padding: 9px; }
+  #pd-ai-forge .forge-work-heading, #pd-ai-forge .ai-heading, #pd-ai-forge .ai-actions, #pd-ai-forge .ai-quota-row {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 8px;
+  }
+  #pd-ai-forge .forge-work-heading { margin-bottom: 8px; }
+  #pd-ai-forge [data-task-scope] { color: var(--soft-ink); font-size: 12px; }
+  #pd-ai-forge .forge-lanes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; align-items: start; }
+  #pd-ai-forge :is(.forge-work, .forge-paper, .forge-ledger, .ai-form, .forge-slots) {
+    color: var(--ink);
+    border: 8px solid transparent;
+    border-image: var(--vellum) var(--scroll-slice) fill stretch;
+  }
+  #pd-ai-forge .forge-ledger { padding: 9px 10px; min-width: 0; border-width: 21px 10px; }
+  #pd-ai-forge .forge-work { border-width: 19px 10px; }
+  #pd-ai-forge [data-agent-usage] .ai-account { padding-top: 10px; margin-top: 10px; border-top: 3px double #986334; }
+  #pd-ai-forge .forge-lane { min-width: 0; }
+  #pd-ai-forge .forge-lane h3 { color: var(--ink); padding: 5px 4px; border-bottom: 1px solid #986334; }
+  #pd-ai-forge .forge-lane h3 span { float: right; color: var(--soft-ink); }
+  #pd-ai-forge .forge-lane ul { display: grid; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
+  #pd-ai-forge .forge-task { min-width: 0; display: grid; gap: 3px; padding: 5px; }
+  #pd-ai-forge .forge-task strong { overflow-wrap: anywhere; }
+  #pd-ai-forge .forge-task small, #pd-ai-forge .ai-muted { color: var(--soft-ink); font-size: 12px; }
+  #pd-ai-forge .forge-task small { display: block; overflow-wrap: anywhere; }
+  #pd-ai-forge .forge-task .forge-signal { color: #713b17; }
+  #pd-ai-forge .forge-task a { color: #5b3215; font-size: 12px; text-decoration: underline; }
+  #pd-ai-forge .forge-task .forge-edit-task { justify-self: start; font-size: 12px; }
+  #pd-ai-forge .forge-handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+  #pd-ai-forge .forge-handoff button { font-size: 12px; }
+  #pd-ai-forge .forge-handoff :is(small, input) { width: 100%; min-width: 0; }
+  #pd-ai-forge .forge-handoff small:empty { position: absolute; }
+  #pd-ai-forge .forge-error { margin: 8px 12px; padding: 8px; background: #722d1f; color: #fff5dd; overflow-wrap: anywhere; }
+  #pd-ai-forge .forge-empty { font-size: 12px; color: var(--soft-ink); padding: 7px 4px; }
+  #pd-ai-forge :is(button, select, input:not([type=checkbox])) {
+    font: inherit; min-height: 32px; padding: 4px 7px; max-width: 100%;
+    border: 3px solid transparent; border-image: var(--vellum) var(--scroll-slice) stretch;
+    background: #fff0c7 padding-box; color: var(--ink);
+  }
+  #pd-ai-forge button:hover, #pd-ai-forge summary:hover { filter: brightness(1.08); }
+  #pd-ai-forge :focus-visible { outline: 2px solid #5b3f22; outline-offset: 2px; }
+  #pd-ai-forge .forge-toolbar :focus-visible { outline-color: #ffe9a0; }
+  #pd-ai-forge :is(.forge-paper-button,.ai-primary) { background: #f6d599; color: #3b210c; font-weight: 700; }
+  #pd-ai-forge .forge-task select { justify-self: start; font-size: 12px; width: 100%; }
+  #pd-ai-forge .forge-task select[data-state=review] { background: #f7cc86; }
+  #pd-ai-forge .forge-task select[data-state=done] { background: #e1e6b2; }
+  #pd-ai-forge .ai-scope { margin: 3px 0 7px; }
+  #pd-ai-forge [data-sync-toggle] { margin-top: 5px; }
+  #pd-ai-forge .ai-usage + .ai-usage { margin-top: 9px; }
+  #pd-ai-forge .ai-token-total strong { font-size: 23px; font-variant-numeric: tabular-nums; }
+  #pd-ai-forge .ai-quota-row { font-size: 12px; margin-top: 4px; }
+  #pd-ai-forge .ai-usage progress { display: block; width: 100%; height: 6px; margin: 2px 0; accent-color: #835224; }
+  #pd-ai-forge details { margin-top: 4px; }
+  #pd-ai-forge summary { font-size: 12px; width: fit-content; color: #67411c; text-decoration: underline; text-underline-offset: 2px; }
+  #pd-ai-forge table {
+    font-size: 12px; width: 100%; border-collapse: separate; border-spacing: 0;
+    border: 5px solid transparent; border-image: var(--vellum) var(--scroll-slice) fill stretch;
+    font-variant-numeric: tabular-nums; margin-top: 3px;
+  }
+  #pd-ai-forge :is(th,td) { padding: 3px 1px; border-bottom: 1px solid #b08955; text-align: right; }
+  #pd-ai-forge :is(th,td):first-child { text-align: left; }
+  #pd-ai-forge .forge-rate-history { max-height: 16rem; overflow: auto; padding: 0 0 0 1.35rem; margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+  #pd-ai-forge .forge-rate-history li { padding: 4px 1px; border-bottom: 1px solid #b08955; }
+  #pd-ai-forge [data-token-time], #pd-ai-forge [data-rate-time] { margin-top: 3px; }
+  #pd-ai-forge .ai-projects { display: grid; gap: 3px; margin-top: 5px; }
+  #pd-ai-forge .ai-projects button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; border-image-slice: var(--scroll-slice) fill; background: transparent; text-align: left; overflow-wrap: anywhere; }
+  #pd-ai-forge .ai-projects button[aria-pressed=true] { border-image-slice: var(--scroll-slice); background: #82491f padding-box; color: #fff5de; font-weight: 700; }
+  #pd-ai-forge .ai-projects button[aria-pressed=true] .ai-muted { color: #fff5de; }
+  #pd-ai-forge .ai-edit-project { margin-top: 5px; }
+  #pd-ai-forge .ai-form { padding: 7px; display: grid; gap: 5px; margin: 5px 0; }
+  #pd-ai-forge .ai-form label, #pd-ai-forge .forge-picker label { min-width: 0; display: grid; gap: 2px; font-size: 12px; }
+  #pd-ai-forge .ai-form-fields, #pd-ai-forge .forge-custom { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  #pd-ai-forge .ai-form label :is(select,input), #pd-ai-forge .forge-picker label :is(select,input:not([type=checkbox])) { width: 100%; min-width: 0; }
+  #pd-ai-forge .ai-actions { justify-content: flex-start; }
+  #pd-ai-forge .forge-tools { padding: 0 12px 10px; display: grid; justify-items: center; gap: 7px; }
+  #pd-ai-forge .forge-toolbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 100%; }
+  #pd-ai-forge .forge-slots {
+    display: grid; grid-template-columns: repeat(7,minmax(0,70px)); gap: 3px; padding: 2px;
+    border-width: 12px 8px;
+  }
+  #pd-ai-forge .forge-slot { position: relative; min-width: 0; }
+  #pd-ai-forge .forge-slot .forge-item {
+    display: grid; justify-items: center; align-content: center; min-height: 60px; width: 100%; gap: 3px; padding: 4px 2px;
+    color: #fff1ca; background: linear-gradient(145deg,#574331,#30241c 75%) padding-box; border-radius: 0;
+    border: 4px solid transparent; border-image: var(--vellum) var(--scroll-slice) stretch;
+    box-shadow: inset 2px 2px #261a12; text-align: center; text-decoration: none;
+  }
+  #pd-ai-forge .forge-slot .forge-item:disabled { opacity: .7; }
+  #pd-ai-forge .forge-slot .forge-item:is([aria-expanded=true], :hover:not(:disabled)) {
+    box-shadow: inset 0 0 0 2px #ffe5a7;
+  }
+  #pd-ai-forge .forge-glyph {
+    display: grid; place-items: center; width: 25px; height: 25px; background: #483324;
+    font: 700 17px/1 ui-monospace, monospace; color: #fbe2a4; box-shadow: inset 2px 2px #ffffff20, inset -2px -2px #0004;
+  }
+  #pd-ai-forge [data-art=chatgpt] .forge-glyph { background: #264734; color: #c8fedc; }
+  #pd-ai-forge [data-art=codex] .forge-glyph { background: #4c386d; color: #f0e1ff; }
+  #pd-ai-forge [data-art=claude] .forge-glyph { background: #723c2a; color: #ffd2a7; }
+  #pd-ai-forge [data-art=notion] .forge-glyph { background: #f1dfbd; color: #39271d; }
+  #pd-ai-forge [data-art=drive] .forge-glyph { background: #305467; color: #ccf2e1; }
+  #pd-ai-forge .forge-item-name { font-size: 11px; line-height: 1.1; overflow-wrap: anywhere; }
+  #pd-ai-forge .forge-slot .forge-remove {
+    position: absolute; right: 0; top: 0; z-index: 1; padding: 0; width: 21px; height: 21px; min-height: 0;
+    color: #fff1da; background: #792c20 padding-box; border-width: 2px; line-height: 1;
+  }
+  #pd-ai-forge .forge-toolbar .forge-toggle {
+    min-width: 45px; min-height: 45px; padding: 0; font: 700 24px/1 system-ui, sans-serif;
+    background: transparent; color: #412913; border-width: 6px; border-image-slice: var(--scroll-slice) fill;
+  }
+  #pd-ai-forge .forge-picker { padding: 9px; display: grid; gap: 5px; width: min(100%, 410px); }
+  #pd-ai-forge .forge-announcement {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  #pd-ai-forge .ai-conversation-index { margin-block: 0.9rem; padding: .65rem .9rem; overflow-wrap: anywhere; }
+  #pd-ai-forge .ai-conversation-index summary { font-size: 1rem; font-weight: 700; cursor: pointer; }
+  #pd-ai-forge .ai-index-body, #pd-ai-forge [data-index-preview] { display: grid; gap: .55rem; min-width: 0; }
+  #pd-ai-forge .ai-index-body { margin-top: .6rem; }
+  #pd-ai-forge [data-index-preview] { padding-block: .65rem; border-block: 1px solid #79543b80; }
+  #pd-ai-forge .ai-index-fields { display: flex; flex-wrap: wrap; gap: .55rem; }
+  #pd-ai-forge .ai-index-fields > label { flex: 1 1 13rem; min-width: 0; }
+  #pd-ai-forge .ai-index-body label { display: grid; gap: .25rem; font-size: .9rem; }
+  #pd-ai-forge .ai-index-body input:not([type=checkbox]) { width: 100%; min-width: 0; }
+  #pd-ai-forge .ai-index-list { list-style: none; margin: 0; padding: 0; }
+  #pd-ai-forge .ai-index-list > li { border-bottom: 1px solid #79543b55; padding-block: .4rem; }
+  #pd-ai-forge .ai-index-list > li > label { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  #pd-ai-forge .ai-index-list > li > label > span:last-child { grid-column: 2; }
+  #pd-ai-forge .ai-index-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+  #pd-ai-forge .ai-index-entry select { max-width: 100%; }
+  @container (max-width: 700px) {
+    #pd-ai-forge { background-size: auto, auto 575px; background-position: center top, 20% top; background-repeat: no-repeat; }
+    #pd-ai-forge .forge-layout { grid-template-columns: minmax(0,1fr); }
+    #pd-ai-forge .forge-scene { height: 255px; }
+  }
+  @container (max-width: 500px) {
+    #pd-ai-forge { border-width: 18px 8px; }
+    #pd-ai-forge .forge-lanes { grid-template-columns: minmax(0,1fr); }
+    #pd-ai-forge .forge-slots { grid-template-columns: repeat(4,minmax(0,70px)); }
+    #pd-ai-forge .forge-toolbar { flex-wrap: nowrap; }
+    #pd-ai-forge .forge-slot .forge-item { min-height: 56px; }
+    #pd-ai-forge .forge-scene { height: 195px; }
+    #pd-ai-forge :is(.ai-form-fields,.forge-custom) { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (pointer: coarse) {
+    #pd-ai-forge :is(button,select,input:not([type=checkbox])) { min-height: 44px; }
+    #pd-ai-forge summary { min-height: 44px; padding-block: 10px; }
+    #pd-ai-forge .forge-handoff a { display: inline-grid; align-items: center; min-height: 44px; }
+    #pd-ai-forge .forge-slot .forge-remove { min-height: 0; width: 28px; height: 28px; }
+  }

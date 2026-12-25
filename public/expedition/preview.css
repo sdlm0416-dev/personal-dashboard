@@ -1,0 +1,104 @@
+:root {
+  --parchment-bg: #f3e3c3;
+  --parchment-border: #8c6239;
+  --ink: #3b2614;
+  --accent: #7a2e1d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #2b1d12;
+  font-family: "Noto Serif TC", "Georgia", serif;
+  color: var(--ink);
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 780px;
+  background: radial-gradient(circle at 50% 30%, #f9edd4 0%, #e6cea0 75%, #cfa871 100%);
+  border: 3px solid var(--parchment-border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 35px rgba(100, 62, 25, 0.35);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(90, 56, 28, 0.3);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.controls label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.controls input[type="number"] {
+  width: 72px;
+  padding: 6px 8px;
+  border: 1px solid var(--parchment-border);
+  border-radius: 6px;
+  background: #fbf3e2;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+button {
+  padding: 7px 16px;
+  border: 1px solid #4a2315;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #f9edd4;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+button:hover { opacity: 0.9; }
+button:active { transform: scale(0.97); }
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--parchment-border);
+}
+.timer-text { font: bold 1.15rem Georgia, serif; color: var(--accent); }
+.controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+.controls { margin-top: 1rem; }
+.controls:last-child { margin-bottom: 0; }
+.controls button:disabled { cursor: default; opacity: .5; }
+.controls .jump { padding: .35rem .55rem; }
+.header { flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+@media (max-width: 560px) {
+  body { padding: .55rem; }
+  .card { padding: 1rem .75rem; }
+  .controls { gap: .5rem; }
+  button { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active { transform: none; }
+}

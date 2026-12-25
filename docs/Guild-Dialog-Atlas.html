@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公會彈窗圖鑑 · 樣式提案 01</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#e6c391;--bone:#f8edda;--hair:#ffffff19;--serif:"Noto Serif TC","PMingLiU",serif}
+body{margin:0;background:#15161a;color:var(--bone);font:15px/1.55 "Microsoft JhengHei UI","Microsoft JhengHei",sans-serif}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{background:none;border:0;padding:0}button:hover{filter:brightness(1.15)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d4903b;outline-offset:1px}button[aria-pressed=true]{color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+#app{height:100dvh;display:grid;grid-template:74px minmax(0,1fr) / 268px minmax(0,1fr)}
+nav,aside,.tools,.info{background:#1b1d21}
+nav{grid-column:1/-1;padding:0 24px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #97764e77}
+nav svg{width:38px;height:44px;flex:none}h1{font:700 23px var(--serif);letter-spacing:3px}
+nav small,.kicker{color:var(--gold);font:12px Georgia,serif;letter-spacing:.15em}
+nav .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+nav button,.tools button,#reopen{padding:7px 13px;border-radius:6px;border:1px solid #ffffff29}
+nav button,#reopen{border-color:#a48357;color:#f7d9aa}
+.subtle{font-size:13px;color:#b7b6b2}
+aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--hair)}
+.pick{padding:15px 16px 10px;display:grid;gap:9px}
+.pick label{display:flex;justify-content:space-between;align-items:center;color:#e7cca6;font-weight:bold}
+.pick :is(input,select),.tools select{background:#121417;border:1px solid #383a40;border-radius:5px;padding:8px;font-size:14px;width:100%}
+#menu{overflow:auto;padding:0 10px 20px;scrollbar-width:thin;scrollbar-color:#705c46 transparent}
+#menu h3{font-size:12px;letter-spacing:2px;color:#b6a48b;margin:18px 8px 5px}
+#menu button{display:grid;grid-template-columns:24px auto;align-items:center;gap:6px;text-align:left;width:100%;color:#d9d7d4;padding:10px;border-radius:5px;font-size:14px}
+#menu small{color:#999999;font:12px Georgia}#menu button:hover{background:#ffffff09}#menu button[aria-current]{background:#a681452a;color:#f9d7a4;box-shadow:inset 3px 0 #ddaf6e}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tools,.info{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--hair);font-size:13px}
+.tools select{width:auto;max-width:100%}.tools .widths{display:flex;border-radius:7px;overflow:hidden;gap:2px;margin-left:auto;background:#111317;padding:3px}
+.tools button{border:0;padding:6px 10px}.tools button[aria-pressed=true]{background:#454036;color:#ffe0b2}.tools label{display:flex;align-items:center;gap:5px;cursor:pointer}input{accent-color:#965532}
+.info{padding:14px 21px;display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid #97764e66;gap:12px}
+.info strong{color:var(--gold);letter-spacing:.08em}.info p{color:#d7d3ce;line-height:1.6;margin-top:3px}.pages{display:flex;gap:9px;align-items:center}.pages button{width:33px;height:33px;border:1px solid #c5995966;border-radius:50%;color:var(--gold);font-size:18px}
+#stage{min-width:0;min-height:0;display:grid;place-items:center;background:#111215;isolation:isolate;overflow:hidden}
+#port{position:relative;width:100%;height:100%;max-width:100%;max-height:100%;background:#2b201e;display:grid;place-items:center;container:preview / size;isolation:isolate}
+#port:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--room) center/cover;filter:saturate(.78)}
+#port:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#1f111737,#0f0b10b8)}
+#port[data-width="390"]{width:390px;height:min(844px,100%)}#port[data-width="320"]{width:320px;height:min(568px,100%)}
+#reopen{background:#261817;box-shadow:0 4px 24px #000}
+#analysis{max-width:min(850px,94vw);max-height:88dvh;padding:0;border-radius:10px;border:1px solid #a88352;background:#202126;color:#efece7}
+#analysis::backdrop{background:#06060bcc}#analysis header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#2e2926;color:#f5d39f;padding:15px 22px}
+#analysis article{padding:20px 24px 30px;line-height:1.8}#analysis h3{margin-top:1em;color:#f4d19a}
+table{width:100%;border-collapse:collapse;text-align:left;overflow-wrap:anywhere}td,th{padding:9px 6px;border-bottom:1px solid #fff2;font-size:14px}th{color:#eed1a3}
+#analysis button{font-size:18px;padding:6px 10px}#analysis a{color:#f5d39f}
+@media(max-width:980px){#app{grid-template-columns:222px minmax(0,1fr)}nav .subtle,.tools .subtle{display:none}.tools,.info{padding:9px 12px;gap:7px}}
+@media(max-width:760px){#app{height:auto;min-height:100dvh;display:block}nav{padding:10px;gap:7px}nav svg{width:29px}nav small{display:none}nav button{font-size:13px}h1{font-size:18px;letter-spacing:1px}.pick{padding:9px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pick label{display:none}#menu{display:none}#jump{display:block!important;grid-column:span 2}.tools{font-size:12px}.tools .widths{margin:0}.tools button{padding:5px 7px}#stage{height:clamp(470px,68dvh,780px)}.info{grid-template-columns:1fr}.pages{justify-content:center}}
+/* 樣式共用佈局。可操作區永遠位於裝飾內側。 */
+.frame{--ink:#402617;--shade:#705037;--rim:#916033;--wash:#fffaf04a;--accent:#733046;--line:#784b2c55;--edge:clamp(18px,4cqw,48px);--gap:clamp(13px,2.2cqh,24px);--paper:radial-gradient(ellipse at 49% 30%,#fffae8c9,transparent 72%),linear-gradient(112deg,#dcaf71,#f5dfb1 21%,#ecd2a0 78%,#c49251);
+position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(94cqw,var(--cap,926px));max-height:92cqh;min-height:0;padding:var(--gap) var(--edge);filter:drop-shadow(0 3px 2px #110607a6) drop-shadow(0 13px 27px #100914a6);color:var(--ink);font-size:clamp(14px,1.65cqw,16px);color-scheme:light;overflow-wrap:anywhere}
+.skin{position:absolute;inset:0;z-index:-1;pointer-events:none}.skin>svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.frame :is(button,input,textarea,select){min-height:39px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.frame :is(button,input,textarea,select):not(.x,.leaf,.day,.card){border:1px solid var(--line);border-radius:4px;background:var(--wash);padding:7px 12px;color:inherit}
+.frame :is(input,textarea,select):not(.leaf){display:block;width:100%;margin-top:4px;background:#fff9e098}
+.frame textarea{resize:vertical;min-height:74px}.frame button:not(.x,.leaf,.day,.card):hover{background:#9e6c3826}
+.frame button.primary:not(.x,.leaf,.day,.card){color:#fff4da;background:linear-gradient(#854058,#5f2336);border-color:#5e2227;box-shadow:inset 0 0 0 2px #ffc87940,0 2px 3px #32130b35}
+.frame h2,.frame h3,.frame b{font-family:var(--serif)}.frame h2{font-size:clamp(20px,3.1cqw,30px);line-height:1.3;letter-spacing:.09em}.frame h3{font-size:1.15em;line-height:1.45}
+.frame .mast{display:flex;gap:12px;align-items:center;padding:.45rem 0 .78rem;position:relative;border-bottom:1px solid var(--line);flex:none}
+.mast>div{flex:1;min-width:0}.mast small,.frame .meta{font-size:12px;color:var(--shade);letter-spacing:.07em}.mast small{display:block;margin-bottom:3px}
+.frame .sigil{width:43px;height:46px;flex:none;align-self:center;color:var(--rim)}
+.frame .x{border-radius:50%;background:radial-gradient(ellipse at 36% 28%,#904837,#511f20 70%);box-shadow:0 0 0 1px #50291a,inset 0 0 0 2px #451914,inset 0 0 0 3px #d3a257,0 2px 3px #31100980;border:2px solid #efcc8d;color:#ffe7aa;font:24px Georgia;flex:none;width:39px;height:39px}
+.inner{position:relative;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a7764a88 transparent;padding:1em 4px;overscroll-behavior:contain;line-height:1.7}
+.frame footer{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.72rem}
+.frame footer .meta{margin-right:auto}
+.label{font-size:13px;font-weight:700;color:var(--shade);letter-spacing:.07em}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.spread{justify-content:space-between}.stack{display:grid;gap:.7em;align-content:start;min-width:0}
+.items{padding:0;list-style:none;margin:0}.items li,.line{padding:.7em 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.68em}.line>div,.items li>div{flex:1;min-width:0}
+.items li:last-child,.line:last-child{border:0}.frame .items input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--accent)}.items li:has(:checked) span{text-decoration:line-through;opacity:.75}
+.frame :is(.line,.items,.tabs,.row) button{font-size:.92em}
+.frame .inner p{margin:.55em 0}.frame .inner small{color:var(--shade)}
+.frame .leaf{display:block;text-align:left;padding:12px 8px;width:100%;border-bottom:1px solid var(--line);position:relative}
+.frame .leaf[aria-pressed=true],.frame .leaf:hover{color:var(--ink);background:linear-gradient(90deg,#a6703538,transparent);box-shadow:inset 3px 0 var(--accent)}
+.frame .leaf b{font-size:1.1em}.frame .leaf small{display:block;margin-top:.24em;font-size:.83em}
+.frame .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.frame .full{grid-column:1/-1}.frame .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.frame .tabs button[aria-pressed=true]{background:var(--accent);color:#fff2d6}
+.flourish{display:flex;align-items:center;justify-content:center;color:var(--rim);gap:10px;font:18px Georgia;margin:14px auto}
+.flourish:before,.flourish:after{content:"";width:25%;height:1px;background:linear-gradient(90deg,transparent,currentColor)}.flourish:after{transform:scaleX(-1)}
+.stamp{position:relative;display:grid;place-items:center;width:60px;aspect-ratio:1;color:#ebbb77;border-radius:46% 55% 47% 50%;background:radial-gradient(circle at 36% 26%,#c15337,#7a2125 63%,#4e151a);border:2px solid #752120;box-shadow:0 3px 4px #290d0866,inset 0 0 0 3px #de6a463d,inset 0 0 0 5px #67171980;transform:rotate(-12deg);flex:none}
+.stamp svg{width:60%;height:60%}
+.toast{position:absolute;z-index:5;inset:auto 7% 4%;background:#302020;color:#ffdda5;border:1px solid #eeb968;border-radius:5px;text-align:center;padding:9px;pointer-events:none}
+
+/* 雙頁精裝書與窄版書冊 */
+.book{--cap:1000px;padding-block:clamp(32px,6cqh,62px);padding-inline:clamp(24px,5cqw,68px)}
+.book .mast,.book footer{border:0}.book .mast>div{max-width:36%}.book .mast .x{margin-left:auto}
+.book .inner{min-height:0;padding-block:.32em}.pagespread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11%;min-height:min(39cqh,350px)}
+.reading h3{font-size:1.42em;letter-spacing:.05em;margin:.35em 0}.reading p{line-height:1.92}.reading .stamp{margin:.9em 6px 5px auto}
+.book .skin:after{content:"";position:absolute;width:36px;height:clamp(65px,12cqh,106px);top:1%;right:16%;background:linear-gradient(90deg,#3f1a42,#784375 12%,#efbd68 13% 15%,#51254f 17%,#723660 80%,#efbd68 81% 84%,#442042 87%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.book footer{justify-content:space-between;padding-top:10px}.book footer .meta{max-width:42%}
+.scroll{--cap:775px;--edge:clamp(30px,7cqw,60px);padding-block:clamp(40px,7.5cqh,64px)}
+.scroll .skin,.folio .skin,.seal .skin,.map .skin{background:var(--paper);box-shadow:inset 0 0 0 2px #916031,inset 0 0 0 7px #ffedb945,inset 0 0 0 8px #9c623e92,inset 0 0 40px #77441970}
+.scroll .skin{inset:12px 17px;transform:perspective(1100px) rotateX(-1deg);clip-path:polygon(0 0,100% 0,99% 22%,100% 24%,99.6% 62%,100% 81%,99.4% 84%,100% 100%,0 100%,1% 55%,0 51%,.6% 27%,0 25%)}
+.roller{position:absolute;inset:1% 0 auto;height:clamp(24px,4.6cqh,36px);border-radius:9px;background:linear-gradient(0deg,#653413,#b5773c 13%,#e5bf82 40%,#fff0bf 70%,#c58c4f 97%);box-shadow:0 4px 6px #64361a80,inset 0 0 0 1px #955e30;pointer-events:none}
+.roller.bottom{inset:auto 0 1%;transform:rotate(180deg)}.roller:before,.roller:after{content:"";position:absolute;inset:-4px auto -4px 8px;width:21px;border:1px solid #4a2114;border-radius:6px;background:linear-gradient(#452317,#efc16d 22%,#976034 43%,#69371e 80%,#9b6529);box-shadow:inset 3px 0 #542814,inset -3px 0 #552b14}
+.roller:after{left:auto;right:8px}
+.scroll .mast{text-align:center}.scroll .mast h2,.seal .mast h2{letter-spacing:.16em}
+.board,.bench,.table,.talk{color:#f7e6bd;--line:#c4985f66;--shade:#ddbe90;--rim:#e0b878;--ink:#fff3cd;--accent:#7b4250;--wash:#27152560;color-scheme:dark}
+.board{--cap:980px;padding:30px clamp(24px,4cqw,42px);--ink:#ffeab7}
+.board .skin{inset:8px;background:repeating-linear-gradient(0deg,#271108 0 2px,#7d4823 3px,#512812 4px 49px,#341b0d 51px);border:12px ridge #87502c;box-shadow:inset 0 0 22px #160903,0 0 0 2px #39190e}
+.board .skin:before,.board .skin:after{content:"";position:absolute;inset:-20px -14px auto;height:21px;background:linear-gradient(#47230e,#ab6938 19%,#643417 44%,#3e1e0c 86%,#bd8449);border:1px solid #4a2716;border-radius:6px;box-shadow:0 4px 4px #1d090983}
+.board .skin:after{inset:auto -14px -20px}
+.board .sigil{height:66px;width:54px;padding:8px 7px 17px;background:#522451;border:2px solid #d3a362;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;padding:10px 4px}
+.pin{background:var(--paper);color:#3e2313;position:relative;padding:25px 17px 18px;box-shadow:0 5px 6px #180a09a8;clip-path:polygon(1% 0,97% 1%,100% 4%,99% 97%,95% 99%,82% 98%,76% 100%,0 98%,1% 30%,0 28%);--shade:#6c4728;--line:#94623c90}
+.pin:before{content:"";background:radial-gradient(circle at 35% 22%,#ffeaa9,#9c6421 50%,#401808 72%);height:14px;width:14px;position:absolute;top:6px;left:47%;border-radius:50%;box-shadow:0 3px 3px #2c100c9c}
+.pin button{width:100%;margin-top:12px}.board .pin button:not(.x,.leaf,.day,.card){background:#673442;color:#fff1c4}
+.calendar{--cap:920px;--edge:clamp(14px,3.5cqw,40px);padding-top:30px}
+.calendar .skin{background:var(--paper);border-radius:10px 8px 13px 7px;box-shadow:inset 0 -5px #b98241,0 5px 0 #5f4026,0 8px 0 #e1bb75}
+.calendar .skin:before{content:"";position:absolute;inset:-10px 7% auto;height:33px;background:repeating-linear-gradient(90deg,#392215 0 2px,#daa556 3px,#fff1b5 6px,#9c6331 9px,#352315 11px,transparent 12px 7.14%);border-radius:8px;filter:drop-shadow(1px 2px 1px #4827167d)}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-variant-numeric:tabular-nums}
+.frame .day{background:#fff7d964;border:1px solid #81512644;position:relative;min-height:clamp(34px,6cqh,58px);padding:0;font-size:1em;color:#422b18}
+.frame .day.mark:after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:5px;height:5px;border-radius:50%;background:#ad6242}
+.frame .day[aria-pressed=true]{background:#723542;color:#fff2ce}.frame .day:hover{box-shadow:inset 0 0 0 2px #ba853b}
+.folio{--cap:740px;padding-block:clamp(22px,4cqh,40px)}
+.folio .skin{clip-path:polygon(1% 0,81% 0,82% 1%,96% 0,100% 6%,99.6% 34%,100% 36%,99% 95%,96% 100%,60% 99%,59% 100%,1% 99%,0 32%,.5% 30%)}
+.folio .skin:after{content:"";position:absolute;top:0;right:0;width:40px;height:40px;background:linear-gradient(45deg,#cc9756,#fae3ac 48%,#6f4222 50%);clip-path:polygon(0 0,100% 100%,0 100%)}
+.bench{--cap:1080px;--accent:#784338}
+.bench .skin,.talk .skin,.table .skin{background:radial-gradient(ellipse at 38% 0,#42383a,transparent 78%),#222129;clip-path:polygon(0 20px,20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px));box-shadow:inset 0 0 0 3px #ad7951,inset 0 0 0 7px #241614,inset 0 0 0 8px #a7794b,inset 0 0 35px #0f0b0b}
+.bench .mast,.talk .mast,.table .mast{padding-top:.8rem}
+.bench .skin:before,.bench .skin:after{content:"";position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(110deg,#d9a86a,#4e2c1c 19%,#b47a40 48%,#402112 86%,#d7a971);clip-path:polygon(0 0,100% 0,100% 7%,28% 13%,28% 87%,100% 93%,100% 100%,0 100%)}
+.bench .skin:after{right:0;left:auto}.frame.bench input:not(.x,.day,.leaf,.card){background:#13161e;color:#ffedc2}
+.map .skin{inset:3px;clip-path:polygon(0 3%,24% 0,50% 3%,76% 0,100% 3%,99% 99%,76% 96%,50% 100%,24% 97%,0 100%);background:linear-gradient(90deg,transparent 23%,#6b402424 24%,#fff8cf4a 25%,transparent 26% 48%,#6b40242a 50%,transparent 51% 74%,#6b402424 76%,transparent 77%),var(--paper)}
+.map{padding-block:clamp(28px,5cqh,42px)}
+.trail{display:block;width:100%;max-height:220px;color:#734326}
+.seal{--cap:612px;text-align:center;padding-block:clamp(30px,5cqh,48px)}
+.seal .skin{border-radius:48% 48% 5px 5px/40px 40px 5px 5px}
+.seal .mast .sigil{opacity:0}.seal .stamp{margin:8px auto 16px}
+.talk{--cap:832px}.talk .skin{background:linear-gradient(120deg,#351d32,#221c29 75%);border-radius:90px 12px 54px 12px}
+.speaker{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:22px}.speaker img{width:100%;max-height:45cqh;object-fit:contain;filter:drop-shadow(0 8px 6px #100b163d)}
+.speaker blockquote{font:1.13em/1.85 var(--serif);margin:0 0 .6em}
+.frame.talk .leaf{padding:10px;display:flex;justify-content:space-between}.talk .leaf:after{content:"›";color:var(--rim)}
+.table{--cap:1130px}
+.table .skin{background:radial-gradient(ellipse,#234d4c,#102629);border-radius:clamp(18px,4cqw,58px);clip-path:none}
+.table[data-id=tarot] .skin{background:radial-gradient(ellipse,#543754,#231d31)}
+.cards{display:flex;align-items:center;justify-content:center;gap:5%;padding:1.4em 0}
+.frame .card{position:relative;width:min(24%,140px,22cqh);aspect-ratio:5/8;background:repeating-radial-gradient(ellipse,transparent 1px 5px,#d8ae6833 6px 7px),#391f45;color:#e5c078;border-radius:6px;box-shadow:inset 0 0 0 2px #ffe2a8,inset 0 0 0 5px #4d263f,inset 0 0 0 6px #edc183,0 5px 9px #12071799}
+.card svg{width:65%}.card:nth-child(1){transform:rotate(-8deg)}.card:nth-child(3){transform:rotate(8deg)}.frame .card[aria-pressed=true]{background:#efd59e;color:#522437}
+.go{display:block;max-width:100%;height:min(44cqh,66cqw);margin:auto}
+@container preview (max-width:680px){
+.frame{--edge:clamp(16px,5cqw,26px);width:96cqw;max-height:95cqh}
+.frame .mast{gap:8px}.frame .mast h2{font-size:19px}.frame .sigil{width:28px;height:35px}
+.frame .cols,.pagespread,.speaker{grid-template-columns:1fr;gap:12px}.speaker img{height:120px}
+.book .skin:after{width:20px;right:22%;height:44px}.book .mast>div{max-width:none}
+.book .mast .sigil{display:none}.book{padding-top:38px;padding-bottom:32px}
+.book .leaf{padding:9px}.book footer .meta{max-width:none}.frame footer .meta{display:none}
+.frame footer{gap:5px}.frame footer button:not(.x,.leaf,.day,.card){font-size:14px;padding:6px 9px;min-height:40px}
+.frame .mast small{font-size:11px}.frame .inner{padding-inline:3px}
+.scroll{--edge:30px}.calendar{--edge:9px}.frame .day{font-size:14px;min-width:0}.dates{gap:1px}
+.board{--edge:30px}.board .mast .sigil{height:43px;width:34px;padding:5px 3px 10px}
+.map,.bench,.table,.talk{--edge:22px}.seal .mast .sigil{display:none}.seal .stamp{width:46px}
+}
+@container preview (max-height:440px){
+.frame .mast{padding-block:3px}.frame .mast small,.frame footer .meta{display:none}.frame footer{padding-top:4px}.frame .mast h2{font-size:18px}
+}
+</style>
+<style>
+.one-page{display:none}
+@container preview (max-width:680px){.open-volume{display:none}.one-page{display:block}.book .skin:after{height:35px}.frame.scroll{--edge:32px}.frame.board{padding-inline:29px}.frame .sigil{flex-shrink:0}}
+@media (min-width:761px) and (max-height:630px){#app{min-height:590px;grid-template-rows:58px minmax(0,1fr)}.tools,.info{padding:7px 12px}.tools .subtle{display:none}.tools .widths{margin-left:0}}
+#analysis table button{font-size:14px;text-align:left;color:#f3d19c;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+#size{min-width:86px}#analysis h2{font-size:20px}.frame .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:end;max-width:100%}
+.frame .reading{min-width:0}.frame .cols label{min-width:0}.frame .line,.frame .items li{flex-wrap:wrap}
+.frame .items li>div,.frame .line>div{flex-basis:120px}
+.frame .card{padding:0}.frame .card svg{vertical-align:middle}.frame .day{white-space:nowrap}
+.board[data-id="bounty"] .sigil{background:#772e25}.talk[data-id="brandr"] .skin{background:linear-gradient(125deg,#552c19,#211817)}
+.book[data-id="history"] .skin:after{filter:hue-rotate(95deg)}
+progress{width:100%;accent-color:#814337;height:10px}
+.testcopy{margin:15px 0;padding:10px;border:1px dashed var(--line);overflow-wrap:anywhere;min-width:0}
+.book .testcopy{margin:0}
+@container preview (min-width:681px){.book .testcopy{margin-right:55%}}
+
+.book{padding-block:clamp(39px,9cqh,96px) clamp(54px,12cqh,125px);padding-inline:clamp(56px,7cqw,83px)}
+.book .mast .x{margin-right:2%}.book footer{padding-inline:2%}
+@container preview (max-width:680px){
+.book{padding:clamp(32px,6.5cqh,65px) 8.3cqw clamp(45px,9cqh,85px)}
+.book .mast .x{margin-right:0}.book footer{padding-inline:0}
+}
+@container preview (max-height:430px){.book{padding-block:29px 39px}.book .skin:after{height:40px}}
+.frame.talk .skin{clip-path:none}
+@media(max-width:760px){#app main{display:block}#stage{height:clamp(408px,66dvh,780px)}.tools{padding:7px 10px}}
+@media(max-width:480px){.pick{padding-block:6px;gap:6px}.pick :is(input,select),.tools select{padding:5px}nav{padding-block:5px}.tools .widths{margin-left:auto}}
+#menu{position:relative}
+.frame .pin,.frame .speaker>div{min-width:0}
+@media(max-width:760px){#port{scroll-margin-top:6px}}
+
+#app.focus{display:block;height:100dvh;min-height:0}
+#app.focus :is(nav,aside,.tools,.info){display:none}
+#app.focus main{display:block}
+#app.focus #stage{height:100dvh;grid-template-rows:42px minmax(0,1fr)}
+#shrink{justify-self:end;color:var(--gold);padding:5px 16px}
+@media(max-width:450px){nav .right{gap:5px}nav button{padding:7px}nav svg{width:24px}}
+@media(max-width:345px){nav svg{display:none}h1{font-size:17px}}
+@container preview (max-height:350px){
+.frame{padding-block:16px;max-height:98cqh}
+.book,.scroll{padding-block:28px}.book .skin:after{height:24px}.roller{height:18px}
+.calendar{padding-top:24px}.calendar .skin:before{height:27px}
+.board{padding-block:23px}.board .mast .sigil{height:36px}
+}
+</style>
+<body>
+<div id="app">
+<nav><svg viewBox="0 0 40 46" fill="none" stroke="#e5bb77" stroke-width="1.4" aria-hidden="true"><path d="M20 2 37 10V30L20 44 3 30V10Z M20 7 33 13V28L20 39 7 28V13Z"/><path fill="#f3d296" d="m20 11 2.6 8 7.4 3-7.4 2.3L20 33l-2.6-8.7L10 22l7.4-3Z"/></svg><div><small>GUILD  ·  ATELIER &nbsp; 01</small><h1>公會彈窗圖鑑</h1></div>
+<div class="right"><span class="subtle">8 個場景　／　48 組情境　·　離線示意</span><button id="expand">放大</button><button id="report">盤點與選型</button></div></nav>
+<aside><div class="pick"><label for="q">彈窗索引 <span class="subtle" id="count"></span></label>
+<input id="q" type="search" aria-label="搜尋彈窗" placeholder="搜尋功能、入口或樣式"><select id="filter" aria-label="篩選場景"></select><select id="jump" aria-label="選擇情境" style="display:none"></select></div><div id="menu"></div></aside>
+<main><section class="tools"><select id="family" aria-label="跳至樣式代表案例"></select>
+<div class="widths"><button data-size="auto" aria-pressed="true">自適應</button><button data-size="390" aria-pressed="false">390 px</button><button data-size="320" aria-pressed="false">320 px</button></div>
+<label><input type="checkbox" id="stress">長文測試</label><span class="subtle" id="size"></span></section>
+<section id="stage"><button id="shrink" hidden>返回圖鑑　×</button><div id="port"><div id="frame" class="frame" role="region" aria-labelledby="title"></div><button id="reopen" hidden>重新開啟預覽</button></div></section>
+<section class="info"><div><strong id="where"></strong><p id="why"></p></div><div class="pages"><button aria-label="上一個情境" id="prev">‹</button><span id="pos"></span><button aria-label="下一個情境" id="next">›</button></div></section>
+</main></div>
+<dialog id="analysis" aria-labelledby="report-title"><header><h2 id="report-title">盤點與選型</h2><button id="dismiss" autofocus>關閉 ×</button></header><article>
+<p>現有 19 個彈窗容器可開啟 46 種用途，包含 21 項主功能、7 位角色、公會檔案櫃和 17 個編輯、詳情與確認窗。歷史紀錄和懸賞告示欄各保留兩個入口，共 48 組情境。各模式共用同一表單時合併計算。</p>
+<h3>為什麼重畫外框</h3><p>桌面上的圖書館原圖只有 462 × 268，實際書框達 1,168 × 557。窄螢幕上框體又變成 376 × 778。行事曆在 320 px 寬時有 22 個兩位數日期的文字寬於按鈕內部。</p>
+<h3>先放操作，再安裝飾</h3><p>以 CSS 和 SVG 分開畫紙張、書脊、軸端和金屬框。關閉鍵與主按鈕留在可捲動的正文外。預覽區寬度在 680 px 以下時，雙頁書變成單頁，表單與人物選單改為單欄。棋盤與塔羅保留自己的桌面比例。</p>
+<h3>預覽方式</h3><p>選擇下方項目，試用 390 與 320 px，勾選長文測試。按「放大」可隱藏索引，按 Esc 返回。預覽寬高受可用空間限制。資料為示例，切換情境時會重置。頁面不連線、不存檔、不送出委託。導覽、排版側欄、牌桌抽屜與系統提示另列於盤點文件。</p>
+<table><thead><tr><th>情境</th><th>場景</th><th>功能</th><th>樣式</th></tr></thead><tbody id="inventory"></tbody></table></article></dialog>
+
+<script>
+const rows=[
+ {
+  "id": "library",
+  "label": "圖書館",
+  "room": "library",
+  "theme": "book",
+  "entry": "館藏條目／館藏閱覽",
+  "why": "左頁找書，右頁讀內文。窄版改為有書籤的單頁，移除跨字書脊。",
+  "fields": [
+   "館藏查詢",
+   "分類與標籤",
+   "館藏閱覽"
+  ],
+  "group": 0
+ },
+ {
+  "id": "history",
+  "label": "歷史紀錄",
+  "room": "office",
+  "theme": "book",
+  "entry": "公會檔案櫃／按日期查閱",
+  "why": "左頁日期索引與右頁成果分開。與圖書館共用版式，依入口換章印與書籤。",
+  "fields": [
+   "查閱日期",
+   "任務完成率",
+   "當日成果"
+  ],
+  "group": 0
+ },
+ {
+  "id": "history@library",
+  "label": "歷史紀錄",
+  "room": "library",
+  "theme": "book",
+  "entry": "圖書館／歷史紀錄",
+  "why": "維持與會長室相同的日期順序，書籤只佔頁緣。",
+  "fields": [
+   "日期索引",
+   "今日經驗",
+   "歷史任務"
+  ],
+  "group": 0
+ },
+ {
+  "id": "today",
+  "label": "今日任務",
+  "room": "hall",
+  "theme": "scroll",
+  "entry": "討論桌／頂部摘要",
+  "why": "進度放在清單上方。長任務可換行，新增按鈕留在卷軸內側。",
+  "fields": [
+   "優先行動",
+   "今日任務",
+   "每日回顧"
+  ],
+  "group": 0
+ },
+ {
+  "id": "recurring",
+  "label": "固定任務",
+  "room": "hall",
+  "theme": "scroll",
+  "entry": "值勤簿",
+  "why": "重複清單用連續卷面。新增與停用分區，保留長標題。",
+  "fields": [
+   "閱讀研究筆記",
+   "整理館藏標籤",
+   "回顧今日進度"
+  ],
+  "group": 0
+ },
+ {
+  "id": "pending",
+  "label": "待處理事項",
+  "room": "office",
+  "theme": "scroll",
+  "entry": "任務面板／頂部通知",
+  "why": "依急迫性分段，區分提醒與暫停中的委託，維持單一捲動區。",
+  "fields": [
+   "今日未完成任務",
+   "暫停的公會委託",
+   "排程提醒"
+  ],
+  "group": 0
+ },
+ {
+  "id": "bounty",
+  "label": "懸賞告示欄",
+  "room": "hall",
+  "theme": "board",
+  "entry": "公會大廳／懸賞告示欄",
+  "why": "把釘紙改成獨立項目，讓篩選與新增共用工具列，解除原本三張紙的欄寬限制。",
+  "fields": [
+   "整理任務線索",
+   "製作補給清單",
+   "回顧遠征紀錄"
+  ],
+  "group": 0
+ },
+ {
+  "id": "bounty@office",
+  "label": "專案規劃",
+  "room": "office",
+  "theme": "board",
+  "entry": "戰略桌／會長對話",
+  "why": "與大廳使用相同資料。保留專案操作，會長室用紫金色進度旗辨識。",
+  "fields": [
+   "研究規劃",
+   "製作進度",
+   "成果驗收"
+  ],
+  "group": 0
+ },
+ {
+  "id": "memo",
+  "label": "備忘錄",
+  "room": "hall",
+  "theme": "board",
+  "entry": "卷軸入口／月份便箋",
+  "why": "短箋依寬度自動排欄。長標題向下延伸，日期和新增操作獨立保留。",
+  "fields": [
+   "週五館藏盤點",
+   "修改角色設定",
+   "確認交接內容"
+  ],
+  "group": 0
+ },
+ {
+  "id": "calendar",
+  "label": "行事曆",
+  "room": "hall",
+  "theme": "calendar",
+  "entry": "行事曆掛板",
+  "why": "七天與六週完全由程式排版。兩位數日期不受旗幟擠壓，選取日的明細移到下方。",
+  "fields": [
+   "月曆",
+   "當日項目",
+   "新增活動"
+  ],
+  "group": 0
+ },
+ {
+  "id": "schedules",
+  "label": "排程",
+  "room": "hall",
+  "theme": "folio",
+  "entry": "沙漏／提醒管理",
+  "why": "上下排列新增表單和清單。日期與時間各有可用寬度，避免欄位跨中縫。",
+  "fields": [
+   "提醒名稱",
+   "日期",
+   "時間",
+   "提醒清單",
+   "到期紀錄",
+   "Agent 排程與執行紀錄"
+  ],
+  "group": 0
+ },
+ {
+  "id": "mine",
+  "label": "礦山",
+  "room": "mine",
+  "theme": "bench",
+  "entry": "研究桌／礦工與煉金術師",
+  "why": "研究紀錄及委託用分頁區分，長網址、正文、標籤放在可展開區域。",
+  "fields": [
+   "研究紀錄",
+   "模擬委託"
+  ],
+  "group": 0
+ },
+ {
+  "id": "forge",
+  "label": "鐵匠鋪",
+  "room": "forge",
+  "theme": "bench",
+  "entry": "交接卷宗／工作檯",
+  "why": "明確分開研究交接和製作。讓狀態標籤、成果和下一步無須擠進裝飾區。",
+  "fields": [
+   "研究交接",
+   "製作清單"
+  ],
+  "group": 0
+ },
+ {
+  "id": "warehouse",
+  "label": "倉庫",
+  "room": "warehouse",
+  "theme": "bench",
+  "entry": "評價簿／資源索引",
+  "why": "抽屜式索引適合篩選和列表。分類名稱可多行，操作鈕自動換列。",
+  "fields": [
+   "評價清單",
+   "資源索引"
+  ],
+  "group": 0
+ },
+ {
+  "id": "expedition",
+  "label": "遠征",
+  "room": "expedition",
+  "theme": "map",
+  "entry": "營火／遠征規劃",
+  "why": "路線圖獨立繪製，目標、計時與近期紀錄放在清晰的紙面，計時中保留主要操作。",
+  "fields": [
+   "遠征目標",
+   "專注時間",
+   "近期紀錄"
+  ],
+  "group": 0
+ },
+ {
+  "id": "church",
+  "label": "教會",
+  "room": "church",
+  "theme": "seal",
+  "entry": "茶館門／前往心靈茶館",
+  "why": "以短邀請函呈現入口與私密邊界。正式版保留另開分頁，預覽不連到私密服務。",
+  "fields": [
+   "心靈茶館",
+   "獨立登入"
+  ],
+  "group": 0
+ },
+ {
+  "id": "reception",
+  "label": "公會櫃檯",
+  "room": "hall",
+  "theme": "bench",
+  "entry": "櫃檯小姐／完整介面",
+  "why": "長委託與歷史各自分頁，委託預覽維持獨立確認。",
+  "fields": [
+   "模擬委託",
+   "會議紀錄整理",
+   "模擬進度與歷史"
+  ],
+  "group": 0
+ },
+ {
+  "id": "guild-master",
+  "label": "會長室",
+  "room": "office",
+  "theme": "bench",
+  "entry": "會長／完整介面",
+  "why": "將角色說明放在欄首，長表單與歷史分頁，主操作保持在底部。",
+  "fields": [
+   "模擬委託",
+   "委託紀錄"
+  ],
+  "group": 0
+ },
+ {
+  "id": "search",
+  "label": "全域搜尋",
+  "room": "hall",
+  "theme": "bench",
+  "entry": "全域工具／跨場景搜尋",
+  "why": "搜尋欄與結果分層。來源、標題和摘要分行，保留原場景返回路徑。",
+  "fields": [
+   "全部",
+   "圖書館",
+   "倉庫",
+   "礦山",
+   "鐵匠鋪",
+   "排程"
+  ],
+  "group": 0
+ },
+ {
+  "id": "settings",
+  "label": "設定與資料",
+  "room": "hall",
+  "theme": "folio",
+  "entry": "全域工具／設定",
+  "why": "備份與還原使用不同段落。危險操作持續使用原生確認，示意稿不讀寫資料。",
+  "fields": [
+   "工作台設定",
+   "備份匯出",
+   "還原資料"
+  ],
+  "group": 0
+ },
+ {
+  "id": "ai-dashboard",
+  "label": "AI 儀表板",
+  "room": "hall",
+  "theme": "bench",
+  "entry": "全域工具／公會儀器",
+  "why": "維持高密度寬面板，縮窄後專案索引收合，避免厚重外框擠壓文字。",
+  "fields": [
+   "專案",
+   "對話索引",
+   "角色管理"
+  ],
+  "group": 0
+ },
+ {
+  "id": "katago-go",
+  "label": "KataGo 圍棋",
+  "room": "expedition",
+  "theme": "table",
+  "entry": "遠征營地／圍棋棋盤",
+  "why": "保留棋盤正方形與控制台，不縮放交叉點或變更原引擎。示意用 9 路棋盤。",
+  "fields": [
+   "對戰",
+   "覆盤",
+   "擺譜"
+  ],
+  "group": 0
+ },
+ {
+  "id": "tarot",
+  "label": "塔羅牌桌",
+  "room": "church",
+  "theme": "table",
+  "entry": "心靈導師／開啟塔羅牌桌",
+  "why": "低干擾桌緣保留拖曳空間，沿用原有背景、卡背與兩個抽屜，示意牌只展示比例。",
+  "fields": [
+   "抽牌",
+   "解牌紀錄",
+   "外觀管理"
+  ],
+  "group": 0
+ },
+ {
+  "id": "seraphina",
+  "label": "櫃檯小姐",
+  "room": "hall",
+  "theme": "talk",
+  "entry": "公會大廳",
+  "why": "短問候與常用入口分開。保留完整介面連結。",
+  "fields": [
+   "新增今日任務",
+   "查看待處理事項",
+   "查看模擬委託紀錄",
+   "開啟完整介面"
+  ],
+  "group": 1
+ },
+ {
+  "id": "seravia",
+  "label": "會長",
+  "room": "office",
+  "theme": "talk",
+  "entry": "會長室",
+  "why": "長姓名可換行，專案規劃和委託動作各自一列。",
+  "fields": [
+   "檢視專案規劃",
+   "前往模擬委託表單",
+   "查看模擬委託紀錄",
+   "開啟完整介面"
+  ],
+  "group": 1
+ },
+ {
+  "id": "grik",
+  "label": "礦工",
+  "room": "mine",
+  "theme": "talk",
+  "entry": "礦山",
+  "why": "研究與委託入口分列，人物等比顯示。",
+  "fields": [
+   "前往模擬委託表單",
+   "查看模擬委託紀錄",
+   "查閱研究紀錄",
+   "開啟完整介面"
+  ],
+  "group": 1
+ },
+ {
+  "id": "wilhelmina",
+  "label": "煉金術師",
+  "room": "mine",
+  "theme": "talk",
+  "entry": "礦山",
+  "why": "單一行動置底，較長的問候獨立換行。",
+  "fields": [
+   "查看研究紀錄"
+  ],
+  "group": 1
+ },
+ {
+  "id": "brandr",
+  "label": "鐵匠",
+  "room": "forge",
+  "theme": "talk",
+  "entry": "鐵匠鋪",
+  "why": "以銅色區分製作相關行動，縮窄後四個選項依序排下來。",
+  "fields": [
+   "前往模擬委託表單",
+   "查看研究交接",
+   "查看製作清單",
+   "開啟完整介面"
+  ],
+  "group": 1
+ },
+ {
+  "id": "velka",
+  "label": "倉庫管理員",
+  "room": "warehouse",
+  "theme": "talk",
+  "entry": "倉庫",
+  "why": "保留資源和評價兩個分流，避免肖像壓住長句。",
+  "fields": [
+   "查詢資源索引",
+   "查看評價簿"
+  ],
+  "group": 1
+ },
+ {
+  "id": "lyssewey",
+  "label": "心靈導師",
+  "room": "church",
+  "theme": "talk",
+  "entry": "教會",
+  "why": "茶館與塔羅牌桌分列，避免誤把牌桌當作私密服務的一部分。",
+  "fields": [
+   "前往心靈茶館",
+   "開啟塔羅牌桌"
+  ],
+  "group": 1
+ },
+ {
+  "id": "archive",
+  "label": "公會檔案櫃",
+  "room": "office",
+  "theme": "seal",
+  "entry": "會長室／無人物選單",
+  "why": "沒有角色時移除肖像欄，縮成兩個清楚的目的地。",
+  "fields": [
+   "歷史紀錄",
+   "前往圖書館"
+  ],
+  "group": 1
+ },
+ {
+  "id": "editor",
+  "label": "任務設定",
+  "room": "hall",
+  "theme": "folio",
+  "entry": "今日任務／固定任務／行事曆",
+  "why": "新增與編輯共六種模式。依類型顯示目標值、單位或日期。",
+  "fields": [
+   "名稱",
+   "日期",
+   "重要程度",
+   "任務類型",
+   "目標值及單位",
+   "備註"
+  ],
+  "group": 2
+ },
+ {
+  "id": "event-editor",
+  "label": "活動編輯",
+  "room": "hall",
+  "theme": "folio",
+  "entry": "行事曆／備忘錄",
+  "why": "同一份表單用於新增與編輯，日期和活動名稱優先。",
+  "fields": [
+   "活動名稱",
+   "日期",
+   "類別",
+   "詳細內容"
+  ],
+  "group": 2
+ },
+ {
+  "id": "planner-detail",
+  "label": "活動與任務詳情",
+  "room": "hall",
+  "theme": "seal",
+  "entry": "行事曆／當日項目",
+  "why": "活動名稱可多行，摘要與編輯、刪除分離。",
+  "fields": [
+   "活動日期",
+   "詳細內容"
+  ],
+  "group": 2
+ },
+ {
+  "id": "guild-commission-preview",
+  "label": "確認櫃檯委託",
+  "room": "hall",
+  "theme": "seal",
+  "entry": "公會櫃檯／送出前",
+  "why": "標明執行模式、範圍與預覽。保留返回編輯，避免把預覽當成送出。",
+  "fields": [
+   "委託範圍",
+   "執行方式",
+   "交付內容"
+  ],
+  "group": 2
+ },
+ {
+  "id": "library-dialog",
+  "label": "館藏條目詳情",
+  "room": "library",
+  "theme": "folio",
+  "entry": "圖書館／新增及編輯",
+  "why": "長文與來源放在單一頁面，避免文字穿過書脊。",
+  "fields": [
+   "標題",
+   "類型",
+   "文字內容",
+   "分類",
+   "標籤",
+   "來源連結"
+  ],
+  "group": 2
+ },
+ {
+  "id": "research-dialog",
+  "label": "研究紀錄詳情",
+  "room": "mine",
+  "theme": "folio",
+  "entry": "礦山／研究桌",
+  "why": "依研究類型切換欄位。長規格及網址保留完整換行。",
+  "fields": [
+   "研究名稱",
+   "核心機制",
+   "規格正文",
+   "來源網址",
+   "研究筆記"
+  ],
+  "group": 2
+ },
+ {
+  "id": "resource-dialog",
+  "label": "資源詳情",
+  "room": "warehouse",
+  "theme": "folio",
+  "entry": "倉庫／資源索引",
+  "why": "區分外部連結和文字，授權與來源靠近內容。",
+  "fields": [
+   "名稱",
+   "類型",
+   "素材連結",
+   "描述",
+   "來源",
+   "授權"
+  ],
+  "group": 2
+ },
+ {
+  "id": "warehouse-editor",
+  "label": "新增與編輯評價",
+  "room": "warehouse",
+  "theme": "folio",
+  "entry": "倉庫／評價簿",
+  "why": "名稱、分類和半星評價分列，評分區不用圖像定位。",
+  "fields": [
+   "名稱",
+   "分類",
+   "評分",
+   "心得"
+  ],
+  "group": 2
+ },
+ {
+  "id": "warehouse-categories",
+  "label": "管理分類",
+  "room": "warehouse",
+  "theme": "scroll",
+  "entry": "倉庫／分類管理",
+  "why": "每列留足改名與移除空間，刪除風險另行確認。",
+  "fields": [
+   "分類名稱",
+   "已使用的分類",
+   "未分類"
+  ],
+  "group": 2
+ },
+ {
+  "id": "handoff-dialog",
+  "label": "研究交接",
+  "room": "forge",
+  "theme": "seal",
+  "entry": "鐵匠鋪／交接卷宗",
+  "why": "重點標出來源與接收位置。長說明放在可捲動正文。",
+  "fields": [
+   "研究來源",
+   "交接摘要",
+   "下一步"
+  ],
+  "group": 2
+ },
+ {
+  "id": "production-dialog",
+  "label": "製作項目詳情",
+  "room": "forge",
+  "theme": "bench",
+  "entry": "鐵匠鋪／製作清單",
+  "why": "作為下層工作入口，避免把規格、成果與版本全部展開。",
+  "fields": [
+   "製作說明",
+   "機制規格",
+   "成果",
+   "測試",
+   "版本"
+  ],
+  "group": 2
+ },
+ {
+  "id": "specification-dialog",
+  "label": "機制設計規格",
+  "room": "forge",
+  "theme": "folio",
+  "entry": "製作項目／規格",
+  "why": "玩家目標和核心規則使用全寬多行欄，底部保留返回。",
+  "fields": [
+   "規格名稱",
+   "玩家目標",
+   "核心規則",
+   "待驗證條件"
+  ],
+  "group": 2
+ },
+ {
+  "id": "outcome-dialog",
+  "label": "原型與程式成果",
+  "room": "forge",
+  "theme": "folio",
+  "entry": "製作項目／成果",
+  "why": "連結獨立成列，允許不含空格的長網址換行。",
+  "fields": [
+   "原型連結",
+   "程式碼連結",
+   "成果說明"
+  ],
+  "group": 2
+ },
+ {
+  "id": "verification-dialog",
+  "label": "測試及人工驗收紀錄",
+  "room": "forge",
+  "theme": "folio",
+  "entry": "製作項目／驗證",
+  "why": "將技術測試與人工驗收分成兩種紀錄，結果旁保留說明欄。",
+  "fields": [
+   "紀錄類型",
+   "驗證項目",
+   "受測版本或成果",
+   "結果",
+   "結果說明"
+  ],
+  "group": 2
+ },
+ {
+  "id": "versions-dialog",
+  "label": "作品版本與改良紀錄",
+  "room": "forge",
+  "theme": "folio",
+  "entry": "製作項目／版本",
+  "why": "版本與改良說明按時間排列，驗收參照不混入描述。",
+  "fields": [
+   "版本名稱",
+   "改良說明",
+   "測試或人工驗收紀錄"
+  ],
+  "group": 2
+ },
+ {
+  "id": "production-commission-dialog",
+  "label": "鐵匠規格委託",
+  "room": "forge",
+  "theme": "seal",
+  "entry": "製作項目／委託",
+  "why": "分開規格範圍、委託內容與確認動作。",
+  "fields": [
+   "規格來源",
+   "委託內容",
+   "交付方式"
+  ],
+  "group": 2
+ },
+ {
+  "id": "game-dna-picker",
+  "label": "選擇 Game DNA 參考",
+  "room": "forge",
+  "theme": "bench",
+  "entry": "鐵匠鋪／挑選研究",
+  "why": "搜尋放在清單上方，候選依名稱與機制分行，提供單選預覽。",
+  "fields": [
+   "搜尋研究名稱",
+   "研究結果"
+  ],
+  "group": 2
+ }
+]
+const rooms={
+ "hall": "公會大廳",
+ "office": "會長室",
+ "library": "圖書館",
+ "mine": "礦山",
+ "warehouse": "倉庫",
+ "forge": "鐵匠鋪",
+ "church": "教會",
+ "expedition": "遠征營地"
+}
+const themes={
+ "book": "雙頁典藏書",
+ "scroll": "任務卷軸",
+ "board": "木製告示板",
+ "calendar": "七欄掛曆",
+ "folio": "羊皮紙表單",
+ "bench": "黃銅工作盤",
+ "map": "遠征地圖",
+ "seal": "封蠟信箋",
+ "talk": "角色對話",
+ "table": "專用桌面"
+}
+const cast={
+ "brandr": [
+  "布蘭德·銅砧",
+  "進來！別讓爐火白燒炭。"
+ ],
+ "grik": [
+  "葛里克・鐵肺",
+  "噢──生面孔！別踩那塊石頭，它昨天還不是石頭。"
+ ],
+ "seraphina": [
+  "瑟拉菲娜・溫德米爾",
+  "您好。第一次來嗎？我是瑟拉菲娜，這裡的登記櫃檯。銀鈴響的時候，就代表有人需要幫忙。"
+ ],
+ "seravia": [
+  "賽菈薇雅·馮·奧德莉克",
+  "報上名字和階級。……好，我記住了。鐵證會不記臉，只記名字。"
+ ],
+ "velka": [
+  "薇爾卡·赤燼",
+  "喲，新臉孔。別緊張，我不是要吃你--要吃也先問過你同不同意。名字報一下，我這人記性好，記住的就不會忘。"
+ ],
+ "lyssewey": [
+  "莉瑟薇·凱爾登",
+  "歡迎。請進，門檻有點高，那是為了擋雨，不是為了擋人。我是莉絲，三個音節的那個名字留給神殿用就好。你想先坐，還是先說？兩件事我都受理。"
+ ],
+ "wilhelmina": [
+  "薇爾海敏娜・格林塔",
+  "哈！新面孔！快過來、快過來--你身上有股很有趣的味道，像是火藥配松脂？還是被雷劈過的木頭？不管是哪一種，我都想在你身上試試看！"
+ ]
+}
+function volume(){
+  const sheet=`M36 48 Q275 -9 500 53 Q725 -9 964 48 L964 560 Q720 543 500 579 Q280 543 36 560Z`
+  const leaves=[27,19,11,5,0].map((y,i)=>`<path transform="translate(0 ${y})" d="${sheet}" fill="${i===4?'url(#leaves)':i%2?'#f8dfab':'#d4ae6d'}" stroke="#9b6e42" stroke-width="2"/>`).join('')
+  return `<svg class="open-volume" viewBox="0 0 1000 620" preserveAspectRatio="none">
+    <defs><linearGradient id="leaves">${['0 #cda060','3 #eed29a','17 #f6e7c1','37 #f6e6bb','46 #eed6a4','49 #c09b63','50 #84572f','51 #d8b680','54 #f1dcae','80 #f9edcc','97 #ecd39e','100 #c99b5e'].map(pair=>{let [x,c]=pair.split(' ');return `<stop offset="${x}%" stop-color="${c}"/>`}).join('')}</linearGradient>
+    <linearGradient id="leather" x2="0" y2="1"><stop stop-color="#7e3930"/><stop offset=".4" stop-color="#492124"/><stop offset=".95" stop-color="#612520"/><stop offset="1" stop-color="#301519"/></linearGradient>
+    <g id="trim" stroke="#a56e32" stroke-width="2" fill="none"><path d="M54 134V68Q267 14 460 65M54 489V546Q265 527 461 560"/><path d="M48 94Q55 62 104 54Q73 69 69 94L60 83Z M48 511Q55 544 104 545Q73 535 69 511L60 522Z" fill="#c4934c"/></g></defs>
+    <path d="M6 50 Q8 32 27 31 Q258 -22 500 36 Q742 -22 973 31 Q992 32 994 50 V583 Q993 601 975 598 Q749 554 540 608 Q500 626 460 608 Q251 554 25 598 Q7 601 6 583Z" fill="url(#leather)" stroke="#2c1117" stroke-width="6"/>
+    <path d="M20 49 V584 L120 571 M980 49 V584 L880 571" stroke="#c5964d" stroke-width="3" fill="none"/>
+    ${leaves}<use href="#trim"/><use href="#trim" transform="translate(1000 0) scale(-1 1)"/>
+    <path d="M500 54V578" stroke="#78481b" opacity=".7" stroke-width="2"/></svg>
+    <svg class="one-page" viewBox="0 0 400 600" preserveAspectRatio="none">
+    <defs><linearGradient id="leaf"><stop stop-color="#be8e56"/><stop offset=".1" stop-color="#f2daab"/><stop offset=".63" stop-color="#fcf0cd"/><stop offset="1" stop-color="#dcb372"/></linearGradient></defs>
+    <rect x="2" y="3" width="396" height="594" rx="16" stroke="#b28647" stroke-width="3" fill="#522129"/>
+    <path d="M18 25Q155 0 385 19V578Q168 556 18 582Z" fill="#ce9958" stroke="#966237"/>
+    <path d="M18 19Q155 -2 385 13V569Q168 550 18 575Z" fill="url(#leaf)" stroke="#966237"/>
+    <path d="M28 44V28Q175 6 372 24V42 M28 536V562Q158 537 372 556V533" fill="none" stroke="#b8813f" stroke-width="2"/></svg>`
+}
+function crest(k){
+ const icons={book:'M5 10q8-3 15 2 8-5 15-2v21q-8-3-15 2-7-5-15-2ZM20 12v21M9 15l7 1M9 20l7 1M24 16l7-1M24 21l7-1',scroll:'M11 6h21l-4 26H7ZM9 11h24l1-5H10ZM5 29h25l-1 5H4ZM15 17h10M14 22h7',board:'M7 6h26v19l-13 10L7 25ZM20 10l3 7 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z',calendar:'M5 9h30v25H5ZM5 16h29M13 5v8M27 5v8M11 22h4M18 22h4M25 22h4M11 28h4M18 28h4',folio:'M7 5h16l8 8v22H7ZM23 5v9h8M12 19h13M12 24h13M12 29h9',bench:'M4 13h32l-7 10h-6l2 6 5 2v3H10v-3l5-2 2-6H9ZM9 9h22M20 1v5',talk:'M5 22Q-1 6 20 6q17 0 16 13T15 30L6 36l3-10ZM13 18h1M19 18h1M25 18h1'}
+ return `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[k]||'M20 2 24 15 38 20 24 24 20 38 16 24 2 20 16 15ZM6 6l10 5M34 6l-10 5M6 34l10-5M34 34l-10-5'}"/></svg>`
+}
+function contents(r){
+ const {theme,id,fields:f}=r
+ const buttons=f.map((t,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${t}</button>`).join('')
+ const choice=(t,i)=>`<button class="leaf" data-choice="${i}">${t}</button>`
+ const line=(t,i)=>`<div class="line"><div><b>${t}</b><br><small>${['已整理','待核對','草稿'][i]}　·　12 / ${23-i}</small></div><button data-open="${i}">檢視</button></div>`
+ const names=["月影谷採集手冊","北境礦脈勘察","溪畔工坊見聞"]
+ switch(theme){
+ case 'book':
+  return `<div class="pagespread"><div><div class="label">◆　${f[0]}　／　03</div>${names.map((t,i)=>`<button class="leaf" data-page="${i}" aria-pressed="${!i}"><b>${id==='library'?t:`12 月 ${23-i} 日`}</b><small>${id==='library'?['野外圖鑑','研究手記','工坊雜記'][i]:t}　·　第 ${['一','二','三'][i]} 章</small></button>`).join('')}</div><section class="reading" aria-live="polite"></section></div>`
+ case 'scroll':
+  return `<div class="row spread"><b>${id==='warehouse-categories'?'分類索引':'本日進度'}</b><span id="progress"></span></div><progress max="3" value="1"></progress><ul class="items">${f.map((t,i)=>`<li>${id==='warehouse-categories'?'':`<input type="checkbox" aria-label="完成${t}" ${i?'':'checked'}>`}<div><span>${t}</span><br><small>${['館藏整理','工坊進度','營地筆記'][i]}</small></div><button>${id==='warehouse-categories'?'改名':'詳情'}</button></li>`).join('')}</ul>`
+ case 'board':
+  return `<div class="row spread"><span class="label">◆　${id==='memo'?'十二月便箋':'本期委託'}</span><small>共 3 則</small></div><div class="pins">${f.map((t,i)=>`<article class="pin"><small>NO. 0${i+1}　／　${['進行中','待開始','待確認'][i]}</small><h3>${t}</h3><div class="flourish">✧</div><p>${['盤點既有紀錄，補上缺少的日期與分類。','確認數量與進度，整理下一次出發需要的物品。','收齊成員回覆後，將本次紀錄歸入檔案櫃。'][i]}</p><button>查看${id==='memo'?'便箋':'內容'}</button></article>`).join('')}</div>`
+ case 'calendar':
+  return `<div class="row spread"><button data-month="-1" aria-label="上個月">‹</button><h3 id="month"></h3><button data-month="1" aria-label="下個月">›</button></div><div class="dates"></div><p id="dateInfo" aria-live="polite"></p>`
+ case 'folio':
+  return `<div class="cols">${f.map((t,i)=>{
+   if(/備份|還原|清單|到期紀錄|排程與執行/.test(t))return `<div class="full line"><div>${t}</div><button>查看選項</button></div>`
+   const long=/內容|筆記|說明|目標|規則|心得|描述|備註|連結|網址|正文|條件/.test(t)
+   const options=/重要程度|類型|類別|評分|結果$/.test(t)
+   const value=({日期:'2026-12-23',時間:'15:30',評分:'4.5 / 5',重要程度:'普通',結果:'待確認',紀錄類型:'技術測試',任務類型:'一般任務',類型:'文字',類別:'公會活動'})[t]
+   return `<label class="${long?'full':''}"><span class="label">${t}</span>${long?`<textarea placeholder="輸入${t}…"></textarea>`:options?`<select><option>${value||'未指定'}</option><option>${t==='紀錄類型'?'人工驗收':'其他'}</option></select>`:`<input placeholder="輸入${t}" value="${value||(!i?'月影谷採集紀錄':'')}">`}</label>`
+  }).join('')}</div>`
+ case 'bench':
+  return `<div class="tabs">${buttons}</div><label class="label"><span id="collection">${f[0]}</span><input type="search" id="localSearch" placeholder="搜尋名稱或狀態"></label><section id="results">${names.map(line).join('')}</section><p id="empty" hidden>沒有相符項目</p>`
+ case 'map':
+  return `<svg class="trail" viewBox="0 0 700 200" fill="none" stroke="currentColor" stroke-width="2" aria-label="由營火出發，穿過山谷前往古塔" role="img"><path d="M290 0Q200 57 310 96T312 200" stroke="#659496" stroke-width="15" opacity=".6"/>
+   ${[0,1,2,3,4].map(i=>`<path opacity=".23" transform="translate(0 ${i*6})" d="M10 98Q90 116 141 80T288 52M410 135Q512 210 600 127T690 122"/>`).join('')}
+   <path d="M25 95 75 23 118 95M96 61 130 12 182 93M52 56l20-6 10 9 12-5 M342 69l36-58 43 54M387 43l29-36 43 56" fill="#a97a3d38"/>
+   <path d="M78 151 C154 51 255 185 345 120 S495 166 577 68" stroke="#963725" stroke-width="5" stroke-dasharray="9 7"/>
+   <path d="M545 65V14h13v10h12V14h15v10h12V14h12v51Zm25 0V45q7-12 14 0v20" fill="#8e5c2e36"/>
+   <path d="m45 174 32-49 34 49Zm21 0 12-21 12 21" fill="#d69c57"/>
+   <circle cx="345" cy="120" r="8" fill="#983c2a"/><g transform="translate(635 145)"><circle r="34"/><path d="M0-44 7-7 42 0 7 6 0 44-7 7-42 0-7-7Z" fill="#a16a36"/></g></svg><div class="row spread"><h3>營火　›　月影谷　›　古塔</h3><b>25 分鐘</b></div><div class="flourish">✦</div><label>遠征目標<input value="讀完採集手冊第一章"></label><p>近期紀錄　·　林道探索　20 分鐘</p>`
+ case 'seal':
+  return `<div class="stamp">${crest(theme)}</div>${id==='archive'?f.map(choice).join(''):id==='church'?'<h3>前往心靈茶館</h3><p>茶館使用獨立登入。正式入口會另開分頁。</p>':f.map((t,i)=>`<p><span class="label">${t}</span>　${t==='活動日期'?'12 月 23 日':/執行|交付方式/.test(t)?'離線模擬':['月影谷採集紀錄','整理卷宗並核對分類','彙整成一份摘要'][i]}</p>`).join('')}<div class="flourish">◇</div>`
+ case 'talk':
+  return `<div class="speaker"><img src="../public/guild-art/sample2-v1/characters/${id}/portrait.png" alt="${cast[id][0]}"><div><h3>${cast[id][0]}</h3><blockquote>${cast[id][1]}</blockquote>${f.map(choice).join('')}</div></div>`
+ case 'table':
+  if(id==='tarot')return `<div class="cards">${['星星','月亮','太陽'].map((n,i)=>`<button class="card" aria-label="翻開第 ${i+1} 張牌" data-face="${n}" aria-pressed="false">${crest('table')}</button>`).join('')}</div><p style="text-align:center">點選任一張牌，預覽翻面比例</p>`
+  return `<svg class="go" viewBox="0 0 300 300" role="img" aria-label="九路棋盤示意"><rect width="300" height="300" rx="5" fill="#dfad65"/>${Array.from({length:9},(_,i)=>`<path d="M22 ${22+32*i}h256M${22+32*i} 22v256" stroke="#57351d"/>`).join('')}${[[2,2],[2,6],[6,2],[6,6],[4,4]].map(([x,y])=>`<circle cx="${22+32*x}" cy="${22+32*y}" r="3"/>`).join('')}${[[6,2],[2,6],[6,6],[4,2],[3,3],[2,3],[2,4],[3,4]].map(([x,y],i)=>`<circle cx="${22+32*x}" cy="${22+32*y}" r="15" fill="${i%2?'#fffaea':'#222'}" stroke="#55321d"/>`).join('')}</svg><p style="text-align:center">九路示意　·　黑方行棋</p>`
+ }
+}
+function boot(){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],frame=$('#frame'),port=$('#port'),list=$('#menu'),jump=$('#jump'),q=$('#q'),filter=$('#filter'),family=$('#family')
+ let current=0,matched=[],timer,month,day
+ const pad=n=>String(n).padStart(2,'0')
+ const options=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')
+ filter.innerHTML='<option value="">全場景</option>'+options(rooms)
+ family.innerHTML=options(themes)
+ $('#inventory').innerHTML=rows.map((r,i)=>`<tr><td>${pad(i+1)}</td><td>${rooms[r.room]}</td><td><button data-index="${i}">${r.label}</button></td><td>${themes[r.theme]}</td></tr>`).join('')
+ function expand(on){
+  $('#app').classList.toggle('focus',on)
+  $('#shrink').hidden=!on
+  if(on)$('#shrink').focus()
+  else $('#expand').focus()
+ }
+ $('#expand').onclick=()=>expand(true)
+ $('#shrink').onclick=()=>expand(false)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shrink').hidden)expand(false)})
+ $('#report').onclick=()=>$('#analysis').showModal()
+ $('#dismiss').onclick=()=>$('#analysis').close()
+ $('#inventory').onclick=e=>{if(e.target.dataset.index){$('#analysis').close();go(+e.target.dataset.index)}}
+ const name=r=>r.id.startsWith('history')?`${r.label} · ${rooms[r.room]}`:r.label
+ function index(){
+  let group=-1
+  matched=[]
+  let html='',opts=''
+  rows.forEach((r,i)=>{
+   if(filter.value&&filter.value!==r.room)return
+   if(![rooms[r.room],themes[r.theme],r.label,r.entry,r.id,...r.fields].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))return
+   if(group!==r.group){group=r.group;html+=`<h3>${['主功能與跨場景入口','人物與檔案櫃','編輯、詳情與確認'][group]}</h3>`}
+   matched.push(i)
+   html+=`<button data-index="${i}"><small>${pad(i+1)}</small><span>${name(r)}</span></button>`
+   opts+=`<option value="${i}">${pad(i+1)}　${name(r)}</option>`
+  })
+  list.innerHTML=html||'<p>沒有相符情境</p>';jump.innerHTML=opts||'<option>沒有相符情境</option>'
+  $('#count').textContent=matched.length+' / 48'
+  $('#prev').disabled=$('#next').disabled=matched.length<2
+  if(matched.length)render(matched.includes(current)?current:matched[0])
+  else $('#pos').textContent='無相符項目'
+ }
+ function go(i){q.value=filter.value='';current=i;index()}
+ function notify(t){
+  const el=$('.toast');el.textContent=t;el.hidden=false
+  clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,1800)
+ }
+ function read(n){
+  const r=rows[current]
+  all('[data-page]').forEach((e,i)=>e.setAttribute('aria-pressed',i===n))
+  $('.reading').innerHTML=`<div class="label">卷　${['壹','貳','參'][n]}　／　${r.fields[2]}</div><h3>${['月影谷採集手冊','北境礦脈勘察','溪畔工坊見聞'][n]}</h3><div class="flourish">✧</div><p>${r.id==='library'?['第一道月光越過山脊時，河灣的銀葉草會舒展葉片。沿著石橋往北走，能在霧氣散去前看見整片銀白。','琥珀色礦脈藏在溪床西側。先沿著舊木樁標記路線，再把採得的樣本分袋編號。','水車轉動的聲音越過溪岸，學徒正替新做的短劍打磨護手。'][n]:`完成 ${3-n} 項任務，獲得 ${60-n*10} 點經驗。已把今天的研究摘要與參考資料歸入館藏。`}</p><div class="stamp">${crest(r.room==='library'?'book':'board')}</div>`
+ }
+ function calendar(){
+  const y=month.getFullYear(),m=month.getMonth()
+  $('#month').textContent=`${y} 年 ${m+1} 月`
+  $('.dates').innerHTML=[...'日一二三四五六'].map(t=>`<small>${t}</small>`).join('')+'<span></span>'.repeat(month.getDay())+Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>`<button class="day ${[4,15,23].includes(i+1)?'mark':''}" data-day="${i+1}" aria-pressed="${i+1===day}">${i+1}</button>`).join('')
+  $('#dateInfo').textContent=`${m+1} 月 ${day} 日　·　${({4:'清點倉庫',15:'研究交接',23:'15:30　採集筆記整理'})[day]||'尚無活動'}`
+ }
+ function progress(){
+  if(!$('#progress'))return
+  if(rows[current].id==='warehouse-categories'){$('progress').hidden=true;return}
+  $('progress').value=all('.items input:checked').length
+  $('#progress').textContent=$('progress').value+' / 3'
+ }
+ function render(i){
+  current=i
+  const r=rows[i],k=r.theme
+  jump.value=i;family.value=k
+  list.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  let active=list.querySelector(`[data-index="${i}"]`)
+  active.setAttribute('aria-current','true')
+  if(list.clientHeight && (active.offsetTop<list.scrollTop || active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight))active.scrollIntoView({block:'nearest'})
+  $('#pos').textContent=pad(matched.indexOf(i)+1)+' / '+pad(matched.length)
+  $('#where').textContent=r.entry.startsWith(rooms[r.room])?(r.entry===rooms[r.room]?r.entry+'　·　'+r.label:r.entry):rooms[r.room]+'　·　'+r.entry
+  $('#why').textContent=r.why
+  port.style.setProperty('--room',`url("../public/scene-art/v1.2/${r.room}.png")`)
+  frame.className='frame '+k;frame.dataset.id=r.id;frame.hidden=false;$('#reopen').hidden=true
+  const primary=({church:'前往茶館',archive:'關閉選單',settings:'套用設定','planner-detail':'編輯','game-dna-picker':'選用參考','guild-commission-preview':'確認委託','production-commission-dialog':'確認委託','warehouse-categories':'新增分類'})[r.id]||({book:'下一頁',scroll:'新增項目',calendar:'新增活動',board:'新增一則',folio:'儲存',bench:'檢視內容',seal:'確認',talk:'結束對話',map:'開始遠征',table:r.id==='tarot'?'外觀管理':'擺譜'})[k]
+  const extra=$('#stress').checked?`<div class="testcopy"><h3>長文測試 · ${r.label.repeat(4)}</h3><p>${'公會的任務紀錄與備註可能包含很長的文字，需要保留可閱讀的行距與完整的內容。'.repeat(6)}</p><p>${'FieldNotes_0123456789'.repeat(7)}</p><button>查看所有尚未完成的研究項目、工作紀錄與後續追蹤資料</button></div>`:''
+  frame.innerHTML=`<div class="skin" aria-hidden="true">${k==='book'?volume():''}</div>${k==='scroll'?'<i class="roller"></i><i class="roller bottom"></i>':''}
+    <header class="mast">${crest(k).replace('<svg','<svg class="sigil"')}<div><small>${rooms[r.room]}　/　${themes[k]}</small><h2 id="title">${r.label}</h2></div><button class="x" aria-label="關閉預覽">×</button></header>
+    <div class="inner" tabindex="0">${contents(r)}${extra}</div><footer><span class="meta">◆　${k==='book'?'館藏示例':'示意資料'}　／　${pad(i+1)}</span><div class="btns"><button data-back>${k==='book'?'上一頁':'返回'}</button><button class="primary">${primary}</button></div></footer><div class="toast" role="status" hidden></div>`
+  if($('#stress').checked){
+    const feature=frame.querySelector('.pin h3,.items li span,.line b,.speaker blockquote,.cols label span,.leaf b')
+    if(feature)feature.append(' ‧ 跨場景資料核對與長篇研究筆記彙整／ResearchNotes_1234567890')
+  }
+  if(k==='book')read(0)
+  if(k==='calendar'){month=new Date(2026,11,1);day=23;calendar()}
+  if(k==='scroll')progress()
+  if(k==='bench')$('#localSearch').oninput=e=>{
+    const items=all('#results .line');items.forEach(item=>item.hidden=!item.textContent.includes(e.target.value))
+    $('#empty').hidden=items.some(item=>!item.hidden)
+  }
+ }
+ frame.onchange=progress
+ function close(){frame.hidden=true;$('#reopen').hidden=false;$('#reopen').focus()}
+ $('#reopen').onclick=()=>{frame.hidden=false;$('#reopen').hidden=true;$('.x').focus()}
+ frame.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  const d=b.dataset,r=rows[current],k=r.theme
+  if(r.id==='archive'&&b.matches('.primary')||b.matches('.x')||b.matches('[data-back]')&&k!=='book'||k==='talk'&&b.matches('.primary'))return close()
+  if(d.page||k==='book'&&b.closest('footer')){
+    read(d.page?+d.page:(+$('.leaf[aria-pressed=true]').dataset.page+(b.matches('.primary')?1:2))%3)
+    $('.reading').scrollIntoView({block:'nearest'});return
+  }
+  if(d.month||d.day){if(d.month){month.setMonth(month.getMonth()+Number(d.month));day=1}else day=+d.day;calendar();if(d.day)$(`[data-day="${day}"]`).focus({preventScroll:true});return}
+  if(d.face){let flip=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',flip);b.innerHTML=flip?d.face:crest('table');b.setAttribute('aria-label',flip?d.face:'翻開牌面');return}
+  if(d.tab){all('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',t===b));$('#collection').textContent=b.textContent;return}
+  const paths={seraphina:['editor','pending','reception','reception'],seravia:['bounty@office','guild-master','guild-master','guild-master'],grik:['mine','mine','mine','mine'],wilhelmina:['mine'],brandr:['forge','forge','forge','forge'],velka:['warehouse','warehouse'],lyssewey:['church','tarot'],archive:['history','library']}
+  const to=d.choice?paths[r.id][+d.choice]:b.matches('.primary')?({today:'editor',recurring:'editor',calendar:'event-editor',memo:'event-editor'})[r.id]:null
+  if(to)return go(rows.findIndex(x=>x.id===to))
+  notify('樣式示意，沒有執行或儲存操作。')
+ }
+ list.onclick=e=>{const b=e.target.closest('button');if(b)render(+b.dataset.index)}
+ jump.onchange=()=>render(+jump.value)
+ q.oninput=filter.onchange=index
+ family.onchange=()=>go(rows.findIndex(r=>r.theme===family.value))
+ $('#stress').onchange=()=>render(current)
+ for(const step of [-1,1])$(step===1?'#next':'#prev').onclick=()=>render(matched[(matched.indexOf(current)+step+matched.length)%matched.length])
+ all('[data-size]').forEach(b=>b.onclick=()=>{
+  port.dataset.width=b.dataset.size;all('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ })
+ new ResizeObserver(()=>$('#size').textContent=port.clientWidth+' × '+port.clientHeight).observe(port)
+ index()
+}
+boot()
+</script>
+</body></html>

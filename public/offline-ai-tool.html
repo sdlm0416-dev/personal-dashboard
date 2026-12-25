@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>離線工具試接 · 個人工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/offline-ai-tool.js"></script>
+</head>
+<body>
+  <main class="panel" aria-labelledby="offline-tool-title">
+    <h1 id="offline-tool-title">離線工具試接</h1>
+    <p>此頁只處理內建合成待辦，結果由本機替身提供。</p>
+    <h2 id="offline-tool-task" hidden></h2>
+    <p id="offline-tool-status" role="status">讀取合成待辦中…</p>
+    <p id="offline-tool-error" role="alert" class="error" hidden></p>
+    <p id="offline-tool-result" hidden>合成成果：傳統紙船、雙體紙船、帆型紙船。</p>
+    <div id="offline-tool-actions" hidden>
+      <button class="button quiet" type="button" id="offline-tool-fail">模擬工具無法回應</button>
+      <button class="button primary" type="button" id="offline-tool-run">執行合成任務</button>
+    </div>
+    <p><a class="button quiet" id="offline-tool-return" href="/?view=ai-dashboard">返回 AI 儀表板</a></p>
+  </main>
+</body>
+</html>

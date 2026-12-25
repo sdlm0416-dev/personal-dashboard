@@ -1,0 +1,530 @@
+/* Each prop is a 1536 × 1024 cutout. The four corners use one scale (u = 100 source pixels).
+   Only paper, wood or leather between them is allowed to extend. */
+.object-scroll { display: contents; }
+:is(#guild-work, #scene-dialog, body > dialog)[data-object] {
+  --u: min(6.2vw, 8dvh, 4.4rem);
+  --cut: 220 210 210 220;
+  --edges: calc(2.2 * var(--u)) calc(2.1 * var(--u)) calc(2.1 * var(--u)) calc(2.2 * var(--u));
+  --pad-top: 1.02;
+  --pad-right: 1;
+  --pad-bottom: 1.15;
+  --pad-left: 1.12;
+  --text: #402217;
+  --gold: #6c341d;
+  --muted: #694128;
+  --accent: #802f22;
+  --line: #8b56275e;
+  --surface: #ffe9bf52;
+  --raised: #ffefc5a3;
+  --green: #325329;
+  --error: #872619;
+  --hand: var(--guild-menu-typeface, "DFKai-SB"), BiauKai, KaiTi, "Noto Serif TC", serif;
+  --edge-light: #fff6df50;
+  --stroke: #82512888;
+  --action: #743127;
+  width: min(var(--span, 72rem), 97vw);
+  max-width: none;
+  max-height: 95dvh;
+  margin: auto;
+  padding: calc(var(--pad-top) * var(--u)) calc(var(--pad-right) * var(--u))
+           calc(var(--pad-bottom) * var(--u)) calc(var(--pad-left) * var(--u));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: var(--text);
+  color-scheme: light;
+  font-family: var(--guild-menu-typeface, "Noto Serif TC"), PMingLiU, serif;
+  isolation: isolate;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+:is(#guild-work, #scene-dialog, body > dialog)[data-object]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  border-image: var(--object-image) var(--cut) fill / var(--edges);
+  filter: drop-shadow(0 .24rem .2rem #13070b85) drop-shadow(0 .6rem .85rem #13070b7d);
+}
+:is(#guild-work, #scene-dialog, body > dialog)[data-object]::backdrop {
+  background: #140c0d85;
+  backdrop-filter: blur(2px);
+}
+:is(#guild-work, body > dialog)[data-object][open] {
+  display: flex;
+  flex-direction: column;
+}
+:is(#guild-work, body > dialog, #scene-dialog)[data-object="seal"] {
+  --span: 46rem;
+  --u: min(6.2vw, 7.4dvh, 3rem);
+  --cut: 130 135 360 290;
+  --edges: calc(1.3 * var(--u)) calc(1.35 * var(--u)) calc(3.6 * var(--u)) calc(2.9 * var(--u));
+  --pad-left: 3.05;
+  --pad-right: 1.4;
+  --pad-bottom: 1.45;
+  min-height: min(22rem, 80dvh, 68vw);
+}
+:is(#guild-work, body > dialog)[data-object="folio"] {
+  --span: 53rem;
+  --u: min(6.2vw, 7.8dvh, 3.6rem);
+  --pad-right: 1.32;
+  --pad-left: 1.32;
+  --pad-bottom: 1.38;
+}
+:is(#guild-work, body > dialog)[data-object="scroll"] {
+  --span: 68rem;
+  --cut: 170 185 165 185;
+  --edges: calc(1.7 * var(--u)) calc(1.85 * var(--u)) calc(1.65 * var(--u)) calc(1.85 * var(--u));
+  --pad-top: 1.58;
+  --pad-left: 1.62;
+  --pad-right: 1.6;
+  --pad-bottom: 1.62;
+}
+:is(#guild-work, body > dialog):is([data-object="bench"], [data-object="table"]) {
+  --span: 82rem;
+  --cut: 155 170 155 170;
+  --edges: calc(1.55 * var(--u)) calc(1.7 * var(--u));
+  --pad-top: 1.14;
+  --pad-bottom: 1.13;
+  --pad-left: 1.14;
+  --pad-right: 1.14;
+  --text: #fae9cb;
+  --muted: #e1bf9a;
+  --gold: #ffd58b;
+  --line: #e3b07155;
+  --surface: #26130e40;
+  --raised: #412a21;
+  --edge-light: #150e1080;
+  --stroke: #d2a16b9e;
+  --action: #753c2c;
+  --accent: #ffcc8b;
+  --green: #d6eaa3;
+  --error: #ffc8a8;
+  color-scheme: dark;
+}
+#guild-work[data-object="table"] {
+  --u: min(5.8vw, 4.9dvh, 3.1rem);
+  --cut: 190 195 190 195;
+  --edges: calc(1.9 * var(--u)) calc(1.95 * var(--u));
+  --span: 98rem;
+  --pad-top: .9;
+  --pad-left: .96;
+  --pad-right: .96;
+  height: 96dvh;
+}
+#guild-work[data-object="board"] {
+  --cut: 400 220 190 210;
+  --edges: calc(4 * var(--u)) calc(2.2 * var(--u)) calc(1.9 * var(--u)) calc(2.1 * var(--u));
+  --pad-left: 2;
+  --pad-right: 1.72;
+  --pad-top: 1.38;
+  --pad-bottom: 1.63;
+  --span: 78rem;
+  min-height: min(90dvh, 57vw, 44rem);
+}
+#guild-work[data-object="calendar"] {
+  --cut: 315 220 280 243;
+  --edges: calc(3.15 * var(--u)) calc(2.2 * var(--u)) calc(2.8 * var(--u)) calc(2.43 * var(--u));
+  --pad-top: 1.42;
+  --pad-right: 1.52;
+  --pad-left: 1.52;
+  --pad-bottom: 1.72;
+  --span: 82rem;
+}
+#guild-work[data-object="map"] {
+  --cut: 145 445 348 270;
+  --edges: calc(1.45 * var(--u)) calc(4.45 * var(--u)) calc(3.48 * var(--u)) calc(2.7 * var(--u));
+  --pad-left: 1.55;
+  --pad-right: 3.2;
+  --pad-bottom: 1.48;
+  --span: 82rem;
+  min-height: min(84dvh, 50vw, 44rem);
+}
+#guild-work:where([data-object]) { min-height: min(54dvh, 32rem); }
+#guild-work[data-object] .guild-work-heading {
+  display: flex;
+  flex: none;
+  position: relative;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  margin: 0 .48rem .45rem;
+  padding: .2rem 0 .45rem;
+  gap: .45rem;
+}
+#guild-work[data-object] .guild-work-heading::before { content: none; }
+#guild-work[data-object] .guild-work-heading h2 {
+  flex: 1;
+  min-width: 0;
+  font: 400 clamp(1.36rem, 2.36vw, 2.12rem)/1.2 var(--hand);
+  letter-spacing: .1em;
+  color: inherit;
+  text-align: center;
+  padding-left: min(11vw, 4.2rem);
+}
+#guild-work[data-object] #guild-work-close {
+  font-size: .92rem;
+  padding: .4rem .15rem;
+  min-height: 2.2rem;
+  flex: none;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--accent);
+}
+#guild-work[data-object] #guild-work-close:hover { text-decoration: underline; text-underline-offset: .25em; }
+#guild-work[data-object] #guild-work-content, body > dialog[data-object] .object-scroll {
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--stroke) transparent;
+  padding: .45rem .62rem .65rem;
+  margin: 0;
+  background: none;
+}
+#guild-work[data-object] #guild-work-content { flex: 1 1 auto; }
+#guild-work[data-object] .panel {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: .62rem .55rem;
+}
+#guild-work[data-object] .panel > .section-heading:first-child,
+#guild-work[data-object] .metric > h2:first-child {
+  background: none;
+  margin: 0 0 .6rem;
+  padding: .1rem 0 .45rem;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+#guild-work[data-object] .section-heading { flex-wrap: wrap; }
+#guild-work[data-object] .section-heading h2 { color: var(--gold); }
+#guild-work[data-object] :is(.guild-room,.guild-library-pages,.workspace,.overview) > * { min-width: 0; }
+#guild-work[data-object] .error, body > dialog[data-object] .error { color: var(--error); background: var(--surface); }
+#guild-work[data-object]:not([data-surface="cockpit"],[data-object="table"]) :is(.button:not(.poster,.calendar-cell),input:not([type=checkbox],[type=radio]),textarea,select),
+body > dialog:is(#editor,[data-object])[data-object] :is(.button,input:not([type=checkbox],[type=radio]),textarea,select) {
+  min-width: 0;
+  max-width: 100%;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--edge-light);
+  border: 1px solid var(--stroke);
+  border-radius: .2rem;
+  box-shadow: none;
+  text-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#guild-work[data-object]:not([data-surface="cockpit"],[data-object="table"]) .button:is(.primary,[aria-pressed="true"]):not(.calendar-cell,.poster),
+body > dialog:is(#editor,[data-object])[data-object] .button.primary {
+  background: var(--action);
+  color: #fff2d5;
+  border-color: var(--stroke);
+}
+#guild-work[data-object]:not([data-surface="cockpit"]) :is(input,textarea)::placeholder,
+body > dialog[data-object] :is(input,textarea)::placeholder { color: var(--muted); }
+:is(#guild-work,body > dialog)[data-object] :is(input,textarea,select) { min-width: 0; max-width: 100%; }
+:is(#guild-work,body > dialog)[data-object] :is(button,input,textarea,select,a):focus-visible { outline-color: var(--accent); }
+#guild-work[data-object="bench"] #forge-handoffs { background: transparent; border: none; padding-inline: .55rem; }
+#guild-work[data-object="bench"] #guild-view { max-width: none; }
+#guild-work[data-object="bench"] .guild-work-heading::before {
+  content: "";
+  width: clamp(1.8rem, 3vw, 2.65rem);
+  aspect-ratio: 1;
+  background: var(--art-room-emblem) center / contain no-repeat;
+}
+#guild-work[data-object="bench"] .guild-work-heading h2 { padding-left: 1rem; }
+#guild-work[data-object="bench"] #pd-ai-forge {
+  background: transparent;
+  border: 0;
+}
+#guild-work[data-object="bench"] #pd-ai-forge .forge-heading { background: none; border: 0; }
+#guild-work[data-object="bench"] #pd-ai-forge .forge-scene { display: none; }
+#guild-work[data-object="bench"] #agent-cockpit .forge-paper a { color: #682b19; }
+#guild-work[data-object="table"] #katago-go h1 { color: #452811; }
+#guild-work[data-object="folio"] #settings .data-panel {
+  --text: #402217;
+  --muted: #61391f;
+  --gold: #6c341d;
+  color: var(--text);
+  background: none;
+}
+#guild-work[data-object="folio"] #settings .button.danger { color: #831e12; border-color: #932712; }
+#guild-work[data-object="calendar"] .entry-type { color: var(--gold); }
+#guild-work[data-object="bench"] :is(.guild-dispatch,.guild-meeting,.guild-flow,.guild-history) { border-top: 1px solid var(--line); }
+#guild-work[data-object="bench"] :is(.guild-dispatch,.guild-role) { padding-inline: .85rem; }
+#guild-work[data-object="bench"] :is(.warehouse-views,.warehouse-actions) { flex-wrap: wrap; }
+#guild-work[data-object="bench"] :is(.warehouse-views,.warehouse-actions) .button { color: var(--text); }
+#guild-work[data-object="bench"] .guild-task-state { color: var(--gold); }
+#guild-work[data-object="bench"] option, body > dialog[data-object="bench"] option { background: #402922; color: #ffebc5; }
+#guild-work[data-object="bench"][data-surface="cockpit"] { --span: 96rem; --u: min(4.5vw,5dvh); height: 95dvh; }
+#guild-work[data-object="table"] #guild-work-content { padding: .12rem; }
+#guild-work[data-object="scroll"] .priority { background: var(--surface); }
+#guild-work[data-guild-view="recurring"][data-object="scroll"] .guild-library-pages {
+  display: block; padding: 0; background: none; border: 0; box-shadow: none;
+}
+#guild-work[data-guild-view="recurring"][data-object="scroll"] :is(.guild-library-index,.guild-library-reader) {
+  padding: .5rem; overflow: visible; max-height: none;
+}
+#guild-work[data-object="seal"] #church .panel { background: none; }
+
+/* Notices, with a flexible project column and two lists on one continuous sheet. */
+#guild-work[data-object="board"] #guild-view { max-width: none; }
+#guild-work[data-object="board"] #guild-board:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+  padding: 0;
+  color: inherit;
+}
+#guild-work[data-object="board"] #guild-board .section-heading { color: var(--gold); }
+#guild-work[data-object="board"] #guild-board .guild-board-frame {
+  position: static;
+  width: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+#guild-work[data-object="board"] #guild-board .guild-board-controls,
+#guild-work[data-object="board"] #guild-board-fields,
+#guild-work[data-object="board"] #guild-board .guild-project-form {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem 1rem;
+  margin: 0;
+}
+#guild-work[data-object="board"] #guild-board-fields { flex: 1 1 30rem; }
+#guild-work[data-object="board"] #guild-board-fields .section-heading { width: 100%; margin: 0; }
+#guild-work[data-object="board"] #guild-board-fields .guild-project-form { flex: 2 1 16rem; }
+#guild-work[data-object="board"] #guild-board-fields label { flex: 1 1 9rem; min-width: 0; }
+#guild-work[data-object="board"] #guild-board .guild-board-papers {
+  display: grid;
+  position: static;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+  padding: .12rem;
+  overflow: visible;
+}
+#guild-work[data-object="board"] #guild-board .guild-board-papers h3 { color: var(--gold); font-size: 1.12rem; }
+#guild-work[data-object="board"] #guild-board .guild-board-papers > section { min-width: 0; margin: 0; }
+#guild-work[data-object="board"] #guild-board .guild-projects {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: .7rem;
+  margin-top: .4rem;
+}
+#guild-work[data-object="board"] #guild-board .guild-projects > li::before { content: none; }
+#guild-work[data-object="board"] #guild-board .guild-projects > li {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  padding: .7rem;
+  background: none;
+  border: 0;
+  font-size: .95rem;
+}
+#guild-work[data-object="board"] #guild-board .guild-projects > .notice-poster {
+  aspect-ratio: var(--art-paper-card-ratio);
+  align-self: start;
+  background: var(--art-paper-card) center / 100% 100% no-repeat;
+  color: #382517;
+  min-height: min-content;
+  padding: 23% 15% 22%;
+  gap: .4rem;
+}
+#guild-work[data-object="board"] #guild-board .notice-poster > * { min-width: 0; max-width: 100%; }
+#guild-work[data-object="board"] #guild-board .poster-title {
+  display: block;
+  max-height: 4.35em;
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+#guild-work[data-object="board"] #guild-board .notice-poster p { margin: .4rem 0 0; font-size: .85rem; }
+#guild-work[data-object="board"] #guild-board .poster-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+#guild-work[data-object="board"] #guild-board .poster-actions .button { padding: .25rem .45rem; min-height: 2.2rem; }
+#guild-work[data-object="board"] #guild-board .poster-actions .danger,
+#guild-work[data-object] :is(#memo-entries,#day-entries) .planner-delete { color: #842b19; }
+#guild-work #memo-entries > li { align-content: start; gap: .2rem; }
+#guild-work #memo-entries .planner-delete { justify-self: center; }
+#guild-work #resource-manager { padding-block: .7rem; border-block: 1px solid var(--line); margin-bottom: .8rem; }
+#guild-work #resource-type-form { align-items: end; }
+#guild-work #resource-type-form label { min-width: 0; flex: 1 1 12rem; }
+#guild-work[data-object="board"] #guild-board #guild-board-task-link { color: var(--accent); }
+#guild-work[data-object="board"] .memo-board, #guild-work[data-object="board"] .memo-board .month-heading { background: none; }
+#guild-work[data-object="board"] .memo-board .poster-grid { gap: .85rem; }
+#guild-work[data-object="map"] .expedition-map { background: #ffedc335; box-shadow: none; }
+#guild-work[data-object="map"] .expedition-countdown { font-family: var(--hand); }
+#guild-work[data-object="map"] .expedition-history { border-top: 1px solid var(--line); }
+
+/* History uses the approved volume with separate, independently scrollable leaves. */
+#guild-work[data-object="book"] {
+  width: min(97vw,132dvh,1536px);
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  padding: 0;
+  overflow: clip;
+}
+#guild-work[data-object="book"]::before { background: var(--object-image) center / contain no-repeat; border-image: none; }
+#guild-work[data-object="book"] .guild-work-heading {
+  position: absolute;
+  inset: 10% 20% auto 14%;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+#guild-work[data-object="book"] .guild-work-heading h2 { padding: 0; text-align: left; }
+#guild-work[data-object="book"] #guild-work-content { position: absolute; inset: 20% 12% 19% 13%; padding: 0; overflow: clip; }
+#guild-work[data-object="book"] #history { height: 100%; }
+#guild-work[data-object="book"] #history .guild-library-pages {
+  padding: 0; height: 100%; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11%; background: none;
+}
+#guild-work[data-object="book"] #history :is(.guild-library-index,.guild-library-reader) {
+  padding: .45rem; max-height: none; scrollbar-width: thin; min-height: 0;
+}
+#guild-work[data-object="book"] #history .guild-library-reader { padding-top: 0; margin-top: min(6vw,8dvh); }
+#guild-work[data-object="book"] #history h3 { font-family: var(--hand); font-size: 1.3rem; }
+#guild-work[data-object="book"] #history-form { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 760px) and (orientation: portrait) {
+  #guild-work[data-object="book"] { width: min(99vw,71dvh); aspect-ratio: 3 / 4; }
+  #guild-work[data-object="book"]::before { background-size: 200% 100%; background-position: left; }
+  #guild-work[data-object="book"] .guild-work-heading { inset: 9% 7% auto 25%; }
+  #guild-work[data-object="book"] #guild-work-content { inset: 20% 6% 18% 24%; overflow: auto; }
+  #guild-work[data-object="book"] #history .guild-library-pages { display: block; height: auto; }
+  #guild-work[data-object="book"] #history :is(.guild-library-index,.guild-library-reader) { margin-top: .5rem; overflow: visible; }
+}
+
+/* Portraits stay outside the writing area. The emblem sits in the upper left. */
+#scene-dialog[data-object] { --span: 50rem; --u: min(5.9vw,6dvh,3.1rem); max-height: 80dvh; }
+#scene-dialog[data-object="talk"] {
+  --cut: 290 180 190 250;
+  --edges: calc(2.9 * var(--u)) calc(1.8 * var(--u)) calc(1.9 * var(--u)) calc(2.5 * var(--u));
+  --pad-left: 2.7;
+  --pad-right: 1.28;
+  --pad-top: 1.42;
+  --pad-bottom: 1.4;
+  margin: auto max(3vw,calc(50vw - 37rem)) 6dvh auto;
+  width: min(65vw,48rem);
+  min-height: min(38dvh, 22rem);
+}
+#scene-dialog[data-object] .scene-dialog-copy {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: .4rem;
+  max-width: none;
+  max-height: 53dvh;
+  color: inherit;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#scene-dialog[data-object] .scene-portrait {
+  left: auto;
+  right: 96%;
+  width: 54%;
+  bottom: 0;
+  height: min(76dvh, 43rem);
+  translate: none;
+  object-position: right bottom;
+}
+#scene-dialog[data-object] .scene-dialog-heading { border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+#scene-dialog[data-object] .scene-dialog-heading h2 { font: 400 clamp(1.3rem,2.35vw,1.95rem)/1.3 var(--hand); color: var(--text); }
+#scene-dialog[data-object] :is(#scene-role,.button,#scene-dialog-actions .scene-link) { color: var(--accent); font-family: inherit; }
+#scene-dialog[data-object] .button { background: none; border: 0; box-shadow: none; padding: .3rem .55rem; }
+#scene-dialog[data-object] #scene-dialog-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 0 1rem; }
+#scene-dialog[data-object] #scene-dialog-actions .scene-link { border-color: var(--line); padding: .32rem .15rem; }
+#scene-dialog[data-object] #scene-dialog-actions .scene-link:hover { text-decoration: underline; }
+#scene-dialog[data-object="seal"] { --span: 37rem; }
+#scene-dialog[data-object="seal"] .scene-dialog-copy { padding-top: .9rem; }
+
+/* Nested windows keep the native modal, labelled heading and original form. */
+body > dialog[data-object] { --span: 49rem; --u: min(6.1vw, 7dvh, 3.28rem); }
+body > dialog[data-object]:is(#editor,#event-editor,#warehouse-editor) { --span: 44rem; }
+body > dialog[data-object="bench"] { --span: 62rem; }
+body > dialog[data-object] > :is(#editor-form,#event-form) {
+  display: flex; flex-direction: column; min-height: 0; gap: 0;
+}
+body > dialog[data-object] .section-heading:first-child {
+  padding: 0 .58rem .45rem;
+  margin: 0 0 .45rem;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--gold);
+}
+body > dialog[data-object] .section-heading:first-child h2 {
+  font: 400 clamp(1.2rem, 2vw, 1.72rem)/1.3 var(--hand);
+  color: var(--text);
+  min-width: 0;
+  max-height: 16dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+body > dialog[data-object] .section-heading:first-child button { flex: none; max-width: 42%; }
+body > dialog[data-object] :is(form,fieldset,.object-scroll,.form-grid > *) { min-width: 0; }
+body > dialog[data-object] :is(#editor-form,#event-form) > .object-scroll {
+  display: grid;
+  gap: .45rem;
+  grid-template-columns: minmax(0,1fr);
+}
+body > dialog[data-object] :is(legend,label,summary) { color: var(--gold); }
+body > dialog[data-object] :is(.library-meta,.planner-detail-meta) { grid-template-columns: minmax(0, 22%) minmax(0,1fr); }
+body > dialog[data-object] :is(.library-meta,.planner-detail-meta) dd { min-width: 0; overflow-wrap: anywhere; }
+body > dialog[data-object] .object-scroll > p { margin-block: .35rem; }
+body > dialog[data-object] .object-scroll > :empty:not(input,textarea,select) { margin-block: 0; }
+
+@media (max-width: 980px) {
+  #guild-work[data-object="scroll"] .workspace, #guild-work[data-object="map"] .expedition-layout { grid-template-columns: minmax(0,1fr); }
+  #guild-work[data-object="map"] { --pad-right: 1.25; --pad-bottom: 3.3; }
+}
+@media (max-width: 760px) {
+  #scene-dialog[data-object="talk"] {
+    width: min(96vw,38rem);
+    margin: auto auto 3dvh;
+    min-height: 0;
+    --pad-left: 1;
+    --pad-right: 1;
+  }
+  #scene-dialog[data-object="talk"] .scene-dialog-heading { padding-left: calc(1.65 * var(--u)); }
+  #scene-dialog[data-object="talk"] .scene-portrait {
+    bottom: 98%; right: 0; width: 100%; height: 25dvh; object-position: center bottom;
+  }
+  #scene-dialog[data-object] .scene-dialog-copy { max-height: 52dvh; }
+  #guild-work[data-object] .guild-work-heading { padding-block: 0 .25rem; margin: 0 .16rem .2rem; }
+  #guild-work[data-object] #guild-work-content, body > dialog[data-object] .object-scroll { padding-inline: .26rem; }
+  #guild-work[data-object] .panel { padding-inline: .15rem; }
+  #guild-work[data-object="scroll"] :is(.overview,.form-grid), #guild-work[data-object="board"] #guild-board .guild-board-papers { grid-template-columns: minmax(0,1fr); }
+  #guild-work[data-object="table"] { --u: min(3.2vw,4dvh); }
+  body > dialog[data-object] :is(.form-grid,.library-meta,.planner-detail-meta) { grid-template-columns: minmax(0,1fr); }
+  body > dialog[data-object] :is(.library-meta,.planner-detail-meta) dd { margin-bottom: .52rem; }
+}
+@media (max-width: 480px) {
+  #guild-work[data-object] .guild-work-heading h2 { padding-left: .25rem; text-align: left; font-size: 1.2rem; }
+  #guild-work[data-object] #guild-work-close { font-size: .81rem; }
+  #guild-work[data-object="bench"] :is(.guild-dispatch,.guild-role) { padding-inline: 0; }
+  body > dialog[data-object] .section-heading:first-child { padding-inline: .25rem; }
+  body > dialog[data-object] .section-heading:first-child button { padding-inline: .4rem; }
+  body > dialog[data-object="folio"] .section-heading:first-child { padding-left: 1rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #scene-dialog[data-object="talk"] { width: 65vw; margin: auto 4vw auto auto; --pad-left: 2.65; }
+  #scene-dialog[data-object="talk"] .scene-portrait { width: 53%; height: 75dvh; bottom: 0; right: 95%; }
+  #scene-dialog[data-object] .scene-dialog-copy { max-height: 57dvh; }
+  #guild-work[data-object="book"] .guild-work-heading { top: 7%; }
+  #guild-work[data-object="book"] #guild-work-content { top: 24%; }
+}

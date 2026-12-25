@@ -1,0 +1,18 @@
+{
+  "sheets": {
+    "rogues": { "file": "rogues.png", "columns": 7, "rows": 7 },
+    "monsters": { "file": "monsters.png", "columns": 12, "rows": 13 }
+  },
+  "hero": { "sheet": "rogues", "col": 0, "row": 1, "foot": [16, 30], "scale": 2, "flip": true, "color": "#93c7ff" },
+  "forest": [
+    { "sheet": "monsters", "col": 2, "row": 0, "foot": [13, 29], "scale": 2.5, "flip": false, "color": "#88bb48" },
+    { "sheet": "monsters", "col": 0, "row": 2, "foot": [16, 31], "scale": 3, "flip": false, "color": "#54d7a1" },
+    { "sheet": "monsters", "col": 6, "row": 6, "foot": [16, 23], "scale": 2, "lift": 25, "flip": false, "color": "#8175d2" }
+  ],
+  "mountain": [
+    { "sheet": "monsters", "col": 3, "row": 4, "foot": [16, 31], "scale": 2, "flip": false, "color": "#595b91" },
+    { "sheet": "monsters", "col": 2, "row": 7, "foot": [16, 31], "scale": 2.5, "flip": false, "color": "#99848a" },
+    { "sheet": "monsters", "col": 7, "row": 7, "foot": [16, 31], "scale": 2.5, "flip": false, "color": "#b6643e" }
+  ],
+  "boss": { "sheet": "monsters", "col": 1, "row": 11, "foot": [16, 31], "scale": 3, "flip": false, "color": "#d03f49" }
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖書館 · 館藏閱覽試樣</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#402016;--red:#882e1a;--type:"Noto Serif TC","PMingLiU",serif;--hand:"DFKai-SB","BiauKai","KaiTi",var(--type)}
+body{margin:0;color:var(--ink);font-family:var(--type);background:#20130f url("../public/scene-art/v1.2/library.png") center/cover no-repeat}
+main{height:100dvh;display:grid;place-items:center;overflow:hidden}
+main:has(#volume:not([hidden])){background:rgba(19,10,10,.48);backdrop-filter:blur(2px)}
+button{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer}
+button:hover,button:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:.22em}
+button:focus-visible{outline:2px dashed var(--red);outline-offset:1px}
+#open{font:600 24px var(--type);letter-spacing:.22em;color:#fff1cc;text-shadow:0 2px 3px #110807,0 1px 10px #180c08;padding:1em;background:#251208c9}
+#volume{width:min(94vw,126dvh,1536px);aspect-ratio:3/2;position:relative;container-type:inline-size;filter:drop-shadow(0 5px 4px #0e06069c) drop-shadow(0 18px 30px #0e0505a8)}
+.spread{position:absolute;inset:0;isolation:isolate;container-type:inline-size}
+img{position:absolute;inset:0;width:100%;height:auto;z-index:-1;pointer-events:none;user-select:none}
+.page{position:absolute;top:11.4%;bottom:19.7%;display:flex;flex-direction:column;min-height:0}
+#catalogue{left:14.3%;right:54.5%}
+#reading{left:54.35%;right:12.3%}
+header{flex:none}
+#catalogue header{text-align:center;padding-block:1.1cqw 1.5cqw}
+h1,h2,p{margin:0}
+h1,h2{font:normal 3.55cqw/1.35 var(--hand);letter-spacing:.11em}
+h1{padding-left:.18em;letter-spacing:.18em}
+#reading header{width:83%;padding-top:1.1cqw;min-height:12cqw}
+#reading h2{font-size:3.06cqw;letter-spacing:.04em;margin-top:.65cqw}
+.kicker{color:#743b24;font-size:1.22cqw;letter-spacing:.19em;font-weight:600}
+.decoration{display:flex;align-items:center;gap:1.2cqw;justify-content:center;margin-top:.75cqw}
+.decoration:before,.decoration:after{content:"";width:4cqw;border-bottom:1px solid #87502cb0}
+#entries,article{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#85593478 transparent}
+#entries{padding:0 .35cqw;display:grid;align-content:space-evenly}
+#entries button{position:relative;display:flex;align-items:baseline;gap:.65cqw;width:100%;font-size:1.73cqw;letter-spacing:.055em;text-align:left;padding:.67cqw 0;line-height:1.55}
+#entries button:before{content:"";width:.58cqw;height:.58cqw;align-self:center;margin-right:.26cqw;transform:rotate(45deg);flex:none}
+#entries button[aria-current]{color:var(--red);font-weight:700}
+#entries button[aria-current]:before{background:var(--red)}
+.dots{flex:1;border-bottom:2px dotted #6e44266e;transform:translateY(-.2em)}
+.num{font:normal 1.55cqw var(--hand);color:#6b3921}
+article{font-size:1.51cqw;line-height:2;letter-spacing:.036em;text-align:justify;line-break:strict;padding-right:.45cqw}
+article p{text-indent:2em;margin-bottom:.6em}
+.byline{display:flex;align-items:center;justify-content:flex-end;gap:1.2cqw;font:normal 1.75cqw var(--hand);margin:1.2cqw 1cqw 0 0;transform:rotate(-2deg);color:#592e1a}
+.seal{display:inline-block;color:#922618;font:normal 1.38cqw/1 var(--hand);padding:.15em;border:.14em double;border-radius:12%;letter-spacing:.02em;transform:rotate(6deg);opacity:.86}
+footer{height:3.6cqw;flex:none;display:flex;align-items:end;justify-content:space-between;font-size:1.28cqw;color:#61331f;letter-spacing:.1em}
+#catalogue footer{justify-content:center;font-family:var(--hand);font-size:1.46cqw}
+footer button{padding:.28em 0}
+#close{position:absolute;left:83.68%;width:7.5%;height:24%;top:1%;border-radius:22%;cursor:pointer}
+#close:focus-visible,#close:hover{outline:1px dashed #ffdb8c;outline-offset:-7px}
+#back{display:none}
+#folio{align-self:end;padding:.28em 0;white-space:nowrap}
+@media (max-width:830px) and (orientation:portrait),(max-width:650px){
+ #volume{width:min(100vw,72dvh);aspect-ratio:3/4;overflow:hidden}
+ .spread{width:200%;right:auto}
+ #volume.reader .spread{left:-100%}
+ #volume:not(.reader) #reading,#volume.reader #catalogue,#volume:not(.reader) #close{display:none}
+ #catalogue{left:13.1%;right:53.3%}
+ #reading{left:53.8%;right:11.4%}
+ #entries button{font-size:max(2.2cqw,15px);padding-block:.6em}
+ .num,.kicker{font-size:max(1.68cqw,12px)}
+ #reading header{min-height:12.5cqw}
+ #reading{bottom:17.6%}
+ article p{margin-bottom:.36em}
+ article{padding-bottom:.25em}
+ .byline{margin-top:.65em}
+ #reading h2{font-size:max(3cqw,19px)}
+ article{font-size:max(2.05cqw,15px);line-height:1.68}
+ .byline,#catalogue footer,footer,.seal{font-size:max(1.86cqw,13px)}
+ #back{display:inline-block}#folio{display:none}footer{height:max(6cqw,36px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #volume{width:min(98vw,148dvh)}
+ #entries button,article{font-size:max(1.65cqw,13px);line-height:1.6}
+ #entries{align-content:start}
+ footer,.num,.kicker,#catalogue footer{font-size:max(1.36cqw,11px)}
+ footer{height:26px}
+}
+</style>
+<main>
+<button id="open" hidden>翻閱館藏</button>
+<section id="volume" aria-label="圖書館館藏閱覽示意">
+ <div class="spread">
+  <img src="Guild-Library-Codex.png" alt="" width="1536" height="1024">
+  <section class="page" id="catalogue">
+   <header><h1>館藏目錄</h1><div class="decoration kicker">公會藏書　卷一</div></header>
+   <div id="entries"></div>
+   <footer><button id="shut">闔上書冊</button></footer>
+  </section>
+  <section class="page" id="reading" aria-live="polite">
+   <header><div id="chapter" class="kicker"></div><h2 id="title"></h2></header>
+   <article tabindex="0" aria-labelledby="title"></article>
+   <footer><button id="prev">‹ 前篇</button><button id="back">目錄</button><span id="folio"></span><button id="next">後篇 ›</button></footer>
+  </section>
+  <button id="close" title="闔上書冊（Esc）" aria-label="闔上書冊"></button>
+ </div>
+</section>
+</main>
+<script>
+const books=[
+ ['月影谷採集手記','野外紀行','春分','舊橋下的銀葉草沾滿晨露，遠看像一群歇在溪邊的白蛾。','採時只取外側兩片老葉。去年留下的三叢，如今已連成一片。','採集人　艾琳'],
+ ['北境礦脈勘察錄','礦山紀錄','穀雨','舊坑道的第三根支柱上，有前人刻下的一枚箭頭。沿箭頭往東走，石壁間便能看見一道青綠的細線。','回程時，礦工把第一塊樣石交給我，說要留給新來的學徒辨認。','勘察員　洛恩'],
+ ['河岸工坊見聞','工坊筆記','初夏','從河對岸就能聽見水輪轉動的聲音。今天爐邊沒有刀劍，長桌上整整齊齊擺著十二枚黃銅護角。','老師傅拿出一本厚重的舊書，在每個角上比了又比，才肯落下第一錘。','書記官　瑪爾'],
+ ['遠征隊行路簿','遠征紀錄','秋分','越過山脊時天已經黑了。嚮導在岔路口停下，把提燈舉過頭頂。很快，對岸也亮起一點橘光。','那是守橋人約好的信號。今晚終於能在屋簷下過夜了。','領隊　賽恩'],
+ ['冬日藏書修補記','館務手札','冬至','這冊書是從北方帶回來的，封皮裂了三處，書脊裡還夾著一片曬乾的月桂葉。','我用亞麻線把散頁重新縫好。合上書以前，又把那片葉子放回原來的地方。','藏書員　莉亞']
+]
+const $=s=>document.querySelector(s),volume=$('#volume'),nums=['一','二','三','四','五']
+let active=0
+books.forEach(([name],i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<span>'+name+'</span><span class="dots"></span><span class="num">'+nums[i]+'</span>'
+ button.onclick=()=>{volume.classList.add('reader');read(i);if(!$('#catalogue').getClientRects().length)$('article').focus({preventScroll:true})}
+ $('#entries').append(button)
+})
+function read(i){
+ active=(i+books.length)%books.length
+ const [title,kind,date,a,b,by]=books[active]
+ $('#chapter').textContent=kind+'　·　'+date
+ $('#title').textContent=title
+ $('article').innerHTML='<p>'+a+'</p><p>'+b+'</p><div class="byline">'+by+'<span class="seal" aria-hidden="true">公會<br>藏書</span></div>'
+ $('article').scrollTop=0
+ $('#folio').textContent='第'+nums[active]+'頁'
+ Array.from($('#entries').children).forEach((e,j)=>j===active?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'))
+}
+function shut(){
+ volume.hidden=true;$('#open').hidden=false;$('#open').focus({preventScroll:true})
+}
+$('#prev').onclick=()=>read(active-1)
+$('#next').onclick=()=>read(active+1)
+$('#back').onclick=()=>{volume.classList.remove('reader');$('#entries [aria-current]').focus()}
+$('#shut').onclick=$('#close').onclick=shut
+$('#open').onclick=()=>{volume.hidden=false;$('#open').hidden=true}
+$('main').onclick=e=>{if(e.target===$('main')&&!volume.hidden)shut()}
+document.addEventListener('keydown',e=>{
+ if(volume.hidden)return
+ if(e.key==='Escape')shut()
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){volume.classList.add('reader');read(active+(e.key==='ArrowRight'?1:-1))}
+})
+read(0)
+</script>
+</html>

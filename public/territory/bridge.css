@@ -1,0 +1,21 @@
+.guild-actions, .guild-markers { font: 600 14px/1.5 "Microsoft JhengHei",system-ui,sans-serif; color:#ffedbf; }
+.guild-actions { position:fixed; z-index:5; left:1rem; bottom:3.8rem; max-width:calc(100vw - 2rem); }
+.guild-actions summary, .guild-actions div, .guild-pin::before {
+  border:1px solid #b18950; border-radius:7px; box-shadow:0 3px 12px #0d080a80;
+  background:linear-gradient(165deg,#483124f7,#1d1720f7);
+}
+.guild-actions summary { padding:.45rem .85rem; width:fit-content; cursor:pointer; }
+.guild-actions div { position:absolute; left:0; bottom:calc(100% + 6px); padding:.4rem; width:min(20rem,85vw);
+  max-height:calc(100dvh - 12rem); overflow:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+.guild-actions button { height:auto; font-size:.86rem; padding:.45rem; white-space:normal; }
+.guild-markers { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.guild-pin { position:absolute; top:0; left:0; width:clamp(30px,5vw,82px); min-height:26px;
+  border:0; padding:0; background:none; box-shadow:none; font-size:0; pointer-events:auto; }
+.guild-pin::before { content:attr(aria-label); position:absolute; left:50%; top:0; transform:translate(-50%,-105%);
+  width:max-content; max-width:14em; color:#ffe8b8; font:600 clamp(11px,1vw,14px)/1.45 "Microsoft JhengHei",sans-serif; padding:3px 8px; }
+.guild-pin.guild-person::before { background:linear-gradient(#594038,#392330); color:#fff2cf; border-color:#f3c378; }
+.guild-pin.pin-compact:not(:hover,:focus-visible)::before { content:"◆"; color:#ffd486; padding:0 4px; border-radius:50%; }
+.guild-pin:is(:hover,:focus-visible) { background:transparent; border:0; outline:0; z-index:5; box-shadow:none; }
+.guild-pin:is(:hover,:focus-visible)::before { border-color:#ffdfa1; background:#704726; }
+.guild-pin[hidden], body.scenic :is(.guild-markers,.guild-actions) { display:none!important; }
+@media (max-height:440px) { .guild-actions { bottom:1rem; } .guild-actions div { max-height:52vh; } }

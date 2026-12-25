@@ -1,0 +1,53 @@
+/data/
+/.env
+/.env.*
+!/.env.example
+/node_modules/
+/adk/node_modules/
+*.tmp
+*.log
+# Generated Node compile cache from isolated layout tests. Keep the original local files.
+/.pd-layout-test-*/node-compile-cache/
+# User-provided 32rogues sheets are local assets, not for redistribution.
+/public/expedition/rogues.png
+/public/expedition/monsters.png
+
+# Local configuration and private storage
+.env
+.env.*
+!/.env.example
+*.env
+.envrc
+data/
+*.sqlite*
+*.db
+*.db-*
+*.sql
+*.sgf
+*.pem
+*.key
+*.p12
+secrets/
+private/
+backup/
+backups/
+*.bak
+*.backup
+*.old
+*.zip
+*.7z
+*.rar
+*.tar.gz
+# Local conversations and runtime output
+conversations/
+chats/
+chat-history/
+conversations*.json
+chat_history*.json
+chatgpt-export*.json
+*.jsonl
+*.ndjson
+.codex/
+codex-display-cache.json
+node_modules/
+/personal-dashboard-public/

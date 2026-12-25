@@ -1,0 +1,2 @@
+# User's self-contained Three.js build contains large inlined models and textures.
+public/territory/prototype.html -text -diff

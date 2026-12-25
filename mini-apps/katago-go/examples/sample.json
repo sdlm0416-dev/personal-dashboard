@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "games": [
+    {
+      "id": "sample-go-9",
+      "name": "合成測試棋譜",
+      "size": 9,
+      "komi": 7.5,
+      "rules": "chinese",
+      "player": "B",
+      "level": "rank_10k",
+      "setup": [],
+      "first": "B",
+      "moves": [
+        [
+          "B",
+          40
+        ],
+        [
+          "W",
+          20
+        ],
+        [
+          "B",
+          60
+        ],
+        [
+          "W",
+          58
+        ],
+        [
+          "B",
+          42
+        ]
+      ],
+      "status": "playing",
+      "result": null,
+      "dead": [],
+      "createdAt": "2026-12-18T00:00:00.000Z",
+      "updatedAt": "2026-12-18T00:00:00.000Z",
+      "analysis": {},
+      "branches": [
+        {
+          "name": "匯入變化 1",
+          "from": 3,
+          "moves": [
+            [
+              "W",
+              38
+            ],
+            [
+              "B",
+              22
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "quality": "fast",
+    "size": 19,
+    "komi": 7.5,
+    "level": "rank_10k"
+  }
+}

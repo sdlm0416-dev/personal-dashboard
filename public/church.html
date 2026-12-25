@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教會私密登入</title>
+  <link rel="stylesheet" href="/church-private.css">
+  <script type="module" src="/church-private.js"></script>
+</head>
+<body>
+  <main>
+    <h1>知遠・心靈茶館</h1>
+    <p>私密資料候選環境。請使用合成資料驗收。</p>
+    <p id="passphrase-policy">密語去除首尾空白後須至少 8 個字元，整段最多 256 位元組。</p>
+    <p id="message" role="status" tabindex="-1" hidden></p>
+    <form id="login" method="post">
+      <label>教會密語<input name="passphrase" type="password" autocomplete="off" required minlength="8" maxlength="256" aria-describedby="passphrase-policy"></label>
+      <button type="submit">登入</button>
+    </form>
+    <div id="workspace" hidden>
+      <button id="logout" type="button">登出</button>
+      <section aria-labelledby="chat-title">
+        <h2 id="chat-title">和知遠聊聊</h2>
+        <p>離線模擬。新對話預設只留在本次登入，開啟保存後才會存入私密備份。</p>
+        <div class="chat-layout">
+          <nav aria-label="私密對話">
+            <button id="chat-new" type="button">新對話</button>
+            <ul id="chat-list"></ul>
+          </nav>
+          <div id="chat-room" hidden>
+            <form id="chat-rename" method="post">
+              <label>對話名稱<input name="title" maxlength="120" required></label>
+              <button type="submit">重新命名</button>
+            </form>
+            <div class="chat-actions">
+              <button id="chat-save" type="button">開啟保存</button>
+              <button id="chat-delete" type="button">刪除對話</button>
+            </div>
+            <p id="chat-saving"></p>
+            <ol id="chat-messages" aria-label="訊息" aria-live="polite"></ol>
+            <p id="chat-progress" role="status"></p>
+            <form id="chat-send" method="post">
+              <label>訊息<textarea name="text" maxlength="2000" rows="3" required></textarea></label>
+              <button id="chat-submit" type="submit">送出</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="import-title">
+        <h2 id="import-title">種子預檢</h2>
+        <form id="preview" method="post">
+          <label>合成種子 JSON<input name="package" type="file" accept=".json,application/json" required></label>
+          <button type="submit">預檢</button>
+        </form>
+        <div id="plan" hidden>
+          <ul id="entries"></ul>
+          <button id="commit" type="button" hidden>確認匯入</button>
+        </div>
+      </section>
+      <section aria-labelledby="records-title">
+        <h2 id="records-title">種子審閱</h2>
+        <p>僅已批准且啟用的種子可供檢索。</p>
+        <p>確認加入後，候選文字會獨立保存，也會納入記憶匯出。</p>
+        <form id="memory-candidate" method="post">
+          <label>語意鍵<input name="key" maxlength="120" required></label>
+          <label>記憶類型<select name="type" required><option value="preference">偏好</option><option value="fact">事實</option><option value="value">價值</option><option value="observation">觀察</option><option value="event">事件</option></select></label>
+          <label>候選內容<textarea name="content" maxlength="8000" rows="3" required></textarea></label>
+          <button type="submit">加入待審閱記憶</button>
+        </form>
+        <form id="memory-edit" method="post" hidden>
+          <label>修訂內容<textarea name="content" maxlength="8000" rows="4" required></textarea></label>
+          <div class="chat-actions"><button type="submit">儲存修訂並送待審閱</button><button id="memory-cancel" type="button">取消修訂</button></div>
+        </form>
+        <button id="refresh" type="button">重新載入種子</button>
+        <ul id="records"></ul>
+      </section>
+      <section aria-labelledby="backup-title">
+        <h2 id="backup-title">私密備份與還原</h2>
+        <form id="backup" method="post">
+          <label>目前密語<input name="passphrase" type="password" autocomplete="off" required minlength="8" maxlength="256" aria-describedby="passphrase-policy"></label>
+          <button type="submit">下載加密備份</button>
+        </form>
+        <form id="memory-backup" method="post">
+          <label>目前密語<input name="passphrase" type="password" autocomplete="off" required minlength="8" maxlength="256" aria-describedby="passphrase-policy"></label>
+          <button type="submit">下載加密記憶匯出檔</button>
+        </form>
+        <form id="restore" method="post">
+          <label>私密備份 JSON<input name="backup" type="file" accept=".json,application/json" required></label>
+          <label>目前密語<input name="passphrase" type="password" autocomplete="off" required minlength="8" maxlength="256" aria-describedby="passphrase-policy"></label>
+          <label>備份密語<input name="backupPassphrase" type="password" autocomplete="off" required minlength="8" maxlength="256" aria-describedby="passphrase-policy"></label>
+          <label class="check"><input name="confirmed" type="checkbox" required>確認以所選備份還原，一般工作台資料維持原值</label>
+          <button type="submit">還原私密備份</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

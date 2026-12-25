@@ -1,0 +1,6 @@
+{
+  "name": "personal-dashboard-reception-adk",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@google/adk": "2.5.0" }
+}

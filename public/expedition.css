@@ -1,0 +1,58 @@
+.expedition-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  align-items: start;
+  gap: .9rem;
+}
+.expedition-history { grid-column: 1 / -1; }
+.expedition-form, .expedition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+}
+.expedition-form label { flex: 1 1 9rem; min-width: 0; }
+.expedition-form select, .expedition-form input { display: block; margin-top: .2rem; }
+.expedition-form p { flex-basis: 100%; }
+.expedition-actions, #expedition-next, #expedition-more { margin-top: .75rem; }
+.expedition-countdown {
+  color: var(--gold);
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+#expedition-details, #expedition-focused { margin-top: .35rem; overflow-wrap: anywhere; }
+.expedition-map {
+  margin-top: 1.15rem;
+  padding: .85rem .5rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: linear-gradient(100deg, #253328, #313020 55%, #39271e);
+}
+.expedition-map h3 { padding-inline: .35rem; }
+.expedition-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .25rem .65rem;
+}
+.expedition-record-details {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+}
+#expedition-retry { margin-bottom: .9rem; }
+.expedition-reward { margin: .75rem 0 0; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--gold); }
+#expedition-rest { margin-top: .75rem; margin-left: .35rem; }
+.expedition-rest-scene { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: .35rem; color: #fff0cb; background: radial-gradient(ellipse at 50% 100%, #95623b80, transparent 55%), linear-gradient(#28374b, #354c43); }
+.expedition-rest-scene[hidden] { display: none; }
+.expedition-rest-scene .rest-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.expedition-rest-scene .rest-character { position: absolute; bottom: 5%; left: 12%; max-width: 28%; max-height: 80%; object-fit: contain; image-rendering: pixelated; }
+.expedition-rest-scene .rest-emblem, .expedition-rest-scene strong { position: relative; z-index: 1; text-shadow: 0 2px 5px #151b20; }
+.rest-emblem { font-size: 1.85rem; }
+.expedition-map[data-mode="rest"] .expedition-stops { visibility: hidden; }
+.expedition-map[data-mode="rest"] .boss-hud { display: none; }
+@media (max-width: 940px) {
+  .expedition-layout { grid-template-columns: minmax(0, 1fr); }
+}

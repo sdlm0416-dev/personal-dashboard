@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遠征路線 · 戰鬥演練</title>
+  <link rel="stylesheet" href="./expedition/preview.css">
+  <link rel="stylesheet" href="./expedition/battle.css">
+  <script type="module" src="./expedition/preview.js"></script>
+</head>
+<body>
+  <main class="card expedition-map">
+    <div class="header">
+      <h1>遠征路線</h1>
+      <span class="route-status" id="stageLabel"></span>
+      <span class="timer-text" id="timerText" role="timer">00:40</span>
+    </div>
+    <div class="controls">
+      <label for="minutesInput">演練時間（秒）</label>
+      <input id="minutesInput" type="number" min="10" max="7200" value="40">
+      <button id="startBtn">開始遠征</button>
+      <button id="pauseBtn" class="secondary" disabled>暫停</button>
+      <button id="resetBtn" class="secondary">重置</button>
+    </div>
+    <div class="expedition-track" id="expedition-track">
+      <canvas width="640" height="180" aria-hidden="true"></canvas>
+      <div class="boss-hud" role="meter" aria-label="深淵魔王剩餘血量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+        <div class="boss-name">深淵魔王</div>
+        <div class="boss-bar-bg"><div class="boss-bar-fill"></div></div>
+      </div>
+    </div>
+    <progress id="expedition-progress" max="1" value="0" aria-label="小隊路線進度"></progress>
+    <ol class="expedition-stops"><li>營地</li><li>森林小怪</li><li>山道守衛</li><li>魔王城</li></ol>
+    <div class="controls">
+      <label for="seek">跳轉時間</label>
+      <output for="seek" id="elapsed"></output>
+      <input type="range" id="seek" min="0" max="40" step="0.01" value="0">
+      <button class="secondary jump" data-jump="0">森林 0%</button>
+      <button class="secondary jump" data-jump=".35">山道 35%</button>
+      <button class="secondary jump" data-jump=".75">魔王 75%</button>
+      <button class="secondary jump" data-jump=".99">最後 1%</button>
+      <button class="secondary jump" data-jump="1">終結 100%</button>
+      <button class="secondary jump" id="skip">快轉 5 秒</button>
+      <small>演練不寫入遠征紀錄</small>
+    </div>
+  </main>
+</body>
+</html>

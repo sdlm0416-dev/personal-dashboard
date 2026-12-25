@@ -1,0 +1,17 @@
+{
+  "name": "katago-go",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/core.test.js tests/server.test.js tests/board.test.js",
+    "test:engine": "node --test tests/real-engine.test.js",
+    "test:browser": "node tests/browser-smoke.js",
+    "test:all": "npm test && npm run test:engine",
+    "verify:runtime": "node scripts/verify-runtime.js"
+  }
+}

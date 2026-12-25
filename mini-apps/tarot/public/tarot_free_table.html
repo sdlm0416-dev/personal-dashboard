@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>78 張自由塔羅牌桌面 | 穩定防呆互動版</title>
+  <style>
+    /* Local utility styles used by this table. */
+    *, ::before, ::after { border: 0 solid #e2e8f0; }
+    body { line-height: 1.5; }
+    h2, p { margin: 0; }
+    button, input { font: inherit; color: inherit; }
+    button { margin: 0; padding: 0; background: transparent; cursor: pointer; }
+    .-mt-2 { margin-top:-0.5rem; }
+    .-translate-x-1\/2 { translate:-50% var(--tarot-y,0px); }
+    .-translate-y-2 { --tarot-y:-.5rem; }
+    .absolute { position:absolute; }
+    .active\:scale-95:active { scale:.95; }
+    .backdrop-blur-lg { backdrop-filter:blur(16px); }
+    .backdrop-blur-md { backdrop-filter:blur(12px); }
+    .bg-\[\#0e3fa9\] { background-color:#0e3fa9; }
+    .bg-amber-50 { background-color:#fffbeb; }
+    .bg-amber-500 { background-color:#f59e0b; }
+    .bg-black\/65 { background-color:#000000a6; }
+    .bg-blue-50 { background-color:#eff6ff; }
+    .bg-blue-50\/60 { background-color:#eff6ff99; }
+    .bg-emerald-50 { background-color:#ecfdf5; }
+    .bg-emerald-700 { background-color:#047857; }
+    .bg-rose-50 { background-color:#fff1f2; }
+    .bg-rose-700 { background-color:#be123c; }
+    .bg-slate-100 { background-color:#f1f5f9; }
+    .bg-slate-200 { background-color:#e2e8f0; }
+    .bg-slate-50 { background-color:#f8fafc; }
+    .bg-slate-900\/90 { background-color:#0f172ae5; }
+    .bg-white { background-color:#fff; }
+    .bg-white\/94 { background-color:#fffffff0; }
+    .bg-white\/95 { background-color:#fffffff2; }
+    .bg-white\/96 { background-color:#fffffff5; }
+    .border { border-width:1px; }
+    .border-\[\#0e3fa9\]\/40 { border-color:#0e3fa966; }
+    .border-2 { border-width:2px; }
+    .border-amber-200 { border-color:#fde68a; }
+    .border-b { border-bottom-width:1px; }
+    .border-blue-100 { border-color:#dbeafe; }
+    .border-blue-200 { border-color:#bfdbfe; }
+    .border-dashed { border-style:dashed; }
+    .border-emerald-200 { border-color:#a7f3d0; }
+    .border-l { border-left-width:1px; }
+    .border-rose-200 { border-color:#fecdd3; }
+    .border-slate-100 { border-color:#f1f5f9; }
+    .border-slate-200 { border-color:#e2e8f0; }
+    .border-slate-200\/80 { border-color:#e2e8f0cc; }
+    .border-slate-200\/90 { border-color:#e2e8f0e5; }
+    .border-t { border-top-width:1px; }
+    .border-white { border-color:#fff; }
+    .bottom-4 { bottom:1rem; }
+    .cursor-pointer { cursor:pointer; }
+    .fixed { position:fixed; }
+    .flex { display:flex; }
+    .flex-1 { flex:1 1 0%;min-height:0; }
+    .flex-col { flex-direction:column; }
+    .flex-wrap { flex-wrap:wrap; }
+    .font-bold { font-weight:700; }
+    .font-medium { font-weight:500; }
+    .font-semibold { font-weight:600; }
+    .gap-1 { gap:0.25rem; }
+    .gap-1\.5 { gap:0.375rem; }
+    .gap-2 { gap:0.5rem; }
+    .gap-2\.5 { gap:0.625rem; }
+    .gap-3 { gap:0.75rem; }
+    .grid { display:grid; }
+    .grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .group:hover .group-hover\:opacity-100 { opacity:1; }
+    .h-2\.5 { height:0.625rem; }
+    .h-20 { height:5rem; }
+    .h-24 { height:6rem; }
+    .h-6 { height:1.5rem; }
+    .h-8 { height:2rem; }
+    .h-full { height:100%; }
+    .h-screen { height:100vh; }
+    .hover\:bg-\[\#164ec7\]:hover { background-color:#164ec7; }
+    .hover\:bg-amber-100:hover { background-color:#fef3c7; }
+    .hover\:bg-blue-100:hover { background-color:#dbeafe; }
+    .hover\:bg-blue-50:hover { background-color:#eff6ff; }
+    .hover\:bg-emerald-100:hover { background-color:#d1fae5; }
+    .hover\:bg-rose-50:hover { background-color:#fff1f2; }
+    .hover\:bg-rose-600:hover { background-color:#e11d48; }
+    .hover\:bg-slate-200:hover { background-color:#e2e8f0; }
+    .hover\:bg-slate-50:hover { background-color:#f8fafc; }
+    .hover\:border-\[\#0e3fa9\]\/40:hover { border-color:#0e3fa966; }
+    .hover\:border-slate-300:hover { border-color:#cbd5e1; }
+    .items-center { align-items:center; }
+    .items-start { align-items:flex-start; }
+    .justify-between { justify-content:space-between; }
+    .justify-center { justify-content:center; }
+    .leading-none { line-height:1; }
+    .leading-relaxed { line-height:1.625; }
+    .leading-tight { line-height:1.25; }
+    .left-1\/2 { left:50%; }
+    .left-3 { left:0.75rem; }
+    .max-w-\[78px\] { max-width:78px; }
+    .max-w-5xl { max-width:64rem; }
+    .mb-2 { margin-bottom:0.5rem; }
+    .ml-0\.5 { margin-left:0.125rem; }
+    .mt-0\.5 { margin-top:0.125rem; }
+    .mt-1 { margin-top:0.25rem; }
+    .mt-2\.5 { margin-top:0.625rem; }
+    .mx-0\.5 { margin-inline:0.125rem; }
+    .opacity-0 { opacity:0; }
+    .opacity-100 { opacity:1; }
+    .opacity-60 { opacity:0.6; }
+    .overflow-hidden { overflow:hidden; }
+    .overflow-y-auto { overflow-y:auto; }
+    .p-1 { padding:0.25rem; }
+    .p-2 { padding:0.5rem; }
+    .p-3\.5 { padding:0.875rem; }
+    .p-4 { padding:1rem; }
+    .pl-2 { padding-left:0.5rem; }
+    .pointer-events-auto { pointer-events:auto; }
+    .pointer-events-none { pointer-events:none; }
+    .pt-2\.5 { padding-top:0.625rem; }
+    .px-0\.5 { padding-inline:0.125rem; }
+    .px-1 { padding-inline:0.25rem; }
+    .px-1\.5 { padding-inline:0.375rem; }
+    .px-2 { padding-inline:0.5rem; }
+    .px-3 { padding-inline:0.75rem; }
+    .px-3\.5 { padding-inline:0.875rem; }
+    .px-4 { padding-inline:1rem; }
+    .px-5 { padding-inline:1.25rem; }
+    .px-6 { padding-inline:1.5rem; }
+    .py-0\.5 { padding-block:0.125rem; }
+    .py-1\.5 { padding-block:0.375rem; }
+    .py-2 { padding-block:0.5rem; }
+    .py-2\.5 { padding-block:0.625rem; }
+    .py-3 { padding-block:0.75rem; }
+    .py-4 { padding-block:1rem; }
+    .relative { position:relative; }
+    .right-0 { right:0; }
+    .right-1 { right:0.25rem; }
+    .right-1\.5 { right:0.375rem; }
+    .right-3 { right:0.75rem; }
+    .rounded { border-radius:.25rem; }
+    .rounded-2xl { border-radius:1rem; }
+    .rounded-full { border-radius:9999px; }
+    .rounded-lg { border-radius:.5rem; }
+    .rounded-md { border-radius:.375rem; }
+    .rounded-xl { border-radius:.75rem; }
+    .select-none { user-select:none; }
+    .shadow { box-shadow:0 1px 3px #0002; }
+    .shadow-2xl { box-shadow:0 25px 50px #0004; }
+    .shadow-lg { box-shadow:0 10px 15px #0002; }
+    .shadow-sm { box-shadow:0 1px 2px #0001; }
+    .shrink-0 { flex-shrink:0; }
+    .space-y-3 > :not(.hidden) ~ :not(.hidden) { margin-top:.75rem; }
+    .space-y-4 > :not(.hidden) ~ :not(.hidden) { margin-top:1rem; }
+    .text-\[\#0e3fa9\] { color:#0e3fa9; }
+    .text-\[10px\] { font-size:10px; }
+    .text-\[11px\] { font-size:11px; }
+    .text-\[7px\] { font-size:7px; }
+    .text-\[8px\] { font-size:8px; }
+    .text-\[9px\] { font-size:9px; }
+    .text-2xl { font-size:1.5rem;line-height:2rem; }
+    .text-3xl { font-size:1.875rem;line-height:2.25rem; }
+    .text-4xl { font-size:2.25rem;line-height:2.5rem; }
+    .text-amber-800 { color:#92400e; }
+    .text-base { font-size:1rem;line-height:1.5rem; }
+    .text-center { text-align:center; }
+    .text-emerald-700 { color:#047857; }
+    .text-emerald-800 { color:#065f46; }
+    .text-red-700 { color:#b91c1c; }
+    .text-rose-600 { color:#e11d48; }
+    .text-rose-700 { color:#be123c; }
+    .text-sky-700 { color:#0369a1; }
+    .text-slate-400 { color:#94a3b8; }
+    .text-slate-500 { color:#64748b; }
+    .text-slate-600 { color:#475569; }
+    .text-slate-700 { color:#334155; }
+    .text-slate-800 { color:#1e293b; }
+    .text-slate-900 { color:#0f172a; }
+    .text-sm { font-size:.875rem;line-height:1.25rem; }
+    .text-white { color:#fff; }
+    .text-xs { font-size:.75rem;line-height:1rem; }
+    .top-0 { top:0; }
+    .top-1 { top:0.25rem; }
+    .top-1\.5 { top:0.375rem; }
+    .top-16 { top:4rem; }
+    .top-3 { top:0.75rem; }
+    .tracking-wide { letter-spacing:.025em; }
+    .transition { transition:background-color .15s,border-color .15s,color .15s,opacity .15s,scale .15s; }
+    .transition-colors { transition:color .15s,background-color .15s,border-color .15s; }
+    .translate-y-0 { --tarot-y:0px; }
+    .truncate { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .w-12 { width:3rem; }
+    .w-2\.5 { width:0.625rem; }
+    .w-6 { width:1.5rem; }
+    .w-8 { width:2rem; }
+    .w-full { width:100%; }
+    .w-px { width:1px; }
+    .w-screen { width:100vw; }
+    .z-\[1000\] { z-index:1000; }
+    .z-\[900\] { z-index:900; }
+    .z-\[950\] { z-index:950; }
+    .z-\[960\] { z-index:960; }
+    .hidden { display:none; }
+    @media (min-width: 640px) {
+      .sm\:inline { display:inline; }
+      .sm\:text-sm { font-size:.875rem;line-height:1.25rem; }
+      .sm\:w-\[370px\] { width:370px; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display:flex; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:block { display:block; }
+      .lg\:flex-row { flex-direction:row; }
+    }
+    .text-amber-700 { color: #b45309; }
+    .tracking-wider { letter-spacing: .05em; }
+    .w-\[96\%\] { width: 96%; }
+
+    :root {
+      --card-w: 84px;
+      --card-h: 138px;
+      --royal-blue: #0e3fa9;
+      --royal-blue-mid: #164ec7;
+      --royal-blue-dark: #092b78;
+      --table-bg: #f4f5f7;
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --card-w: 98px;
+        --card-h: 162px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Serif TC', 'Microsoft JhengHei', serif;
+      background-color: var(--table-bg);
+      color: #1f2937;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* 淺灰白（#f4f5f7）搭配柔和幾何圓弧線條底紋 */
+    .table-surface {
+      background-color: #f4f5f7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e3e6ec' stroke-width='1.1'%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='0' cy='0' r='39'/%3E%3Ccircle cx='80' cy='0' r='39'/%3E%3Ccircle cx='0' cy='80' r='39'/%3E%3Ccircle cx='80' cy='80' r='39'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .table-surface.wash-mode {
+      cursor: none;
+    }
+
+    /* 虛擬手掌影響圈 */
+    #hand-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 880;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      border: 2px dashed rgba(14, 63, 169, 0.42);
+      background: radial-gradient(circle, rgba(14, 63, 169, 0.12) 0%, rgba(14, 63, 169, 0.04) 58%, transparent 76%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    #hand-cursor.visible {
+      opacity: 1;
+    }
+
+    #hand-cursor.pressing {
+      border-style: solid;
+      border-color: rgba(14, 63, 169, 0.78);
+      background: radial-gradient(circle, rgba(14, 63, 169, 0.2) 0%, rgba(22, 78, 199, 0.08) 60%, transparent 78%);
+    }
+
+    #hand-cursor .hand-icon {
+      font-size: 26px;
+      opacity: 0.85;
+      filter: drop-shadow(0 2px 6px rgba(14, 63, 169, 0.22));
+      transition: transform 0.15s ease;
+    }
+
+    #hand-cursor.pressing .hand-icon {
+      transform: scale(0.9) rotate(-8deg);
+    }
+
+    /* 單張塔羅牌外層容器 */
+    .tarot-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--card-w);
+      height: var(--card-h);
+      perspective: 1000px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+      transform-origin: center center;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    }
+
+    .tarot-card.instant,
+    .tarot-card.dragging {
+      transition: none !important;
+    }
+
+    .tarot-card.dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 18px 24px rgba(14, 63, 169, 0.25));
+    }
+
+    .table-surface.wash-mode .tarot-card {
+      cursor: none;
+    }
+
+    .tarot-card:not(.dragging):not(.instant):hover {
+      filter: drop-shadow(0 10px 18px rgba(14, 63, 169, 0.22));
+    }
+
+    /* 上方抽牌區微弱提示框 */
+    #draw-zone-hint {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 760px);
+      height: 152px;
+      border: 1.5px dashed rgba(14, 63, 169, 0.22);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.35s ease, border-color 0.35s ease;
+    }
+    @media (min-width: 768px) {
+      #draw-zone-hint {
+        height: 176px;
+      }
+    }
+    #draw-zone-hint.has-cards {
+      opacity: 0.28;
+    }
+    #draw-zone-hint span {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(14, 63, 169, 0.55);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      transition: opacity 0.3s ease;
+    }
+    #draw-zone-hint.has-cards span {
+      opacity: 0;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* 深寶藍色（#0e3fa9）星空點綴牌背 + 白色圓角邊框 + 柔和陰影 */
+    .card-back {
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-back-art {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background-color: var(--royal-blue);
+      background-image:
+        radial-gradient(circle at 22% 24%, #fde047 0 1.4px, transparent 1.8px),
+        radial-gradient(circle at 76% 18%, #facc15 0 1.6px, transparent 2px),
+        radial-gradient(circle at 46% 52%, #fde047 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at 80% 72%, #facc15 0 1.5px, transparent 1.9px),
+        radial-gradient(circle at 18% 76%, #fde047 0 1.3px, transparent 1.7px),
+        radial-gradient(circle at 38% 86%, #facc15 0 1.3px, transparent 1.7px),
+        radial-gradient(circle at 64% 34%, rgba(255, 255, 255, 0.78) 0 0.9px, transparent 1.3px),
+        radial-gradient(circle at 28% 58%, rgba(255, 255, 255, 0.6) 0 0.85px, transparent 1.2px),
+        radial-gradient(circle at 86% 42%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.2px),
+        linear-gradient(145deg, var(--royal-blue-mid) 0%, var(--royal-blue) 52%, var(--royal-blue-dark) 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-back-art::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 4px;
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      pointer-events: none;
+    }
+
+    .card-back-art::after {
+      content: "✦ ✧ · ✦";
+      position: absolute;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(253, 224, 71, 0.68);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    /* 外觀管理：預設桌面背景與卡背樣式 */
+    .table-surface.bg-midnight {
+      background-color: #0b132b;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.12), transparent 45%),
+        linear-gradient(160deg, #0b132b 0%, #1c2541 55%, #0f172a 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .table-surface.bg-wood {
+      background-color: #6b4423;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 6px),
+        linear-gradient(135deg, #7f5539 0%, #6b4423 50%, #58351a 100%);
+      background-size: auto;
+    }
+
+    .table-surface.bg-custom {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .card-back-art.back-purple {
+      background-color: #3b0764;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.25) 0%, transparent 60%),
+        linear-gradient(145deg, #581c87 0%, #3b0764 55%, #1e1b4b 100%);
+    }
+    .card-back-art.back-purple::before {
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    .card-back-art.back-purple::after {
+      content: "☽ ✦ ☾";
+      color: rgba(253, 224, 71, 0.85);
+      transform: none;
+      font-size: 13px;
+    }
+
+    .card-back-art.back-ivory {
+      background-color: #fdfbf7;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(180, 138, 60, 0.08) 0, rgba(180, 138, 60, 0.08) 1px, transparent 1px, transparent 7px),
+        linear-gradient(145deg, #fffdf9 0%, #f5efe1 100%);
+    }
+    .card-back-art.back-ivory::before {
+      border: 1.5px solid rgba(180, 138, 60, 0.72);
+    }
+    .card-back-art.back-ivory::after {
+      content: "❖";
+      color: rgba(180, 138, 60, 0.85);
+      transform: none;
+      font-size: 20px;
+    }
+
+    .card-back-art.back-custom {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .card-back-art.back-custom::before,
+    .card-back-art.back-custom::after {
+      display: none;
+    }
+
+    /* 外觀抽屜滑動 */
+    #theme-sidebar {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #theme-sidebar.collapsed {
+      transform: translateX(100%);
+    }
+
+    .theme-tab.active {
+      background: #0e3fa9;
+      color: #ffffff;
+    }
+
+    .asset-card.active {
+      border-color: #0e3fa9;
+      box-shadow: 0 0 0 2px rgba(14, 63, 169, 0.28);
+    }
+
+    /* 典雅米白色塔羅牌面 */
+    .card-front {
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 10px;
+      transform: rotateY(180deg);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-front-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #fffdf8 0%, #f5efe4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 4px;
+      position: relative;
+      text-align: center;
+    }
+
+    .card-front-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.28s ease;
+    }
+
+    /* 逆位旋轉 180 度 */
+    .card-front.reversed .card-front-content {
+      transform: rotateZ(180deg);
+    }
+
+    .suit-major .card-front-frame { border-color: #c8a24a; }
+    .suit-wands .card-front-frame { border-color: #d97706; }
+    .suit-cups .card-front-frame { border-color: #0284c7; }
+    .suit-swords .card-front-frame { border-color: #475569; }
+    .suit-pentacles .card-front-frame { border-color: #15803d; }
+
+    /* 側邊欄滑動 */
+    #sidebar {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #sidebar.collapsed {
+      transform: translateX(100%);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.18);
+      border-radius: 9999px;
+    }
+
+    #toast {
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .mode-pill.active {
+      background: var(--royal-blue);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(14, 63, 169, 0.26);
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- 虛擬手掌影響圈 -->
+  <div id="hand-cursor" aria-hidden="true">
+    <span class="hand-icon">🖐️</span>
+  </div>
+
+  <!-- 頂部浮動狀態列 -->
+  <header class="fixed top-3 left-3 right-3 z-[900] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/94 backdrop-blur-md shadow-sm border border-slate-200/90">
+      <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-[#0e3fa9] transition-colors"></span>
+      <span class="text-sm font-bold tracking-wide text-slate-800">星夜塔羅桌面</span>
+      <span id="mode-hint" class="hidden sm:inline text-xs text-slate-500 border-l border-slate-200 pl-2">
+        抽牌 / 拖曳模式
+      </span>
+      <span class="text-xs font-semibold text-[#0e3fa9] bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
+        <span id="table-card-count">0</span> 張在桌上
+      </span>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/94 backdrop-blur-md shadow-sm border border-slate-200/90 text-xs text-slate-600">
+        已翻開 <strong id="revealed-count" class="text-[#0e3fa9] font-bold">0</strong> / 78 張
+      </div>
+      <button
+        id="btn-toggle-theme"
+        class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-slate-50 backdrop-blur-md shadow-sm border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 transition active:scale-95"
+      >
+        <span>🎨</span>
+        <span>外觀管理</span>
+      </button>
+      <button
+        id="btn-toggle-sidebar"
+        class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-slate-50 backdrop-blur-md shadow-sm border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 transition active:scale-95"
+      >
+        <span>📖</span>
+        <span>解牌紀錄</span>
+        <span id="sidebar-badge" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-[#0e3fa9] text-white hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 桌面主畫布 -->
+  <div id="draw-zone-hint" aria-hidden="true">
+    <span>已抽出的牌（點擊翻開）</span>
+  </div>
+  <main id="table-surface" class="table-surface flex-1" aria-label="78張塔羅牌自由桌面"></main>
+
+  <!-- 底部浮動控制列 -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[900] w-[96%] max-w-5xl pointer-events-none">
+    <div class="pointer-events-auto flex flex-col lg:flex-row items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/90">
+      <!-- 雙操作模式切換 -->
+      <div class="flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/80 shrink-0">
+        <button id="mode-draw" class="mode-pill active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-1">
+          <span>👆</span> 抽牌 / 拖曳
+        </button>
+        <button id="mode-wash" class="mode-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-1">
+          <span>🖐️</span> 用手洗牌（揉牌）
+        </button>
+      </div>
+
+      <div class="hidden lg:block w-px h-6 bg-slate-200 mx-0.5"></div>
+
+      <!-- 洗牌與排列按鈕 -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <button data-action="cut" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 text-[#0e3fa9] border border-blue-200 hover:bg-blue-100 transition active:scale-95">
+          ✂️ 切牌
+        </button>
+        <button data-action="riffle" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 text-[#0e3fa9] border border-blue-200 hover:bg-blue-100 transition active:scale-95">
+          🔀 交疊洗牌
+        </button>
+        <button data-action="overhand" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 text-[#0e3fa9] border border-blue-200 hover:bg-blue-100 transition active:scale-95">
+          🃏 印度洗牌
+        </button>
+        <button data-action="scatter" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition active:scale-95">
+          🌌 散落桌面
+        </button>
+        <button data-action="line" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition active:scale-95">
+          📏 直線展開
+        </button>
+        <button data-action="fan" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition active:scale-95">
+          🪭 扇形攤牌
+        </button>
+        <button data-action="stack" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95">
+          📚 收合整牌
+        </button>
+        <button data-action="unflip" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition active:scale-95">
+          ↻ 蓋回牌背
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 右側可收合「解牌紀錄」抽屜 -->
+  <aside
+    id="sidebar"
+    class="collapsed fixed top-0 right-0 h-full w-full sm:w-[370px] z-[950] bg-white/96 backdrop-blur-lg shadow-2xl border-l border-slate-200 flex flex-col"
+    aria-label="解牌紀錄抽屜"
+  >
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">解牌紀錄</h2>
+        <p class="text-xs text-slate-500 mt-0.5">依翻牌順序記錄，支援一鍵複製全部結果</p>
+      </div>
+      <button id="btn-close-sidebar" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+        ✕
+      </button>
+    </div>
+
+    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+      <button id="btn-copy-all" class="flex-1 py-2 px-3 rounded-xl bg-[#0e3fa9] hover:bg-[#164ec7] text-white text-xs font-semibold shadow-sm transition active:scale-95">
+        📋 一鍵複製全部結果
+      </button>
+      <button id="btn-clear-list" class="py-2 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition active:scale-95">
+        清空紀錄
+      </button>
+    </div>
+
+    <div id="sidebar-list" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3">
+      <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center px-6 text-slate-400">
+        <div class="text-4xl mb-2 opacity-60">✨</div>
+        <p class="text-sm font-medium text-slate-600">尚未翻開任何牌</p>
+        <p class="text-xs mt-1 leading-relaxed">
+          使用「抽牌 / 拖曳」模式輕點牌面即可 3D 翻牌，所有翻開的牌義與正逆位都會即時記錄在這裡。
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右側可收合「外觀管理」抽屜（背景與卡背匯入、選擇、刪除） -->
+  <aside
+    id="theme-sidebar"
+    class="collapsed fixed top-0 right-0 h-full w-full sm:w-[370px] z-[960] bg-white/96 backdrop-blur-lg shadow-2xl border-l border-slate-200 flex flex-col"
+    aria-label="外觀管理抽屜"
+  >
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">外觀管理</h2>
+        <p class="text-xs text-slate-500 mt-0.5">自訂桌面背景與卡背樣式（自動儲存於瀏覽器）</p>
+      </div>
+      <button id="btn-close-theme" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- 分頁切換 -->
+    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+      <button id="tab-bg" class="theme-tab active flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition">
+        🖼️ 桌面背景
+      </button>
+      <button id="tab-back" class="theme-tab flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition">
+        🎴 卡背 / 卡面樣式
+      </button>
+    </div>
+
+    <!-- 內容區：桌面背景 -->
+    <div id="panel-bg" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+      <label class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-[#0e3fa9]/40 bg-blue-50/60 hover:bg-blue-50 text-[#0e3fa9] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition">
+        <span>＋ 匯入背景圖片</span>
+        <input id="input-upload-bg" type="file" accept="image/*" class="hidden" />
+      </label>
+      <p class="text-[11px] text-slate-500 -mt-2 text-center">建議小於 2MB，上傳後將自動存入 localStorage</p>
+      <div id="bg-grid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- 內容區：卡背 / 卡面樣式 -->
+    <div id="panel-back" class="hidden flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+      <label class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-[#0e3fa9]/40 bg-blue-50/60 hover:bg-blue-50 text-[#0e3fa9] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition">
+        <span>＋ 匯入卡背圖片</span>
+        <input id="input-upload-back" type="file" accept="image/*" class="hidden" />
+      </label>
+      <p class="text-[11px] text-slate-500 -mt-2 text-center">即時套用至全部 78 張牌背面（建議小於 2MB）</p>
+      <div id="back-grid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </aside>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[1000] px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-medium shadow-lg pointer-events-none opacity-0 -translate-y-2">
+    提示訊息
+  </div>
+
+  <script>
+    /**
+     * ==========================================
+     * 1. 完整 78 張塔羅牌庫資料
+     *    22 張大阿爾克那 + 56 張小阿爾克那（權杖/聖杯/寶劍/錢幣）
+     * ==========================================
+     */
+    const MAJOR_DATA = [
+      ['0', '愚者', 'The Fool', '🦋', '新的開始、自由、純真、冒險', '魯莽、缺乏規劃、猶豫不決'],
+      ['I', '魔術師', 'The Magician', '✨', '創造力、行動力、資源整合、顯化', '操弄、資源浪費、缺乏自信'],
+      ['II', '女祭司', 'The High Priestess', '🌙', '直覺、潛意識、內在智慧、靜觀', '忽略直覺、資訊不明、壓抑情緒'],
+      ['III', '皇后', 'The Empress', '🌾', '豐盛、滋養、創造、關係和諧', '過度依賴、停滯、忽略自我'],
+      ['IV', '皇帝', 'The Emperor', '👑', '秩序、穩定、結構、領導力', '專制、僵化、控制慾過強'],
+      ['V', '教皇', 'The Hierophant', '🗝️', '傳統、指導、學習、團隊共識', '打破框架、反叛、獨立思考'],
+      ['VI', '戀人', 'The Lovers', '💞', '選擇、結合、價值觀契合、真誠', '失衡、逃避選擇、價值觀衝突'],
+      ['VII', '戰車', 'The Chariot', '🛡️', '前進、勝利、意志力、克服阻礙', '失控、方向不明、急躁拉扯'],
+      ['VIII', '力量', 'Strength', '🦁', '溫柔的力量、勇氣、耐心、自律', '自我懷疑、衝動、能量低落'],
+      ['IX', '隱者', 'The Hermit', '🏮', '內省、獨處、尋找答案、沉澱', '孤立、過度封閉、迷失方向'],
+      ['X', '命運之輪', 'Wheel of Fortune', '☸️', '轉機、週期變化、好運、順勢而為', '阻滯、抗拒改變、時機未到'],
+      ['XI', '正義', 'Justice', '⚖️', '公平、真相、因果、理性判斷', '不公、逃避後果、決策失衡'],
+      ['XII', '倒吊人', 'The Hanged Man', '⏳', '換個角度、暫停、等待與臣服', '無謂消耗、拖延、抗拒放下'],
+      ['XIII', '死神', 'Death', '🥀', '結束與重生、徹底轉變、放下過去', '抗拒轉變、執著過去、停滯'],
+      ['XIV', '節制', 'Temperance', '🏺', '平衡、調和、耐心、療癒', '失衡、極端、缺乏節制'],
+      ['XV', '惡魔', 'The Devil', '⛓️', '慾望、執著、束縛、物質誘惑', '掙脫枷鎖、覺醒、重獲自由'],
+      ['XVI', '高塔', 'The Tower', '⚡', '突變、瓦解舊結構、真相揭露', '延遲崩塌、內在震盪、勉強維持'],
+      ['XVII', '星星', 'The Star', '⭐', '希望、靈感、療癒、重拾信心', '失望、缺乏靈感、懷疑未來'],
+      ['XVIII', '月亮', 'The Moon', '🌕', '不安、幻覺、潛意識浮現、模糊', '迷霧散去、看清真相、克服恐懼'],
+      ['XIX', '太陽', 'The Sun', '☀️', '喜悅、成功、光明、活力', '暫時低潮、過度樂觀、能量受阻'],
+      ['XX', '審判', 'Judgement', '📯', '覺醒、召喚、總結評估、新階段', '自我批評、猶豫、忽略內心聲音'],
+      ['XXI', '世界', 'The World', '🌍', '圓滿、完成、整合、成就達成', '未完成、缺乏收尾、局部遺憾']
+    ];
+
+    const RANKS = [
+      { code: 'A', zh: '王牌', en: 'Ace', up: '新契機、潛能啟動', rev: '時機未熟、機會錯失' },
+      { code: '2', zh: '二', en: 'Two', up: '選擇、平衡、合作互動', rev: '猶豫、失衡、溝通卡頓' },
+      { code: '3', zh: '三', en: 'Three', up: '成長、擴展、階段成果', rev: '分歧、延遲、合作受阻' },
+      { code: '4', zh: '四', en: 'Four', up: '穩定、休息、守成基礎', rev: '僵化、不安、停滯不前' },
+      { code: '5', zh: '五', en: 'Five', up: '變動、挑戰、衝突磨合', rev: '衝突緩解、走出低潮' },
+      { code: '6', zh: '六', en: 'Six', up: '和諧、進展、互助前進', rev: '阻滯、失落、不平等' },
+      { code: '7', zh: '七', en: 'Seven', up: '堅持、評估、策略應對', rev: '退縮、焦慮、誤判情勢' },
+      { code: '8', zh: '八', en: 'Eight', up: '推進、專注、快速變化', rev: '阻礙、疲憊、原地打轉' },
+      { code: '9', zh: '九', en: 'Nine', up: '累積、滿足、臨近收穫', rev: '透支、疑慮、缺乏安全感' },
+      { code: '10', zh: '十', en: 'Ten', up: '完成、極致、承擔總結', rev: '壓力過重、釋放包袱' },
+      { code: 'P', zh: '侍者', en: 'Page', up: '新消息、學習、好奇探索', rev: '不成熟、三分鐘熱度' },
+      { code: 'N', zh: '騎士', en: 'Knight', up: '行動、推進、主動出擊', rev: '衝動、拖延、方向偏差' },
+      { code: 'Q', zh: '皇后', en: 'Queen', up: '成熟、滋養、內在掌控', rev: '情緒化、過度消耗' },
+      { code: 'K', zh: '國王', en: 'King', up: '統籌、權威、穩健決策', rev: '固執、強勢、缺乏彈性' }
+    ];
+
+    const SUITS = [
+      { key: 'wands', zh: '權杖', en: 'Wands', icon: '🪄', suitClass: 'suit-wands', textClass: 'text-amber-700', theme: '行動、熱情與創意' },
+      { key: 'cups', zh: '聖杯', en: 'Cups', icon: '🏆', suitClass: 'suit-cups', textClass: 'text-sky-700', theme: '情感、關係與直覺' },
+      { key: 'swords', zh: '寶劍', en: 'Swords', icon: '⚔️', suitClass: 'suit-swords', textClass: 'text-slate-700', theme: '思維、溝通與決斷' },
+      { key: 'pentacles', zh: '錢幣', en: 'Pentacles', icon: '🪙', suitClass: 'suit-pentacles', textClass: 'text-emerald-700', theme: '物質、工作與務實' }
+    ];
+
+    function buildFullDeckData() {
+      const list = [];
+      let id = 0;
+      MAJOR_DATA.forEach(([code, nameZh, nameEn, icon, upright, reversed]) => {
+        list.push({
+          id: id++,
+          code,
+          nameZh,
+          nameEn,
+          suitZh: '大阿爾克那',
+          suitClass: 'suit-major',
+          textClass: 'text-amber-800',
+          icon,
+          upright,
+          reversed
+        });
+      });
+
+      SUITS.forEach(suit => {
+        RANKS.forEach(rank => {
+          list.push({
+            id: id++,
+            code: rank.code,
+            nameZh: `${suit.zh}${rank.zh}`,
+            nameEn: `${rank.en} of ${suit.en}`,
+            suitZh: `小阿爾克那 • ${suit.zh}`,
+            suitClass: suit.suitClass,
+            textClass: suit.textClass,
+            icon: suit.icon,
+            upright: `${suit.theme}（${rank.up}）`,
+            reversed: `${suit.theme}（${rank.rev}）`
+          });
+        });
+      });
+      return list;
+    }
+
+    /**
+     * ==========================================
+     * 2. 全域狀態、DOM 與穩定防呆工具
+     * ==========================================
+     */
+    const tableSurface = document.getElementById('table-surface');
+    const drawZoneHint = document.getElementById('draw-zone-hint');
+    const handCursor = document.getElementById('hand-cursor');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarList = document.getElementById('sidebar-list');
+    const emptyState = document.getElementById('empty-state');
+    const themeSidebar = document.getElementById('theme-sidebar');
+    const panelBg = document.getElementById('panel-bg');
+    const panelBack = document.getElementById('panel-back');
+    const tabBg = document.getElementById('tab-bg');
+    const tabBack = document.getElementById('tab-back');
+    const bgGrid = document.getElementById('bg-grid');
+    const backGrid = document.getElementById('back-grid');
+    const inputUploadBg = document.getElementById('input-upload-bg');
+    const inputUploadBack = document.getElementById('input-upload-back');
+    const revealedCountEl = document.getElementById('revealed-count');
+    const tableCardCountEl = document.getElementById('table-card-count');
+    const sidebarBadgeEl = document.getElementById('sidebar-badge');
+    const modeHintEl = document.getElementById('mode-hint');
+    const statusDotEl = document.getElementById('status-dot');
+    const toastEl = document.getElementById('toast');
+    const btnModeDraw = document.getElementById('mode-draw');
+    const btnModeWash = document.getElementById('mode-wash');
+
+    let deck = [];              // 固定包含 78 張牌物件（不銷毀 DOM）
+    let drawnOrder = [];        // 已抽至上方抽牌區的牌 id 順序
+    let revealedOrder = [];     // 已翻牌 id 順序
+    let topZ = 100;
+    let topInset = 74;
+    let bottomInset = 108;
+
+    function measureControls() {
+      topInset = Math.max(74, document.querySelector('header').getBoundingClientRect().bottom + 8);
+      bottomInset = Math.max(108, innerHeight - document.querySelector('nav').getBoundingClientRect().top + 8);
+      drawZoneHint.style.top = `${topInset}px`;
+    }
+    let interactionMode = 'draw'; // 'draw' | 'wash'
+    let currentLayout = 'scatter';
+    let isWashing = false;
+    let isAnimating = false;
+    let washRafId = null;
+    let lastWashX = 0;
+    let lastWashY = 0;
+
+    // 全域計時器清單：切換模式或新動畫前統一清理，徹底防止動畫殘留導致牌消失
+    let timers = [];
+    let toastTimer = null;
+
+    function addTimer(fn, delay) {
+      const id = setTimeout(() => {
+        timers = timers.filter(t => t !== id);
+        fn();
+      }, delay);
+      timers.push(id);
+      return id;
+    }
+
+    function clearAllTimers() {
+      timers.forEach(id => clearTimeout(id));
+      timers = [];
+      if (washRafId !== null) {
+        cancelAnimationFrame(washRafId);
+        washRafId = null;
+      }
+      isAnimating = false;
+      isWashing = false;
+    }
+
+    function getTableSize() {
+      return {
+        viewW: Math.max(320, tableSurface.clientWidth || window.innerWidth),
+        viewH: Math.max(320, tableSurface.clientHeight || window.innerHeight)
+      };
+    }
+
+    function getCardSize() {
+      const isDesktop = window.innerWidth >= 768;
+      return { w: isDesktop ? 98 : 84, h: isDesktop ? 162 : 138 };
+    }
+
+    /**
+     * 邊界保護函式：過濾 NaN 並限制座標於桌面可視範圍內
+     */
+    function clampPos(x, y) {
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const padX = 10;
+      const padTop = topInset;
+      const padBottom = bottomInset;
+
+      const safeX = Number.isFinite(x) ? x : (viewW - w) / 2;
+      const safeY = Number.isFinite(y) ? y : (viewH - h) / 2;
+
+      const maxX = Math.max(padX, viewW - w - padX);
+      const maxY = Math.max(padTop, viewH - h - padBottom);
+
+      return {
+        x: Math.min(maxX, Math.max(padX, safeX)),
+        y: Math.min(maxY, Math.max(padTop, safeY))
+      };
+    }
+
+    function applyCardTransform(card, hoverLift = 0) {
+      const clamped = clampPos(card.x, card.y);
+      card.x = clamped.x;
+      card.y = clamped.y;
+      const safeRot = Number.isFinite(card.rot) ? card.rot : 0;
+      card.rot = safeRot;
+      const lift = Number.isFinite(hoverLift) ? hoverLift : 0;
+      card.el.style.transform = `translate3d(${card.x.toFixed(1)}px, ${(card.y + lift).toFixed(1)}px, 0) rotate(${safeRot.toFixed(1)}deg) scale(1)`;
+    }
+
+    function setInstantMode(enabled) {
+      for (let i = 0; i < deck.length; i++) {
+        deck[i].el.classList.toggle('instant', enabled);
+      }
+    }
+
+    function syncCardOrientationDOM(card) {
+      const front = card.el.querySelector('.card-front');
+      const badge = card.el.querySelector('.orientation-badge');
+      if (!front || !badge) return;
+      if (card.isReversed) {
+        front.classList.add('reversed');
+        badge.textContent = '逆位';
+        badge.className = 'orientation-badge absolute top-1 right-1 text-[8px] px-1 rounded font-bold bg-rose-700 text-white';
+      } else {
+        front.classList.remove('reversed');
+        badge.textContent = '正位';
+        badge.className = 'orientation-badge absolute top-1 right-1 text-[8px] px-1 rounded font-bold bg-emerald-700 text-white';
+      }
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', '-translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', '-translate-y-2');
+      }, 2100);
+    }
+
+    function updateTableCount() {
+      tableCardCountEl.textContent = tableSurface.querySelectorAll('.tarot-card').length;
+    }
+
+    function updateDrawZoneHint() {
+      if (!drawZoneHint) return;
+      drawZoneHint.classList.toggle('has-cards', drawnOrder.length > 0);
+    }
+
+    /**
+     * 將所有已抽出的牌整齊排列在桌面上方抽牌區（自動間距與換行，不重疊）
+     */
+    function arrangeDrawnCards() {
+      if (drawnOrder.length === 0) {
+        updateDrawZoneHint();
+        return;
+      }
+      const { viewW } = getTableSize();
+      const { w, h } = getCardSize();
+      const gapX = viewW >= 768 ? 14 : 10;
+      const gapY = 12;
+      const startTop = topInset;
+      const maxRowWidth = Math.max(w, viewW - 40);
+      const maxPerRow = Math.max(1, Math.floor((maxRowWidth + gapX) / (w + gapX)));
+
+      drawnOrder.forEach((cardId, idx) => {
+        const card = deck.find(c => c.id === cardId);
+        if (!card) return;
+        const row = Math.floor(idx / maxPerRow);
+        const col = idx % maxPerRow;
+        const itemsInRow = Math.min(maxPerRow, drawnOrder.length - row * maxPerRow);
+        const rowWidth = itemsInRow * w + (itemsInRow - 1) * gapX;
+        const startX = (viewW - rowWidth) / 2;
+
+        card.x = startX + col * (w + gapX);
+        card.y = startTop + row * (h + gapY);
+        card.rot = 0;
+        card.el.style.zIndex = topZ + idx + 1;
+        applyCardTransform(card, 0);
+      });
+      topZ += drawnOrder.length + 2;
+      updateDrawZoneHint();
+    }
+
+    /**
+     * 第一步：抽出單張牌並移至上方抽牌區（保持牌背朝上）
+     */
+    function drawCardToTop(card) {
+      if (card.isDrawn) return;
+      card.isDrawn = true;
+      card.vx = 0;
+      card.vy = 0;
+      card.vrot = 0;
+      card.el.classList.remove('instant');
+      if (!drawnOrder.includes(card.id)) {
+        drawnOrder.push(card.id);
+      }
+      arrangeDrawnCards();
+      showToast('已抽出牌，移至上方！再次點擊即可翻開');
+    }
+
+    /**
+     * 外觀管理：預設背景 / 卡背與 localStorage 持久化
+     */
+    const STORAGE_KEY_BG_LIST = 'tarot_custom_bgs_v1';
+    const STORAGE_KEY_BACK_LIST = 'tarot_custom_backs_v1';
+    const STORAGE_KEY_ACTIVE_BG = 'tarot_active_bg_v1';
+    const STORAGE_KEY_ACTIVE_BACK = 'tarot_active_back_v1';
+
+    const PRESET_BGS = [
+      { id: 'preset-light', name: '淺灰幾何底紋', type: 'preset', cssClass: '', preview: '#f4f5f7' },
+      { id: 'preset-midnight', name: '深邃午夜絲絨', type: 'preset', cssClass: 'bg-midnight', preview: 'linear-gradient(135deg, #0b132b, #1c2541)' },
+      { id: 'preset-wood', name: '溫潤原木紋', type: 'preset', cssClass: 'bg-wood', preview: 'linear-gradient(135deg, #7f5539, #58351a)' }
+    ];
+
+    const PRESET_BACKS = [
+      { id: 'preset-royal', name: '深寶藍星空', type: 'preset', cssClass: '', preview: 'linear-gradient(145deg, #164ec7, #092b78)' },
+      { id: 'preset-purple', name: '神祕紫金邊', type: 'preset', cssClass: 'back-purple', preview: 'linear-gradient(145deg, #581c87, #1e1b4b)' },
+      { id: 'preset-ivory', name: '古典象牙金', type: 'preset', cssClass: 'back-ivory', preview: 'linear-gradient(145deg, #fffdf9, #f5efe1)' }
+    ];
+
+    let customBgs = [];
+    let customBacks = [];
+    let activeBgId = 'preset-light';
+    let activeBackId = 'preset-royal';
+
+    function loadThemeState() {
+      try {
+        customBgs = JSON.parse(localStorage.getItem(STORAGE_KEY_BG_LIST) || '[]');
+        customBacks = JSON.parse(localStorage.getItem(STORAGE_KEY_BACK_LIST) || '[]');
+        activeBgId = localStorage.getItem(STORAGE_KEY_ACTIVE_BG) || 'preset-light';
+        activeBackId = localStorage.getItem(STORAGE_KEY_ACTIVE_BACK) || 'preset-royal';
+      } catch {
+        customBgs = [];
+        customBacks = [];
+        activeBgId = 'preset-light';
+        activeBackId = 'preset-royal';
+      }
+    }
+
+    function saveThemeState(kind, updateImages = false) {
+      const isBackground = kind === 'bg';
+      try {
+        if (updateImages) {
+          localStorage.setItem(isBackground ? STORAGE_KEY_BG_LIST : STORAGE_KEY_BACK_LIST,
+            JSON.stringify(isBackground ? customBgs : customBacks));
+        }
+        localStorage.setItem(isBackground ? STORAGE_KEY_ACTIVE_BG : STORAGE_KEY_ACTIVE_BACK,
+          isBackground ? activeBgId : activeBackId);
+        return true;
+      } catch {
+        showToast('儲存空間已滿，請刪除舊圖片或改用較小檔案');
+        return false;
+      }
+    }
+
+    function applyActiveBackground() {
+      tableSurface.classList.remove('bg-midnight', 'bg-wood', 'bg-custom');
+      tableSurface.style.backgroundImage = '';
+
+      const allBgs = [...PRESET_BGS, ...customBgs];
+      let target = allBgs.find(b => b.id === activeBgId);
+      if (!target) {
+        activeBgId = 'preset-light';
+        target = PRESET_BGS[0];
+      }
+
+      if (target.type === 'custom' && target.dataUrl) {
+        tableSurface.classList.add('bg-custom');
+        tableSurface.style.backgroundImage = `url("${target.dataUrl}")`;
+      } else if (target.cssClass) {
+        tableSurface.classList.add(target.cssClass);
+      }
+    }
+
+    function applyActiveCardBack() {
+      const allBacks = [...PRESET_BACKS, ...customBacks];
+      let target = allBacks.find(b => b.id === activeBackId);
+      if (!target) {
+        activeBackId = 'preset-royal';
+        target = PRESET_BACKS[0];
+      }
+
+      const arts = document.querySelectorAll('.card-back-art');
+      arts.forEach(art => {
+        art.classList.remove('back-purple', 'back-ivory', 'back-custom');
+        art.style.backgroundImage = '';
+        if (target.type === 'custom' && target.dataUrl) {
+          art.classList.add('back-custom');
+          art.style.backgroundImage = `url("${target.dataUrl}")`;
+        } else if (target.cssClass) {
+          art.classList.add(target.cssClass);
+        }
+      });
+    }
+
+    function escapeMarkup(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function renderThemeGrids() {
+      const allBgs = [...PRESET_BGS, ...customBgs];
+      bgGrid.innerHTML = allBgs.map(item => {
+        const isActive = item.id === activeBgId;
+        const style = item.type === 'custom'
+          ? `background-image:url('${escapeMarkup(item.dataUrl)}');background-size:cover;background-position:center;`
+          : `background:${escapeMarkup(item.preview)};`;
+        const deleteBtn = item.type === 'custom'
+          ? `<button data-del-bg="${escapeMarkup(item.id)}" title="刪除背景" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 hover:bg-rose-600 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition">×</button>`
+          : '';
+        return `
+          <div data-pick-bg="${escapeMarkup(item.id)}" class="asset-card group relative rounded-xl border-2 border-slate-200 overflow-hidden cursor-pointer transition ${isActive ? 'active' : 'hover:border-slate-300'}">
+            <div class="h-20 w-full" style="${style}"></div>
+            <div class="px-2 py-1.5 bg-white text-[11px] font-semibold text-slate-700 truncate text-center">${escapeMarkup(item.name)}</div>
+            ${deleteBtn}
+          </div>
+        `;
+      }).join('');
+
+      const allBacks = [...PRESET_BACKS, ...customBacks];
+      backGrid.innerHTML = allBacks.map(item => {
+        const isActive = item.id === activeBackId;
+        const style = item.type === 'custom'
+          ? `background-image:url('${escapeMarkup(item.dataUrl)}');background-size:cover;background-position:center;`
+          : `background:${escapeMarkup(item.preview)};`;
+        const deleteBtn = item.type === 'custom'
+          ? `<button data-del-back="${escapeMarkup(item.id)}" title="刪除卡背" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 hover:bg-rose-600 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition">×</button>`
+          : '';
+        return `
+          <div data-pick-back="${escapeMarkup(item.id)}" class="asset-card group relative rounded-xl border-2 border-slate-200 overflow-hidden cursor-pointer transition ${isActive ? 'active' : 'hover:border-slate-300'}">
+            <div class="h-24 w-full flex items-center justify-center bg-slate-50 p-2">
+              <div class="w-12 h-20 rounded-md border-2 border-white shadow" style="${style}"></div>
+            </div>
+            <div class="px-2 py-1.5 bg-white text-[11px] font-semibold text-slate-700 truncate text-center">${escapeMarkup(item.name)}</div>
+            ${deleteBtn}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleImageUpload(file, kind) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('請上傳圖片格式檔案');
+        return;
+      }
+      if (file.size > 2.2 * 1024 * 1024) {
+        showToast('圖片超過 2MB，建議壓縮後再匯入以確保儲存順暢');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const newItem = {
+          id: `${kind}-${Date.now()}`,
+          name: file.name.replace(/\.[^.]+$/, '').slice(0, 14) || '自訂圖片',
+          type: 'custom',
+          dataUrl: reader.result
+        };
+
+        if (kind === 'bg') {
+          const previousId = activeBgId;
+          customBgs.push(newItem);
+          activeBgId = newItem.id;
+          if (!saveThemeState('bg', true)) {
+            customBgs.pop();
+            activeBgId = previousId;
+            return;
+          }
+          applyActiveBackground();
+          showToast('已匯入並套用自訂桌面背景');
+        } else {
+          const previousId = activeBackId;
+          customBacks.push(newItem);
+          activeBackId = newItem.id;
+          if (!saveThemeState('back', true)) {
+            customBacks.pop();
+            activeBackId = previousId;
+            return;
+          }
+          applyActiveCardBack();
+          showToast('已匯入並套用自訂卡背樣式');
+        }
+        renderThemeGrids();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * ==========================================
+     * 3. 雙操作模式切換（抽牌/拖曳 vs 用手洗牌）
+     * ==========================================
+     */
+    function setInteractionMode(mode) {
+      interactionMode = mode;
+      const isWash = mode === 'wash';
+      btnModeDraw.classList.toggle('active', !isWash);
+      btnModeWash.classList.toggle('active', isWash);
+      tableSurface.classList.toggle('wash-mode', isWash);
+
+      if (isWash) {
+        modeHintEl.textContent = '用手洗牌模式：按住來回滑動揉牌';
+        statusDotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 transition-colors';
+        showToast('已切換為「用手洗牌（揉牌）」：按住滑動溫柔推揉牌堆');
+      } else {
+        modeHintEl.textContent = '抽牌 / 拖曳模式';
+        statusDotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#0e3fa9] transition-colors';
+        handCursor.classList.remove('visible', 'pressing');
+        isWashing = false;
+        showToast('已切換為「抽牌 / 拖曳」：拖曳擺陣或輕點 3D 翻牌');
+      }
+    }
+
+    /**
+     * ==========================================
+     * 4. 柔和物理揉牌互動
+     * ==========================================
+     */
+    function applyHandForce(hx, hy, dx, dy, radius = 105) {
+      const { w, h } = getCardSize();
+      const speed = Math.hypot(dx, dy);
+      if (speed < 0.6) return;
+
+      const maxSpeed = 12;
+      const scale = speed > maxSpeed ? maxSpeed / speed : 1;
+      const sdx = dx * scale;
+      const sdy = dy * scale;
+      const clampedSpeed = Math.min(speed, maxSpeed);
+
+      for (let i = 0; i < deck.length; i++) {
+        const card = deck[i];
+        const cx = card.x + w / 2;
+        const cy = card.y + h / 2;
+        const distX = cx - hx;
+        const distY = cy - hy;
+        const dist = Math.hypot(distX, distY);
+
+        if (dist < radius) {
+          const falloff = Math.pow(1 - dist / radius, 1.5);
+          // 柔和帶動 + 輕微向外推擠
+          card.vx += sdx * falloff * 0.22;
+          card.vy += sdy * falloff * 0.22;
+
+          const nx = dist > 1 ? distX / dist : (Math.random() - 0.5);
+          const ny = dist > 1 ? distY / dist : (Math.random() - 0.5);
+          const push = Math.min(2.2, clampedSpeed * 0.075) * falloff;
+          card.vx += nx * push + (Math.random() - 0.5) * 0.55 * falloff;
+          card.vy += ny * push + (Math.random() - 0.5) * 0.55 * falloff;
+
+          // 輕微旋轉與偶爾層級穿插
+          card.vrot += ((sdx * -ny + sdy * nx) * 0.012 + (Math.random() - 0.5) * 1.2) * falloff;
+          if (Math.random() < 0.12 * falloff) {
+            topZ += 1;
+            card.el.style.zIndex = topZ;
+          }
+          if (clampedSpeed > 8 && Math.random() < 0.025 * falloff) {
+            card.isReversed = !card.isReversed;
+            syncCardOrientationDOM(card);
+          }
+        }
+      }
+    }
+
+    function startPhysicsLoop() {
+      if (washRafId !== null) return;
+      setInstantMode(true);
+
+      const step = () => {
+        let activeCount = 0;
+        for (let i = 0; i < deck.length; i++) {
+          const card = deck[i];
+          if (Math.abs(card.vx) > 0.05 || Math.abs(card.vy) > 0.05 || Math.abs(card.vrot) > 0.04) {
+            card.x += card.vx;
+            card.y += card.vy;
+            card.rot += card.vrot;
+
+            // 高摩擦力阻尼，避免牌飛太遠
+            card.vx *= 0.78;
+            card.vy *= 0.78;
+            card.vrot *= 0.76;
+
+            applyCardTransform(card, 0);
+            activeCount++;
+          } else {
+            card.vx = 0;
+            card.vy = 0;
+            card.vrot = 0;
+          }
+        }
+
+        if (activeCount > 0 || isWashing) {
+          washRafId = requestAnimationFrame(step);
+        } else {
+          washRafId = null;
+          setInstantMode(false);
+        }
+      };
+
+      washRafId = requestAnimationFrame(step);
+    }
+
+    tableSurface.addEventListener('pointermove', (e) => {
+      if (interactionMode !== 'wash') return;
+      handCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      handCursor.classList.add('visible');
+
+      if (isWashing) {
+        const dx = e.clientX - lastWashX;
+        const dy = e.clientY - lastWashY;
+        lastWashX = e.clientX;
+        lastWashY = e.clientY;
+        applyHandForce(e.clientX, e.clientY, dx, dy, 105);
+      }
+    });
+
+    tableSurface.addEventListener('pointerdown', (e) => {
+      if (interactionMode !== 'wash') return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      clearAllTimers();
+      isWashing = true;
+      lastWashX = e.clientX;
+      lastWashY = e.clientY;
+      handCursor.classList.add('visible', 'pressing');
+      handCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      startPhysicsLoop();
+    });
+
+    const stopWashing = () => {
+      if (!isWashing) return;
+      isWashing = false;
+      handCursor.classList.remove('pressing');
+    };
+    window.addEventListener('pointerup', stopWashing);
+    window.addEventListener('pointercancel', stopWashing);
+    tableSurface.addEventListener('pointerleave', () => {
+      if (interactionMode === 'wash' && !isWashing) {
+        handCursor.classList.remove('visible');
+      }
+    });
+
+    /**
+     * ==========================================
+     * 5. 四種桌面排列模式（含收合整牌防呆保險絲）
+     * ==========================================
+     */
+    function arrangeDeckStackedCenter(instant = false) {
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const centerX = viewW / 2 - w / 2;
+      const centerY = viewH / 2 - h / 2 - 12;
+
+      setInstantMode(instant);
+      deck.forEach((card, index) => {
+        card.vx = 0;
+        card.vy = 0;
+        card.vrot = 0;
+        card.x = centerX + (index * 0.14 - 5.2);
+        card.y = centerY - index * 0.15;
+        card.rot = 0;
+        card.el.style.zIndex = index + 1;
+        applyCardTransform(card, 0);
+      });
+      topZ = deck.length + 10;
+      updateTableCount();
+    }
+
+    function layoutStack() {
+      clearAllTimers();
+      currentLayout = 'stack';
+      drawnOrder = [];
+      revealedOrder = [];
+      deck.forEach(card => {
+        card.isDrawn = false;
+        card.isFlipped = false;
+        card.el.classList.remove('flipped');
+      });
+      arrangeDeckStackedCenter(false);
+      updateDrawZoneHint();
+      renderSidebar();
+      showToast('已收合 78 張牌並歸位至桌面中央');
+    }
+
+    function layoutScatter() {
+      clearAllTimers();
+      currentLayout = 'scatter';
+      shuffleArray(deck);
+
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const centerX = viewW / 2 - w / 2;
+      const centerY = viewH / 2 - h / 2 - 10;
+      const spreadW = Math.min(viewW * 0.56, 520);
+      const spreadH = Math.min(viewH * 0.4, 240);
+
+      setInstantMode(false);
+      deck.forEach((card, index) => {
+        card.vx = 0;
+        card.vy = 0;
+        card.vrot = 0;
+        card.isReversed = Math.random() < 0.5;
+        syncCardOrientationDOM(card);
+        card.x = centerX + (Math.random() - 0.5) * spreadW;
+        card.y = centerY + (Math.random() - 0.5) * spreadH;
+        card.rot = (Math.random() - 0.5) * 76;
+        card.el.style.zIndex = index + 1;
+        applyCardTransform(card, 0);
+      });
+      topZ = deck.length + 10;
+      updateTableCount();
+      showToast('已將 78 張牌散落桌面');
+    }
+
+    function layoutLine() {
+      clearAllTimers();
+      currentLayout = 'line';
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+
+      setInstantMode(false);
+      if (viewW >= 640) {
+        const marginX = 48;
+        const usableW = Math.max(180, viewW - w - marginX * 2);
+        const baseY = viewH / 2 - h / 2 - 12;
+        deck.forEach((card, index) => {
+          const t = index / (deck.length - 1);
+          card.x = marginX + t * usableW;
+          card.y = baseY + Math.sin(t * Math.PI * 2) * 8;
+          card.rot = (Math.random() - 0.5) * 2.4;
+          card.el.style.zIndex = index + 1;
+          applyCardTransform(card, 0);
+        });
+      } else {
+        const startY = 80;
+        const usableH = Math.max(200, viewH - h - 200);
+        const baseX = viewW / 2 - w / 2;
+        deck.forEach((card, index) => {
+          const t = index / (deck.length - 1);
+          card.x = baseX + Math.sin(t * Math.PI * 3) * 10;
+          card.y = startY + t * usableH;
+          card.rot = (Math.random() - 0.5) * 4;
+          card.el.style.zIndex = index + 1;
+          applyCardTransform(card, 0);
+        });
+      }
+      topZ = deck.length + 10;
+      showToast('已將 78 張牌直線展開');
+    }
+
+    function layoutFan() {
+      clearAllTimers();
+      currentLayout = 'fan';
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+
+      const centerX = viewW / 2 - w / 2;
+      const radius = Math.min(viewW * 0.44, 480);
+      const pivotY = viewH * 0.66 + radius * 0.46;
+      const totalAngle = Math.min(124, Math.max(88, viewW / 10));
+
+      setInstantMode(false);
+      deck.forEach((card, index) => {
+        const t = index / (deck.length - 1);
+        const angleDeg = -totalAngle / 2 + t * totalAngle;
+        const angleRad = (angleDeg * Math.PI) / 180;
+        card.x = centerX + Math.sin(angleRad) * radius;
+        card.y = pivotY - Math.cos(angleRad) * radius - h * 0.55;
+        card.rot = angleDeg;
+        card.el.style.zIndex = index + 1;
+        applyCardTransform(card, 0);
+      });
+      topZ = deck.length + 10;
+      showToast('已扇形攤牌，滑鼠移過可浮起挑牌');
+    }
+
+    /**
+     * ==========================================
+     * 6. 三種擬真洗牌與切牌動畫（全域計時器防呆）
+     * ==========================================
+     */
+    function runCutDeck() {
+      clearAllTimers();
+      isAnimating = true;
+      currentLayout = 'stack';
+
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const centerX = viewW / 2 - w / 2;
+      const centerY = viewH / 2 - h / 2 - 12;
+      const offset = Math.min(w * 1.45, viewW * 0.27);
+
+      arrangeDeckStackedCenter(false);
+      showToast('正在切牌...');
+
+      const cut1 = 22 + Math.floor(Math.random() * 12);
+      const cut2 = cut1 + 20 + Math.floor(Math.random() * 12);
+      const packetA = deck.slice(0, cut1);
+      const packetB = deck.slice(cut1, cut2);
+      const packetC = deck.slice(cut2);
+
+      addTimer(() => {
+        packetA.forEach((c, i) => {
+          c.x = centerX - offset + i * 0.12;
+          c.y = centerY + 12 - i * 0.14;
+          c.rot = -4;
+          applyCardTransform(c, 0);
+        });
+        packetB.forEach((c, i) => {
+          c.x = centerX + i * 0.12;
+          c.y = centerY - 22 - i * 0.14;
+          c.rot = 1.5;
+          applyCardTransform(c, 0);
+        });
+        packetC.forEach((c, i) => {
+          c.x = centerX + offset + i * 0.12;
+          c.y = centerY + 10 - i * 0.14;
+          c.rot = 4;
+          applyCardTransform(c, 0);
+        });
+      }, 380);
+
+      addTimer(() => {
+        // C -> A -> B 順序疊回中央
+        deck = [...packetC, ...packetA, ...packetB];
+        arrangeDeckStackedCenter(false);
+        addTimer(() => {
+          isAnimating = false;
+          showToast('切牌完成！');
+        }, 520);
+      }, 1050);
+    }
+
+    function runRiffleShuffle() {
+      clearAllTimers();
+      isAnimating = true;
+      currentLayout = 'stack';
+
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const centerX = viewW / 2 - w / 2;
+      const centerY = viewH / 2 - h / 2 - 12;
+      const splitOffset = Math.min(w * 1.15, viewW * 0.24);
+
+      const mid = Math.floor(deck.length / 2) + Math.floor((Math.random() - 0.5) * 6);
+      const leftHalf = deck.slice(0, mid);
+      const rightHalf = deck.slice(mid);
+
+      rightHalf.forEach(c => {
+        if (Math.random() < 0.35) {
+          c.isReversed = !c.isReversed;
+          syncCardOrientationDOM(c);
+        }
+      });
+
+      showToast('正在進行交疊洗牌...');
+      setInstantMode(false);
+      leftHalf.forEach((c, i) => {
+        c.x = centerX - splitOffset + i * 0.1;
+        c.y = centerY - i * 0.14;
+        c.rot = -6;
+        c.el.style.zIndex = i + 1;
+        applyCardTransform(c, 0);
+      });
+      rightHalf.forEach((c, i) => {
+        c.x = centerX + splitOffset + i * 0.1;
+        c.y = centerY - i * 0.14;
+        c.rot = 6;
+        c.el.style.zIndex = i + 1;
+        applyCardTransform(c, 0);
+      });
+
+      addTimer(() => {
+        const merged = [];
+        let lIdx = 0;
+        let rIdx = 0;
+        while (lIdx < leftHalf.length || rIdx < rightHalf.length) {
+          const pickLeft = lIdx < leftHalf.length && (rIdx >= rightHalf.length || Math.random() < 0.5);
+          if (pickLeft) merged.push(leftHalf[lIdx++]);
+          else merged.push(rightHalf[rIdx++]);
+        }
+
+        deck = merged;
+        deck.forEach((card, i) => {
+          addTimer(() => {
+            card.x = centerX + (Math.random() - 0.5) * 14 + (i * 0.1 - 3.5);
+            card.y = centerY - i * 0.15 + (Math.random() - 0.5) * 8;
+            card.rot = (Math.random() - 0.5) * 9;
+            card.el.style.zIndex = i + 1;
+            applyCardTransform(card, 0);
+
+            if (i === deck.length - 1) {
+              addTimer(() => {
+                arrangeDeckStackedCenter(false);
+                isAnimating = false;
+                showToast('交疊洗牌完成！');
+              }, 450);
+            }
+          }, i * 14);
+        });
+      }, 480);
+    }
+
+    function runOverhandShuffle() {
+      clearAllTimers();
+      isAnimating = true;
+      currentLayout = 'stack';
+
+      const { viewW, viewH } = getTableSize();
+      const { w, h } = getCardSize();
+      const centerX = viewW / 2 - w / 2;
+      const centerY = viewH / 2 - h / 2 - 12;
+      const sideOffset = Math.min(w * 1.1, viewW * 0.22);
+
+      setInstantMode(false);
+      deck.forEach((c, i) => {
+        c.x = centerX + sideOffset + i * 0.08;
+        c.y = centerY - 12 - i * 0.14;
+        c.rot = 8;
+        c.el.style.zIndex = i + 1;
+        applyCardTransform(c, 0);
+      });
+
+      showToast('正在進行印度洗牌...');
+
+      const packets = [];
+      let cursor = 0;
+      while (cursor < deck.length) {
+        const size = 8 + Math.floor(Math.random() * 8);
+        packets.push(deck.slice(cursor, cursor + size));
+        cursor += size;
+      }
+
+      const newDeck = [];
+      addTimer(() => {
+        packets.forEach((packet, pIdx) => {
+          addTimer(() => {
+            packet.forEach((c, i) => {
+              if (Math.random() < 0.25) {
+                c.isReversed = !c.isReversed;
+                syncCardOrientationDOM(c);
+              }
+              c.x = centerX - sideOffset * 0.15 + (Math.random() - 0.5) * 14;
+              c.y = centerY - 54 - i * 0.18;
+              c.rot = -6 + (Math.random() - 0.5) * 6;
+              c.el.style.zIndex = 200 + pIdx * 15 + i;
+              applyCardTransform(c, 0);
+            });
+
+            addTimer(() => {
+              const baseZ = newDeck.length;
+              packet.forEach((c, i) => {
+                newDeck.push(c);
+                c.x = centerX - sideOffset * 0.6 + (Math.random() - 0.5) * 8 + (baseZ + i) * 0.1;
+                c.y = centerY + 10 - (baseZ + i) * 0.14;
+                c.rot = -3 + (Math.random() - 0.5) * 4;
+                c.el.style.zIndex = baseZ + i + 1;
+                applyCardTransform(c, 0);
+              });
+
+              if (pIdx === packets.length - 1) {
+                deck = newDeck;
+                addTimer(() => {
+                  arrangeDeckStackedCenter(false);
+                  isAnimating = false;
+                  showToast('印度洗牌完成！');
+                }, 460);
+              }
+            }, 180);
+          }, pIdx * 230);
+        });
+      }, 400);
+    }
+
+    /**
+     * ==========================================
+     * 7. 建立單張卡片 DOM 與自由拖曳 / 3D 翻牌
+     * ==========================================
+     */
+    function createCardElement(card) {
+      const el = document.createElement('div');
+      el.className = `tarot-card ${card.suitClass}`;
+      el.dataset.id = card.id;
+
+      el.innerHTML = `
+        <div class="card-inner">
+          <div class="card-face card-back">
+            <div class="card-back-art"></div>
+          </div>
+          <div class="card-face card-front ${card.isReversed ? 'reversed' : ''}">
+            <div class="card-front-frame">
+              <div class="card-front-content">
+                <div class="text-[9px] font-cinzel font-bold tracking-wider ${card.textClass}">${card.code}</div>
+                <div class="text-3xl leading-none select-none">${card.icon}</div>
+                <div class="leading-tight px-0.5">
+                  <div class="text-[11px] font-bold text-slate-900 truncate max-w-[78px]">${card.nameZh}</div>
+                  <div class="text-[7px] font-cinzel text-slate-500 truncate max-w-[78px]">${card.nameEn}</div>
+                </div>
+              </div>
+              <span class="orientation-badge absolute top-1 right-1 text-[8px] px-1 rounded font-bold ${card.isReversed ? 'bg-rose-700 text-white' : 'bg-emerald-700 text-white'}">
+                ${card.isReversed ? '逆位' : '正位'}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      el.addEventListener('pointerenter', () => {
+        if (interactionMode !== 'draw' || card.isDragging || isAnimating) return;
+        applyCardTransform(card, -14);
+      });
+      el.addEventListener('pointerleave', () => {
+        if (interactionMode !== 'draw' || card.isDragging || isAnimating) return;
+        applyCardTransform(card, 0);
+      });
+
+      let startX = 0;
+      let startY = 0;
+      let origX = 0;
+      let origY = 0;
+      let moved = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (interactionMode === 'wash') return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = card.x;
+        origY = card.y;
+        moved = false;
+        card.isDragging = true;
+
+        topZ += 1;
+        el.style.zIndex = topZ;
+        el.classList.add('dragging');
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (interactionMode !== 'draw' || !card.isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (Math.hypot(dx, dy) >= 6) {
+          moved = true;
+          const clamped = clampPos(origX + dx, origY + dy);
+          card.x = clamped.x;
+          card.y = clamped.y;
+          card.rot = 0;
+          el.style.transform = `translate3d(${card.x.toFixed(1)}px, ${card.y.toFixed(1)}px, 0) rotate(0deg) scale(1)`;
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!card.isDragging) return;
+        card.isDragging = false;
+        el.classList.remove('dragging');
+        if (el.hasPointerCapture(e.pointerId)) {
+          el.releasePointerCapture(e.pointerId);
+        }
+
+        if (!moved) {
+          if (!card.isDrawn) {
+            // 第一步：尚未抽出 → 移至上方抽牌區，保持牌背朝上
+            drawCardToTop(card);
+          } else {
+            // 第二步：已抽出 → 執行 3D 翻牌並更新解牌紀錄
+            toggleFlipCard(card);
+          }
+        } else {
+          // 自由拖曳放置：標記為已抽出（但不強行移回上方，留在放下位置）
+          card.isDrawn = true;
+          applyCardTransform(card, 0);
+        }
+      };
+
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+
+      // 雙擊任意牌可直接翻開／蓋回
+      el.addEventListener('dblclick', (e) => {
+        if (interactionMode === 'wash') return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!card.isDrawn) {
+          drawCardToTop(card);
+        }
+        toggleFlipCard(card);
+      });
+
+      return el;
+    }
+
+    function toggleFlipCard(card) {
+      card.isFlipped = !card.isFlipped;
+      card.el.classList.toggle('flipped', card.isFlipped);
+
+      topZ += 1;
+      card.el.style.zIndex = topZ;
+
+      if (card.isFlipped) {
+        if (!revealedOrder.includes(card.id)) revealedOrder.push(card.id);
+      } else {
+        revealedOrder = revealedOrder.filter(id => id !== card.id);
+      }
+      renderSidebar();
+    }
+
+    function resetAllFlips() {
+      deck.forEach(card => {
+        card.isFlipped = false;
+        card.el.classList.remove('flipped');
+      });
+      revealedOrder = [];
+      renderSidebar();
+      showToast('已將所有牌蓋回牌背');
+    }
+
+    /**
+     * ==========================================
+     * 8. 右側「解牌紀錄」抽屜與一鍵複製
+     * ==========================================
+     */
+    function renderSidebar() {
+      const count = revealedOrder.length;
+      revealedCountEl.textContent = count;
+      sidebarBadgeEl.textContent = count;
+      sidebarBadgeEl.classList.toggle('hidden', count === 0);
+
+      if (count === 0) {
+        sidebarList.innerHTML = '';
+        sidebarList.appendChild(emptyState);
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      sidebarList.innerHTML = revealedOrder.map((cardId, idx) => {
+        const card = deck.find(c => c.id === cardId);
+        if (!card) return '';
+        const keywords = card.isReversed ? card.reversed : card.upright;
+        const badgeStyle = card.isReversed
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+
+        return `
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#0e3fa9]/40 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="text-2xl leading-none">${card.icon}</span>
+                <div>
+                  <div class="text-sm font-bold text-slate-900">${card.nameZh}</div>
+                  <div class="text-[10px] font-cinzel text-slate-500">${card.nameEn} • ${card.suitZh}</div>
+                </div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full border font-bold shrink-0 ${badgeStyle}">
+                ${card.isReversed ? '逆位' : '正位'}
+              </span>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              <span class="font-semibold text-slate-900">關鍵字：</span>${keywords}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyRevealedResults() {
+      if (revealedOrder.length === 0) {
+        showToast('目前還沒有已翻開的牌可以複製');
+        return;
+      }
+
+      const lines = ['【塔羅占卜抽牌結果】'];
+      revealedOrder.forEach((cardId, idx) => {
+        const card = deck.find(c => c.id === cardId);
+        if (!card) return;
+        const posLabel = card.isReversed ? '逆位' : '正位';
+        const kw = card.isReversed ? card.reversed : card.upright;
+        lines.push(`${idx + 1}. ${card.nameZh} (${card.nameEn}) — ${posLabel}｜關鍵字：${kw}`);
+      });
+      lines.push('');
+      lines.push('請根據以上抽牌順序與正逆位，為我進行綜合解牌與建議。');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+        showToast('已複製全部結果！可直接貼給 AI 深度解讀');
+      } catch (err) {
+        showToast('複製失敗，請手動選取內容');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * ==========================================
+     * 9. 初始化與 Resize 邊界拉回保護
+     * ==========================================
+     */
+    function init() {
+      const rawCards = buildFullDeckData();
+      shuffleArray(rawCards);
+
+      tableSurface.innerHTML = '';
+      deck = rawCards.map(raw => {
+        const card = {
+          ...raw,
+          isReversed: Math.random() < 0.5,
+          isDrawn: false,
+          isFlipped: false,
+          isDragging: false,
+          x: 0,
+          y: 0,
+          rot: 0,
+          vx: 0,
+          vy: 0,
+          vrot: 0,
+          el: null
+        };
+        card.el = createCardElement(card);
+        tableSurface.appendChild(card.el);
+        return card;
+      });
+
+      measureControls();
+      layoutScatter();
+      updateTableCount();
+
+      // 載入並套用外觀管理設定
+      loadThemeState();
+      applyActiveBackground();
+      applyActiveCardBack();
+      renderThemeGrids();
+
+      btnModeDraw.addEventListener('click', () => setInteractionMode('draw'));
+      btnModeWash.addEventListener('click', () => setInteractionMode('wash'));
+
+      document.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          if (action === 'cut') runCutDeck();
+          if (action === 'riffle') runRiffleShuffle();
+          if (action === 'overhand') runOverhandShuffle();
+          if (action === 'scatter') layoutScatter();
+          if (action === 'line') layoutLine();
+          if (action === 'fan') layoutFan();
+          if (action === 'stack') layoutStack();
+          if (action === 'unflip') resetAllFlips();
+        });
+      });
+
+      document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+        themeSidebar.classList.add('collapsed');
+        sidebar.classList.toggle('collapsed');
+      });
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+        sidebar.classList.add('collapsed');
+      });
+
+      // 外觀管理抽屜開關與分頁切換
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        sidebar.classList.add('collapsed');
+        themeSidebar.classList.toggle('collapsed');
+      });
+      document.getElementById('btn-close-theme').addEventListener('click', () => {
+        themeSidebar.classList.add('collapsed');
+      });
+      tabBg.addEventListener('click', () => {
+        tabBg.classList.add('active');
+        tabBack.classList.remove('active');
+        panelBg.classList.remove('hidden');
+        panelBack.classList.add('hidden');
+      });
+      tabBack.addEventListener('click', () => {
+        tabBack.classList.add('active');
+        tabBg.classList.remove('active');
+        panelBack.classList.remove('hidden');
+        panelBg.classList.add('hidden');
+      });
+
+      inputUploadBg.addEventListener('change', (e) => {
+        handleImageUpload(e.target.files[0], 'bg');
+        e.target.value = '';
+      });
+      inputUploadBack.addEventListener('change', (e) => {
+        handleImageUpload(e.target.files[0], 'back');
+        e.target.value = '';
+      });
+
+      bgGrid.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-bg]');
+        if (delBtn) {
+          e.stopPropagation();
+          const delId = delBtn.dataset.delBg;
+          customBgs = customBgs.filter(b => b.id !== delId);
+          if (activeBgId === delId) activeBgId = 'preset-light';
+          saveThemeState('bg', true);
+          applyActiveBackground();
+          renderThemeGrids();
+          showToast('已刪除自訂背景');
+          return;
+        }
+        const cardEl = e.target.closest('[data-pick-bg]');
+        if (cardEl) {
+          activeBgId = cardEl.dataset.pickBg;
+          saveThemeState('bg');
+          applyActiveBackground();
+          renderThemeGrids();
+        }
+      });
+
+      backGrid.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-back]');
+        if (delBtn) {
+          e.stopPropagation();
+          const delId = delBtn.dataset.delBack;
+          customBacks = customBacks.filter(b => b.id !== delId);
+          if (activeBackId === delId) activeBackId = 'preset-royal';
+          saveThemeState('back', true);
+          applyActiveCardBack();
+          renderThemeGrids();
+          showToast('已刪除自訂卡背樣式');
+          return;
+        }
+        const cardEl = e.target.closest('[data-pick-back]');
+        if (cardEl) {
+          activeBackId = cardEl.dataset.pickBack;
+          saveThemeState('back');
+          applyActiveCardBack();
+          renderThemeGrids();
+        }
+      });
+
+      document.getElementById('btn-copy-all').addEventListener('click', copyRevealedResults);
+      document.getElementById('btn-clear-list').addEventListener('click', () => {
+        revealedOrder = [];
+        renderSidebar();
+        showToast('已清空解牌紀錄');
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (!tableSurface.clientWidth || !tableSurface.clientHeight) return;
+          measureControls();
+          if (currentLayout === 'fan') layoutFan();
+          else if (currentLayout === 'line') layoutLine();
+          else if (currentLayout === 'stack') arrangeDeckStackedCenter(false);
+          else {
+            deck.forEach(c => applyCardTransform(c, 0));
+          }
+          if (drawnOrder.length > 0) arrangeDrawnCards();
+          updateTableCount();
+        }, 120);
+      });
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

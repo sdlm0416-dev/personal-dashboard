@@ -1,0 +1,9 @@
+{
+  "windowsExecutable": "runtime/windows/katago.exe",
+  "linuxExecutable": "runtime/linux/squashfs-root/AppRun",
+  "mainModel": "runtime/models/g170e-b10c128-s1141046784-d204142634.bin.gz",
+  "humanModel": "runtime/models/b18c384nbt-humanv0.bin.gz",
+  "analysisConfig": "config/analysis.cfg",
+  "timeoutMs": 180000,
+  "idleMs": 120000
+}

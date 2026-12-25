@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>個人工作台 · Personal Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ai-dashboard.css">
+  <link rel="stylesheet" href="/guild.css">
+  <link rel="stylesheet" href="/expedition.css">
+  <link rel="stylesheet" href="/expedition/battle.css">
+  <link rel="stylesheet" href="/guild-scenes.css">
+  <link rel="stylesheet" href="/guild-art.css">
+  <link rel="stylesheet" id="guild-objects" href="/guild-objects.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <div class="shell">
+    <header class="guild-masthead">
+      <div class="guild-location">
+        <a class="brand" href="/" data-guild-route aria-label="返回公會大廳"><span class="brand-mark" aria-hidden="true">⚔</span></a>
+        <button id="territory-toggle" class="territory-toggle" type="button" aria-pressed="false" aria-label="切換 2D 與 3D 場景"><span>2D</span><span>3D</span></button>
+        <h1 id="scene-heading" tabindex="-1"><img id="room-icon" alt="" hidden><span id="room-name">公會大廳</span></h1>
+      </div>
+      <div class="guild-hud">
+        <p id="date-label" class="date-label"></p>
+        <details class="scene-summary" id="scene-summary">
+          <summary>今日任務 <strong id="hud-task-count"></strong>
+            <progress id="hud-progress" aria-label="今日任務完成進度" max="1" value="0"></progress>
+          </summary>
+          <div class="scene-summary-popover">
+            <div id="scene-summary-content" aria-live="polite"></div>
+            <a id="hud-today" href="/?view=today" data-guild-route>開啟今日任務</a>
+          </div>
+        </details>
+      </div>
+      <nav aria-label="共用工具" class="guild-tools">
+        <a href="/?view=pending" id="guild-notices" data-guild-route><span class="toolbar-symbol" aria-hidden="true">☷</span>通知<span id="guild-notice-count"></span></a>
+        <a href="/?view=search" data-guild-route><span class="toolbar-symbol" aria-hidden="true">⌕</span><span class="toolbar-full">全域搜尋</span><span class="toolbar-short" aria-hidden="true">搜尋</span></a>
+        <a href="/?view=ai-dashboard" data-guild-route><span class="toolbar-symbol" aria-hidden="true">✦</span><span class="toolbar-full">公會儀器</span><span class="toolbar-short" aria-hidden="true">儀器</span></a>
+        <a href="/?view=settings" data-guild-route><span class="toolbar-symbol" aria-hidden="true">⚙</span><span class="toolbar-full">設定與資料</span><span class="toolbar-short" aria-hidden="true">設定</span></a>
+        <button id="scene-layout-toggle" class="button quiet" type="button" aria-expanded="false" aria-controls="scene-layout" hidden><span class="toolbar-symbol" aria-hidden="true">✎</span><span class="toolbar-full">場景排版</span><span class="toolbar-short" aria-hidden="true">排版</span></button>
+        <details class="guild-directory" id="guild-directory">
+          <summary><span class="toolbar-full">場景導覽</span><span class="toolbar-short" aria-hidden="true">導覽</span></summary>
+          <ul id="guild-room-links"></ul>
+        </details>
+        <button type="button" id="refresh" class="button quiet"><span class="toolbar-full">重新整理</span><span class="toolbar-short" aria-hidden="true">整理</span></button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="guild-scene" aria-labelledby="scene-heading">
+        <div class="scene-stage">
+          <canvas id="scene-custom-atmosphere" aria-hidden="true" hidden></canvas>
+          <div id="territory-stage" hidden>
+            <p id="territory-status" role="status">正在載入公會領地…</p>
+          </div>
+          <div class="scene-plane">
+            <img id="scene-image" class="scene-image" alt="" draggable="false">
+            <canvas id="scene-custom-background" class="scene-image" aria-hidden="true" hidden></canvas>
+            <div id="scene-characters" aria-hidden="true"></div>
+            <div id="scene-foreground" aria-hidden="true" hidden></div>
+            <ul id="scene-entries" class="scene-entries" aria-label="場景入口"></ul>
+            <div id="scene-layout-handles" hidden></div>
+          </div>
+          <button id="scene-toggle" class="scene-toggle button quiet" type="button" aria-expanded="false" aria-controls="scene-entries">展開場景入口</button>
+          <section id="scene-layout" aria-labelledby="scene-layout-title" hidden>
+            <h2 id="scene-layout-title">場景排版</h2>
+            <p>拖曳場景上的標記，或輸入座標。</p>
+            <label>人物或物件 <select id="scene-layout-item"></select></label>
+            <details class="scene-layout-group" open>
+              <summary>位置與圖層</summary>
+              <div class="scene-layout-fields">
+                <label>水平（%） <input type="number" min="0" max="100" step="0.1" data-layout-field="x"></label>
+                <label>垂直（%） <input type="number" min="0" max="100" step="0.1" data-layout-field="y"></label>
+                <label>縮放 <input type="number" min="0.7" max="1.4" step="0.1" data-layout-field="scale"></label>
+                <label>不透明度 <input type="number" min="0.5" max="1" step="0.1" data-layout-field="opacity"></label>
+                <label>前後層級 <input type="number" min="-10" max="10" step="1" data-layout-field="layer" aria-describedby="scene-layout-layer-help"></label>
+              </div>
+              <p id="scene-layout-layer-help">層級數字越大越靠前。</p>
+            </details>
+            <details class="scene-layout-group">
+              <summary>標籤文字與排版</summary>
+              <label>標籤文字 <input type="text" maxlength="48" data-layout-field="label"></label>
+              <label class="scene-layout-checkbox"><input type="checkbox" data-layout-field="labelVisible"> 顯示場景標籤</label>
+              <div class="scene-layout-fields">
+                <label>標籤排列 <select data-layout-field="labelDirection"><option value="horizontal">橫排</option><option value="vertical">直排</option></select></label>
+                <label>標籤最大寬／高（px） <input type="number" min="44" max="320" step="1" data-layout-field="labelWidth"></label>
+                <label>標籤垂直位移（%） <input type="number" min="-20" max="20" step="0.1" data-layout-field="labelOffset"></label>
+                <label>文字不透明度 <input type="number" min="0" max="1" step="0.05" data-layout-field="labelTextOpacity"></label>
+              </div>
+              <label class="scene-layout-checkbox"><input type="checkbox" data-layout-field="labelWrap"> 標籤自動換行</label>
+            </details>
+            <details id="scene-layout-label-image" class="scene-layout-group">
+              <summary>標籤圖片</summary>
+              <label>文字前置圖片 <select id="scene-layout-label-image-select"></select></label>
+              <label>匯入標籤圖片 <input id="scene-layout-label-image-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <button id="scene-layout-label-image-delete" class="button quiet" type="button" disabled>刪除所選圖片</button>
+              <label class="scene-layout-checkbox"><input type="checkbox" data-layout-field="labelImageVisible"> 顯示標籤圖片</label>
+              <label>圖片不透明度 <input type="number" min="0" max="1" step="0.05" data-layout-field="labelImageOpacity"></label>
+              <p id="scene-layout-label-image-status" role="status"></p>
+            </details>
+            <details id="scene-layout-image-settings" class="scene-layout-group" hidden>
+              <summary>物件主圖與點擊區</summary>
+              <label class="scene-layout-checkbox"><input type="checkbox" data-layout-field="objectVisible"> 顯示物件圖片</label>
+              <label class="scene-layout-checkbox"><input type="checkbox" data-layout-field="labelOnly"> 只以文字標籤作為點擊區</label>
+              <label>更換物件圖片 <input id="scene-layout-image-upload" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="scene-layout-image-help"></label>
+              <p id="scene-layout-image-help">PNG、JPEG、WebP，最多 8 MB。關閉圖片可只顯示文字。</p>
+              <button id="scene-layout-image-restore" class="button quiet" type="button" disabled>恢復原圖</button>
+            </details>
+            <details class="scene-layout-group">
+              <summary>字型與功能選單</summary>
+              <label>標籤字型 <select id="scene-layout-font"></select></label>
+              <label>批次套用範圍 <select id="scene-layout-font-scope"><option value="scene">目前場景</option><option value="all">八個場景</option></select></label>
+              <button id="scene-layout-font-apply-all" class="button quiet" type="button">套用至全部標籤</button>
+              <label>功能選單字型 <select id="scene-layout-menu-font"></select></label>
+              <details id="scene-layout-font-manager" class="scene-layout-subgroup">
+                <summary>字型管理</summary>
+                <label>匯入字型檔 <input id="scene-layout-font-file" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
+                <label>已安裝的本機字型名稱 <input id="scene-layout-font-name" type="text" maxlength="80"></label>
+                <button id="scene-layout-font-add" class="button quiet" type="button">加入字型名稱</button>
+                <label>自訂字型清單 <select id="scene-layout-font-list"></select></label>
+                <button id="scene-layout-font-delete" class="button quiet" type="button" disabled>刪除所選字型</button>
+                <p id="scene-layout-font-status" role="status"></p>
+              </details>
+            </details>
+            <details class="scene-layout-group">
+              <summary>場景背景</summary>
+              <label>更換場景背景 <input id="scene-layout-background-upload" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="scene-layout-background-help"></label>
+              <p id="scene-layout-background-help">PNG、JPEG、WebP，最多 16 MB。建議使用 3:2 空場景圖。</p>
+              <button id="scene-layout-background-restore" class="button quiet" type="button" disabled>恢復原背景</button>
+            </details>
+            <details id="scene-layout-import" class="scene-layout-group">
+              <summary>匯入、匯出與還原</summary>
+              <div class="scene-layout-actions">
+                <button id="scene-layout-save-default" class="button quiet" type="button">儲存目前配置為預設</button>
+                <button id="scene-layout-export" class="button quiet" type="button">複製 JSON</button>
+                <button id="scene-layout-reset" class="button quiet" type="button">還原位置與顯示</button>
+              </div>
+              <p id="scene-layout-default-status" role="status"></p>
+              <textarea id="scene-layout-json" aria-label="場景排版 JSON" readonly hidden></textarea>
+              <label>貼上排版 JSON <textarea id="scene-layout-import-text" rows="4" spellcheck="false"></textarea></label>
+              <label>選取 JSON 檔案 <input id="scene-layout-import-file" type="file" accept=".json,application/json"></label>
+              <button id="scene-layout-import-apply" class="button quiet" type="button" disabled>套用到目標場景</button>
+              <p id="scene-layout-import-status" role="status"></p>
+            </details>
+            <p id="scene-layout-status" role="status"></p>
+          </section>
+        </div>
+      </section>
+      <dialog id="scene-dialog" class="scene-dialog" aria-labelledby="scene-dialog-title" aria-describedby="scene-dialog-note">
+        <img id="scene-portrait" class="scene-portrait" alt="" hidden>
+        <div class="scene-dialog-copy">
+          <header class="scene-dialog-heading">
+            <h2 id="scene-dialog-title" tabindex="-1"></h2>
+            <p id="scene-role" hidden></p>
+            <form method="dialog"><button class="button quiet" aria-label="離開對話">離開</button></form>
+          </header>
+            <p id="scene-dialog-note"></p>
+            <div id="scene-dialog-actions"></div>
+        </div>
+      </dialog>
+      <dialog id="guild-work" aria-labelledby="page-title">
+        <header class="guild-work-heading">
+          <h2 id="page-title" tabindex="-1"></h2>
+          <button id="guild-work-close" type="button" class="button quiet" title="返回場景">返回場景</button>
+        </header>
+        <div class="guild-work-content" id="guild-work-content">
+      <a id="pending-return" class="pending-return" href="/?view=pending" data-guild-route hidden>返回待處理事項</a>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section id="search" aria-labelledby="page-title" hidden>
+        <form id="global-search-form" class="panel">
+          <label for="global-search-query">搜尋圖書館、倉庫、礦山、鐵匠鋪與排程</label>
+          <div class="global-search-controls">
+            <input type="search" id="global-search-query" placeholder="輸入標題或名稱">
+            <button type="submit" class="button primary">搜尋</button>
+          </div>
+          <p id="global-search-prompt" class="empty" role="status" hidden></p>
+        </form>
+        <div id="global-search-results" hidden></div>
+      </section>
+      <section id="pending" aria-labelledby="page-title" hidden>
+        <section class="panel" aria-labelledby="pending-tasks-title">
+          <div class="section-heading"><h2 id="pending-tasks-title" tabindex="-1">未完成任務</h2></div>
+          <p id="pending-tasks-status" class="empty" role="status">讀取待處理任務中…</p>
+          <p id="pending-tasks-error" class="error" role="alert" hidden></p>
+          <ul id="pending-tasks-list" class="items"></ul>
+        </section>
+        <section class="panel" aria-labelledby="pending-commissions-title">
+          <div class="section-heading"><h2 id="pending-commissions-title" tabindex="-1">公會委託與 Agent 排程</h2></div>
+          <p id="pending-commissions-status" class="empty" role="status">讀取公會委託中…</p>
+          <p id="pending-commissions-error" class="error" role="alert" hidden></p>
+          <ul id="pending-commissions-list" class="items"></ul>
+        </section>
+        <section class="panel" aria-labelledby="pending-schedules-title">
+          <div class="section-heading"><h2 id="pending-schedules-title" tabindex="-1">排程提醒</h2></div>
+          <p id="pending-schedules-status" class="empty" role="status">讀取排程提醒中…</p>
+          <p id="pending-schedules-error" class="error" role="alert" hidden></p>
+          <button type="button" id="pending-schedules-retry" class="button quiet" hidden>重新讀取排程</button>
+          <ul id="pending-schedules-list" class="items"></ul>
+        </section>
+      </section>
+      <section id="schedules" aria-labelledby="page-title" hidden>
+        <form id="schedule-form" class="panel" aria-labelledby="schedule-form-title" aria-describedby="schedule-zone">
+          <div class="section-heading"><h2 id="schedule-form-title">新增一次性提醒</h2></div>
+          <p id="schedule-zone" class="muted">所有日期和時間皆為台北時間（Asia/Taipei）。到期後會顯示於「待處理事項」。</p>
+          <fieldset id="schedule-fields">
+            <label>提醒名稱<input id="schedule-name" name="name" maxlength="120" required></label>
+            <label>日期<input id="schedule-date" name="date" type="date" max="9999-12-31" required></label>
+            <label>時間<input id="schedule-time" name="time" type="time" step="60" required></label>
+            <div class="schedule-actions">
+              <button type="submit" id="schedule-save" class="button primary">建立提醒</button>
+              <button type="button" id="schedule-cancel" class="button quiet" hidden>取消編輯</button>
+            </div>
+          </fieldset>
+          <p id="schedule-error" class="error" role="alert" tabindex="-1" hidden></p>
+          <p id="schedule-feedback" class="green" role="status"></p>
+        </form>
+        <section class="panel" aria-labelledby="schedule-list-title">
+          <div class="section-heading"><h2 id="schedule-list-title" tabindex="-1">提醒清單</h2></div>
+          <p id="schedule-list-status" class="empty" role="status">讀取排程提醒中…</p>
+          <p id="schedule-list-error" class="error" role="alert" hidden></p>
+          <button type="button" id="schedule-list-retry" class="button quiet" hidden>重新讀取排程</button>
+          <p id="schedule-action-error" class="error" role="alert" hidden></p>
+          <ul id="schedule-list" class="items"></ul>
+        </section>
+        <details id="schedule-history" class="panel" hidden>
+          <summary>到期紀錄</summary>
+          <p id="schedule-history-empty" class="empty">目前沒有到期紀錄。</p>
+          <ul id="schedule-history-list" class="items"></ul>
+        </details>
+        <section class="panel" aria-labelledby="schedule-agent-title">
+          <div class="section-heading"><h2 id="schedule-agent-title" tabindex="-1">Agent 排程與執行紀錄</h2></div>
+          <p class="muted">使用各角色的離線合成案例。台北時間到期後，由本機服務執行，關閉網頁也能繼續。</p>
+          <form id="schedule-agent-form" hidden>
+            <fieldset>
+              <label>執行角色<select name="roleId" required></select></label>
+              <label>執行日期<input name="date" type="date" max="9999-12-31" required></label>
+              <label>執行時間<input name="time" type="time" step="60" required></label>
+              <button type="submit" class="button primary">建立 Agent 排程</button>
+            </fieldset>
+          </form>
+          <p id="schedule-agent-error" class="error" role="alert" hidden></p>
+          <p id="schedule-agent-feedback" class="green" role="status"></p>
+          <p id="schedule-agent-status" class="empty">正在讀取 Agent 排程…</p>
+          <ul id="schedule-agent-list" class="items"></ul>
+        </section>
+      </section>
+      <section id="guild-view" aria-labelledby="page-title" hidden>
+        <p class="error" id="guild-error" role="alert" hidden></p>
+        <p class="green" id="guild-feedback" role="status"></p>
+        <section id="guild-board" class="panel guild-board" aria-labelledby="guild-board-title" hidden>
+          <div class="guild-board-controls">
+            <div id="guild-board-fields">
+              <div class="section-heading"><h2 id="guild-board-title">專案進度</h2></div>
+              <label>篩選專案<input type="search" id="guild-project-filter" placeholder="輸入專案名稱"></label>
+              <form id="guild-project-form" class="guild-project-form">
+                <label><span id="guild-project-label">新增專案</span><input name="name" maxlength="48" required></label>
+                <button type="submit" class="button primary">儲存專案</button>
+                <button type="button" id="guild-project-cancel" class="button quiet" hidden>取消編輯</button>
+              </form>
+            </div>
+            <a id="guild-board-task-link" href="/?view=today" class="button quiet" data-guild-route>管理今日任務</a>
+          </div>
+          <div class="guild-board-frame">
+            <div class="guild-board-papers" tabindex="0" role="region" aria-label="已張貼的專案與任務">
+              <section aria-labelledby="guild-pinned-projects">
+                <h3 id="guild-pinned-projects">專案</h3>
+                <ul id="guild-projects" class="guild-projects"></ul>
+              </section>
+              <section id="guild-board-today">
+                <h3>今日任務</h3>
+                <ul id="guild-board-tasks" class="guild-projects"></ul>
+              </section>
+            </div>
+          </div>
+        </section>
+        <div id="mine-entries" class="warehouse-actions warehouse-views" role="group" aria-label="礦山功能" hidden>
+          <button id="mine-research-entry" type="button" class="button quiet" aria-controls="mine-research" aria-pressed="true">研究紀錄</button>
+          <button id="mine-simulation-entry" type="button" class="button quiet" aria-controls="guild-room" aria-pressed="false">模擬委託</button>
+        </div>
+        <section id="mine-research" class="panel" aria-labelledby="research-title" hidden>
+          <p id="research-error" class="error" role="alert" hidden></p>
+          <div class="section-heading">
+            <h2 id="research-title">研究紀錄</h2>
+            <div class="research-actions">
+              <button id="research-game-dna" type="button" class="button quiet" disabled>收錄 Game DNA</button>
+              <button id="research-lab-idea" type="button" class="button quiet" disabled>收錄實驗室構想</button>
+              <button id="research-add" type="button" class="button primary" disabled>新增主題</button>
+            </div>
+          </div>
+          <div class="library-filters">
+            <label>搜尋主題名稱<input id="research-query" type="search" maxlength="120"></label>
+            <label>狀態<select id="research-status-filter"><option value="">全部狀態</option></select></label>
+            <label>分類<select id="research-category-filter"><option value="">全部分類</option></select></label>
+            <label>標籤<select id="research-tag-filter"><option value="">全部標籤</option></select></label>
+            <label class="research-check"><input id="research-featured-filter" type="checkbox">僅顯示精選</label>
+            <button id="research-clear" type="button" class="button quiet" disabled>清除篩選</button>
+          </div>
+          <p id="research-result" class="empty" role="status">讀取研究紀錄中…</p>
+          <ul id="research-list" class="items"></ul>
+        </section>
+        <div id="forge-entries" class="warehouse-actions warehouse-views" role="group" aria-label="鐵匠鋪功能" hidden>
+          <button id="forge-handoffs-entry" type="button" class="button quiet" aria-controls="forge-handoffs" aria-pressed="true">研究交接</button>
+          <button id="forge-production-entry" type="button" class="button quiet" aria-controls="forge-production" aria-pressed="false">製作清單</button>
+        </div>
+        <section id="forge-handoffs" class="panel" aria-labelledby="forge-handoffs-title" hidden>
+          <div class="section-heading"><h2 id="forge-handoffs-title" tabindex="-1">研究交接</h2></div>
+          <p id="forge-handoffs-error" class="error" role="alert" hidden></p>
+          <p id="forge-handoffs-status" class="empty" role="status">讀取研究交接中…</p>
+          <ul id="forge-handoffs-list" class="items"></ul>
+        </section>
+        <section id="forge-production" class="panel" aria-labelledby="forge-production-title" hidden>
+          <div class="section-heading"><h2 id="forge-production-title" tabindex="-1">製作清單</h2></div>
+          <p id="forge-production-error" class="error" role="alert" hidden></p>
+          <p id="forge-production-status" class="empty" role="status">讀取製作清單中…</p>
+          <ul id="forge-production-list" class="items"></ul>
+        </section>
+        <section id="guild-chat" aria-label="櫃檯對話" hidden>
+          <div id="guild-chat-manager" class="chat-manager" hidden>
+            <div class="chat-manager-bar">
+              <button type="button" class="button quiet" id="guild-chat-list-toggle" aria-expanded="false">對話紀錄</button>
+              <strong id="guild-chat-current">新對話</strong>
+              <button type="button" class="button quiet" id="guild-chat-new">＋ 新對話</button>
+            </div>
+            <div id="guild-chat-list-panel" hidden>
+              <input id="guild-chat-search" type="search" maxlength="100" placeholder="搜尋名稱或對話內容" aria-label="搜尋名稱或對話內容">
+              <label><input id="guild-chat-archived" type="checkbox"> 顯示封存</label>
+              <ul id="guild-chat-list" class="chat-thread-list"></ul>
+              <button id="guild-chat-rename" type="button" class="button quiet">重新命名目前對話</button>
+              <button id="guild-chat-archive" type="button" class="button quiet">封存目前對話</button>
+            </div>
+          </div>
+          <div id="guild-chat-agent" class="chat-agent-settings" hidden>
+            <strong id="guild-chat-agent-title"></strong>
+            <span id="guild-chat-duty"></span>
+            <details id="guild-chat-skill-panel">
+              <summary id="guild-chat-skill-summary">共用 Skill 庫</summary>
+              <p class="muted">選擇這位角色的回答方式。儲存後適用於本機此角色的所有對話，其他角色各自設定。</p>
+              <fieldset id="guild-chat-skills"><legend>選擇 Skill（可複選）</legend></fieldset>
+              <div class="chat-skill-bar">
+                <button type="button" class="button primary" id="guild-chat-skill-save" disabled>儲存 Skill</button>
+                <button type="button" class="button quiet" id="guild-chat-skill-reset">還原選擇</button>
+                <span id="guild-chat-skill-count"></span>
+              </div>
+              <p role="status" id="guild-chat-skill-status"></p>
+            </details>
+            <section hidden id="guild-chat-skill-consent" aria-labelledby="guild-chat-skill-consent-title">
+              <strong id="guild-chat-skill-consent-title">確認本次自訂 Skill 外送</strong>
+              <p id="guild-chat-skill-scope"></p>
+              <pre id="guild-chat-skill-preview" tabindex="0"></pre>
+              <button type="button" class="button primary" id="guild-chat-skill-allow">確認本次外送</button>
+              <button type="button" class="button quiet" id="guild-chat-skill-deny">取消本次任務</button>
+            </section>
+            <small id="guild-chat-boundary"></small>
+          </div>
+          <form id="guild-chat-form">
+            <select id="guild-chat-model" aria-label="選擇模型" disabled><option>載入模型…</option></select>
+            <div class="chat-compose">
+              <textarea id="guild-chat-input" rows="3" maxlength="4000" required aria-label="輸入要求"
+                placeholder="輸入要求，或拖入、貼上檔案。Shift + Enter 換行。"></textarea>
+              <div class="chat-files">
+                <input hidden id="guild-chat-file" type="file" accept=".txt,.md,.csv,.pdf,.docx,.xlsx,.pptx">
+                <button id="guild-chat-add" class="button quiet" type="button" aria-label="選取附件，最多 10 MiB">＋ 附件</button>
+                <button id="guild-chat-reference" type="button" class="button quiet">引用其他 Agent 成果</button>
+                <span id="guild-chat-name" class="muted">單檔上限 10 MiB</span>
+                <button id="guild-chat-remove" class="button quiet" type="button" hidden>移除</button>
+              </div>
+            </div>
+            <fieldset hidden id="guild-chat-artifact">
+              <legend>本輪引用</legend>
+              <select id="guild-chat-origin" aria-label="來源角色"></select>
+              <select id="guild-chat-source-thread" aria-label="來源對話"></select>
+              <select id="guild-chat-output" aria-label="已完成成果"></select>
+              <button type="button" class="button quiet" id="guild-chat-clear-reference">移除引用</button>
+              <p id="guild-chat-reference-note" role="status"></p>
+              <pre id="guild-chat-reference-text"></pre>
+              <img hidden id="guild-chat-reference-image" alt="引用圖片預覽">
+            </fieldset>
+            <button id="guild-chat-send" type="submit" class="button primary" disabled
+              title="送至所選模型，必要時將查詢關鍵字交給 DuckDuckGo">送出</button>
+          </form>
+          <p id="guild-chat-scope" class="muted"></p>
+          <section id="guild-chat-consent" hidden aria-labelledby="guild-chat-consent-title">
+            <h3 id="guild-chat-consent-title">確認本次附件外送</h3>
+            <p id="guild-chat-range"></p>
+            <pre id="guild-chat-excerpt" tabindex="0"></pre>
+            <div class="chat-files">
+              <button type="button" class="button primary" id="guild-chat-allow">執行</button>
+              <button type="button" class="button quiet" id="guild-chat-deny">取消</button>
+              <button type="button" class="button quiet" id="guild-chat-extract">僅下載文字</button>
+            </div>
+          </section>
+          <p id="guild-chat-status" role="status" hidden></p>
+          <div id="guild-chat-replies" aria-label="對話紀錄"></div>
+          <button type="button" class="button quiet" id="guild-chat-more" hidden>載入較早訊息</button>
+        </section>
+        <div id="guild-room" class="guild-room" hidden>
+          <section class="panel guild-role" aria-labelledby="guild-role-name">
+            <div class="guild-person">
+              <img id="guild-portrait" class="scene-avatar" alt="" hidden>
+              <div><h2 id="guild-role-name"></h2><p id="guild-role-description"></p></div>
+            </div>
+            <p id="guild-role-duties"></p>
+            <form id="guild-role-form">
+              <fieldset id="guild-reception-settings" hidden>
+                <legend>櫃檯 Agent 管理</legend>
+                <label class="research-check"><input type="checkbox" name="acceptingCommissions" aria-describedby="guild-reception-state">接收新的櫃檯委託</label>
+                <p id="guild-reception-state" class="muted"></p>
+                <p class="muted" id="guild-desk-engine">正在確認櫃檯服務…</p>
+              </fieldset>
+              <label>角色指引<textarea name="guidance" rows="3"></textarea></label>
+              <details><summary>裝備與卸除 Skills</summary>
+                <fieldset id="guild-skills"><legend>可用 Skills</legend></fieldset>
+              </details>
+              <p id="guild-equipped"></p>
+              <p id="guild-default-skills" class="muted"></p>
+              <details><summary>執行設定</summary><p id="guild-execution-status" class="muted">依各任務的執行設定與授權範圍執行。</p></details>
+              <button type="submit" class="button quiet">儲存角色設定</button>
+            </form>
+          </section>
+          <section id="guild-flow" class="panel guild-flow" aria-labelledby="guild-flow-title" hidden>
+            <h2 id="guild-flow-title">機制設計流程</h2>
+            <ol>
+              <li>礦山產出模擬候選機制</li><li>人工選擇候選機制</li>
+              <li>收錄為 Game DNA（後續階段）</li><li>鐵匠鋪產出模擬設計規格</li>
+            </ol>
+            <p class="muted">提交鐵匠委託時可引用一筆已完成的礦山候選機制。</p>
+          </section>
+          <section class="panel guild-dispatch" aria-labelledby="guild-dispatch-title">
+            <div class="section-heading"><h2 id="guild-dispatch-title">模擬委託</h2></div>
+            <p id="guild-dispatch-description" class="muted">在本機依序執行，成果為範例。</p>
+            <form id="guild-commission-form">
+              <div class="guild-form-columns">
+                <label>角色<select name="roleId" required></select></label>
+                <label id="guild-commission-project">專案（選填）<select name="projectId"></select></label>
+              </div>
+              <label id="guild-commission-mode" hidden>執行方式<select name="mode">
+
+                <option value="offline" selected>離線模擬</option>
+                <option value="gemini">Gemini · 合成文書</option>
+              </select></label>
+              <label id="guild-gemini-source" hidden>合成文書<select name="sourceId">
+                <option value="">請選擇合成文書</option>
+              </select></label>
+              <label id="guild-commission-objective">目標<textarea name="objective" rows="3" required></textarea></label>
+              <label id="guild-input-ref" hidden>礦山候選機制（選填）<select name="candidate"></select></label>
+              <details id="guild-commission-extras"><summary>限制、預期成果與驗收條件（選填）</summary>
+                <label>限制<textarea name="constraints" rows="2"></textarea></label>
+                <label>預期成果<textarea name="deliverables" rows="2"></textarea></label>
+                <label>驗收條件<textarea name="acceptanceCriteria" rows="2"></textarea></label>
+              </details>
+              <p id="guild-commission-availability" class="muted" role="status" hidden>櫃檯小姐已停止接收新委託。可在公會櫃檯的角色設定重新開啟。</p>
+              <button id="guild-commission-submit" type="submit" class="button primary">送出模擬委託</button>
+            </form>
+          </section>
+          <section id="guild-meeting" class="panel guild-meeting" aria-labelledby="guild-meeting-title" hidden>
+            <h2 id="guild-meeting-title">會議紀錄整理</h2>
+            <p class="muted">離線使用內建合成紀錄與參考資料。</p>
+            <form id="guild-meeting-form">
+              <label>合成會議<select name="meeting" required disabled></select></label>
+              <div class="actions">
+                <button type="submit" class="button primary" disabled>整理會議紀錄</button>
+                <button id="guild-meeting-reset" type="button" class="button quiet">開啟新對話</button>
+              </div>
+            </form>
+            <form id="guild-meeting-preference">
+              <label class="research-check"><input type="checkbox" name="pendingLast" disabled><span id="guild-meeting-preference-label">一律把待確認事項列在最後</span></label>
+              <button type="submit" class="button quiet" disabled>儲存會議偏好</button>
+            </form>
+            <p id="guild-meeting-status" role="status"></p>
+            <div id="guild-meeting-result"></div>
+            <button id="guild-meeting-follow-up" type="button" class="button quiet" disabled>追問待確認事項</button>
+            <p id="guild-meeting-answer" role="status"></p>
+          </section>
+          <section id="guild-adk" class="panel guild-meeting" aria-labelledby="guild-adk-title" hidden>
+            <h2 id="guild-adk-title">ADK 會議任務</h2>
+            <p id="guild-adk-scope" class="muted"></p>
+            <div class="toolbar">
+              <button id="guild-adk-intake" type="button" class="button quiet">停收新任務</button>
+              <button id="guild-adk-pause" type="button" class="button quiet">暫停佇列</button>
+            </div>
+            <form id="guild-adk-form">
+              <label>執行方式<select name="mode">
+                <option value="offline">離線替身</option>
+                <option value="gemini" disabled>真實 Gemini</option>
+              </select></label>
+              <fieldset id="guild-adk-cloud" hidden>
+                <legend>Gemini 送出確認</legend>
+                <p id="guild-adk-cloud-document"></p>
+                <p id="guild-adk-cloud-reference" class="muted"></p>
+                <pre id="guild-adk-cloud-instructions" class="detail-notes" hidden></pre>
+                <label class="research-check"><input type="checkbox" name="confirmGemini">
+                  <span id="guild-adk-consent"></span>
+                </label>
+              </fieldset>
+              <fieldset id="guild-adk-knowledge" hidden>
+                <legend>唯讀館藏（選填，本機離線）</legend>
+                <label>館藏條目<select id="guild-adk-knowledge-item"><option value="">使用內建合成參考</option></select></label>
+                <p id="guild-adk-knowledge-preview" class="detail-notes" role="status"></p>
+              </fieldset>
+              <label>預定執行時間（留空可手動啟動）<input name="dueAt" type="datetime-local"></label>
+              <button type="submit" class="button primary">安排新對話</button>
+            </form>
+            <p id="guild-adk-status" role="status" tabindex="-1"></p>
+            <ul id="guild-adk-runs" class="items"></ul>
+          </section>
+          <section class="panel guild-history" aria-labelledby="guild-history-title">
+            <div class="section-heading"><h2 id="guild-history-title">模擬進度與歷史</h2></div>
+            <div class="guild-history-controls">
+              <label>顯示角色<select id="guild-history-role"></select></label>
+              <button type="button" class="button primary" id="guild-resume" hidden>繼續模擬佇列</button>
+            </div>
+            <p id="guild-queue-status" role="status"></p>
+            <ul id="guild-history-jobs"></ul>
+          </section>
+        </div>
+      </section>
+      <section id="today" aria-labelledby="page-title" hidden>
+        <p id="loading">正在讀取工作台…</p>
+        <div id="today-content" hidden>
+          <p id="capacity-warning" class="error" role="status" hidden>資料容量不足，今日固定任務尚未加入。可以刪除不需要的活動或縮短備註來釋出空間，也可先匯出備份。</p>
+          <div class="overview">
+            <section class="panel metric" id="daily-progress" aria-label="每日進度"></section>
+            <section class="panel metric growth" id="growth" aria-label="角色成長"></section>
+          </div>
+          <section class="priority" id="priority" aria-label="優先行動"></section>
+          <div class="workspace">
+            <div class="work-list">
+              <section class="panel task-panel" aria-labelledby="task-title">
+                <div class="section-heading"><h2 id="task-title">今日任務</h2><span id="task-count" class="muted"></span></div>
+                <form id="quick-add" class="quick-form">
+                  <label class="sr-only" for="quick-name">新任務名稱</label>
+                  <input id="quick-name" name="name" required maxlength="120" placeholder="輸入任務名稱">
+                  <button type="submit" class="button primary">新增</button>
+                  <button type="button" id="task-details" class="button quiet">詳細設定</button>
+                </form>
+                <ul id="task-list" class="items"></ul>
+                <p id="task-empty" class="empty" hidden>尚未安排任務。新增一個今天想完成的行動。</p>
+              </section>
+              <section id="carry-panel" class="panel" aria-labelledby="carry-title" hidden>
+                <h2 id="carry-title">昨日未完成</h2>
+                <ul id="carry-list" class="items"></ul>
+              </section>
+            </div>
+            <div class="work-list">
+              <section class="panel" aria-labelledby="week-title">
+                <h2 id="week-title">最近七日</h2>
+                <div id="week"></div>
+              </section>
+            </div>
+          </div>
+          <details id="today-settlement" class="panel" aria-labelledby="review-title">
+            <summary id="review-title">今日結算 <span class="muted">選填評分</span></summary>
+            <div id="review-stats"></div>
+            <form id="review-form">
+              <fieldset><legend>今日評分 <span class="muted">選填</span></legend><div id="review-fields"></div></fieldset>
+              <button class="button quiet" type="submit">儲存評分</button>
+            </form>
+          </details>
+        </div>
+      </section>
+      <section id="calendar" aria-labelledby="page-title" hidden>
+        <div class="panel planner-panel">
+          <div class="section-heading month-heading">
+            <h2 id="calendar-month" data-month-label></h2>
+            <div class="planner-actions">
+              <button type="button" class="button quiet" data-month-step="-1" aria-label="上個月">‹</button>
+              <button type="button" class="button quiet" data-planner-today>今天</button>
+              <button type="button" class="button quiet" data-month-step="1" aria-label="下個月">›</button>
+            </div>
+          </div>
+          <div class="calendar-grid" aria-hidden="true">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div id="calendar-days" class="calendar-grid calendar-days" role="group" aria-labelledby="calendar-month"></div>
+          <p class="calendar-key muted"><span class="calendar-legend event">◆ 活動</span><span class="calendar-legend task">◇ 任務</span></p>
+        </div>
+        <div class="panel planner-day" aria-labelledby="day-items-heading">
+          <header class="agenda-heading">
+            <p class="agenda-label">當日行程表</p>
+            <h2 id="day-items-heading" tabindex="-1" aria-live="polite"></h2>
+            <div class="planner-actions">
+              <button type="button" class="button primary" data-event-add>新增活動</button>
+              <button type="button" class="button quiet" data-planned-task-add>新增任務</button>
+            </div>
+          </header>
+          <div id="day-entries"></div>
+          <div id="day-empty" class="agenda-empty" hidden>
+            <span class="agenda-empty-mark" aria-hidden="true">◇</span>
+            <strong>這天尚未安排項目</strong>
+            <p>為這一天寫下第一件計畫。</p>
+            <button type="button" class="button quiet" data-event-add>＋ 新增項目</button>
+          </div>
+        </div>
+      </section>
+      <section id="memo" aria-labelledby="page-title" hidden>
+        <div class="panel memo-board">
+          <div class="section-heading planner-heading month-heading">
+            <h2 data-month-label></h2>
+            <div class="planner-actions">
+              <button type="button" class="button quiet" data-month-step="-1" aria-label="上個月">‹</button>
+              <button type="button" class="button quiet" data-planner-today>本月</button>
+              <button type="button" class="button quiet" data-month-step="1" aria-label="下個月">›</button>
+              <button type="button" class="button primary" data-event-add>新增活動</button>
+              <button type="button" class="button quiet" data-planned-task-add>新增任務</button>
+            </div>
+          </div>
+          <label class="memo-filter">顯示 <select id="memo-filter">
+            <option value="all">全部</option><option value="incomplete">未完成</option><option value="event">活動</option><option value="task">任務</option>
+          </select></label>
+          <div id="memo-entries" class="memo-date-groups"></div>
+          <p id="memo-empty" class="empty" hidden>這個月沒有活動或任務。</p>
+        </div>
+      </section>
+      <section id="katago-go" aria-labelledby="page-title" hidden></section>
+      <section id="tarot" aria-labelledby="page-title" hidden>
+        <iframe id="tarot-table" title="塔羅牌桌" data-src="/mini-apps/tarot/tarot_free_table.html" allow="clipboard-write"></iframe>
+      </section>
+      <section id="expedition" aria-labelledby="page-title" hidden>
+        <p id="expedition-error" class="error" role="alert" hidden></p>
+        <button id="expedition-retry" type="button" class="button quiet" hidden>重試讀取</button>
+        <div id="expedition-content" class="expedition-layout" hidden>
+          <section class="panel expedition-stage" aria-labelledby="expedition-state">
+            <div class="section-heading"><h2 id="expedition-state" class="guild-task-state" role="status"></h2></div>
+            <form id="expedition-start-form" class="expedition-form">
+              <label>遠征目標<select id="expedition-goal" required></select></label>
+              <label>專注時間（分鐘）<input id="expedition-minutes" type="number" min="1" max="1440" value="25" required></label>
+              <button id="expedition-start" class="button primary" disabled>開始遠征</button>
+              <p id="expedition-no-goals" class="muted" hidden>請先在「遠征目標」新增一個目標。</p>
+            </form>
+            <div id="expedition-timer" hidden>
+              <p class="expedition-countdown numeric" id="expedition-countdown" role="timer" aria-label="剩餘時間"></p>
+              <p id="expedition-details" class="muted"></p>
+              <p id="expedition-focused" class="gold"></p>
+              <p id="expedition-reward" class="expedition-reward" role="status" hidden></p>
+              <div id="expedition-controls" class="expedition-actions" hidden>
+                <button id="expedition-pause" type="button" class="button primary">暫停</button>
+                <button id="expedition-continue" type="button" class="button primary">繼續</button>
+                <button id="expedition-abandon" type="button" class="button quiet danger">放棄</button>
+              </div>
+              <div id="expedition-confirm" class="expedition-actions" hidden>
+                <button id="expedition-return" type="button" class="button primary">返回遠征</button>
+                <button id="expedition-save" type="button" class="button quiet">儲存紀錄</button>
+                <button id="expedition-discard" type="button" class="button quiet danger">不儲存</button>
+              </div>
+              <button id="expedition-next" type="button" class="button primary" hidden>規劃下一趟</button>
+              <button id="expedition-rest" type="button" class="button quiet" hidden>進入休息（5 分鐘）</button>
+            </div>
+            <section class="expedition-map" aria-labelledby="expedition-route-title">
+              <div class="route-heading">
+                <h3 id="expedition-route-title">遠征路線</h3>
+                <span class="route-status"></span>
+              </div>
+              <div class="expedition-track" id="expedition-track">
+                <canvas width="640" height="180" aria-hidden="true"></canvas>
+                <div id="expedition-rest-scene" class="expedition-rest-scene" hidden>
+                  <img id="expedition-rest-background" class="rest-background" alt="" hidden>
+                  <img id="expedition-rest-character" class="rest-character" alt="" hidden>
+                  <span class="rest-emblem" aria-hidden="true">☾</span>
+                  <strong id="expedition-rest-caption">營地休整</strong>
+                </div>
+                <div class="boss-hud" role="meter" aria-label="深淵魔王剩餘血量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                  <div class="boss-name">深淵魔王</div>
+                  <div class="boss-bar-bg"><div class="boss-bar-fill"></div></div>
+                </div>
+              </div>
+              <progress id="expedition-progress" max="1" value="0" aria-label="小隊路線進度"></progress>
+              <ol class="expedition-stops"><li>營地</li><li>森林小怪</li><li>山道守衛</li><li>魔王城</li></ol>
+            </section>
+          </section>
+          <section class="panel expedition-goals" aria-labelledby="expedition-goals-title">
+            <div class="section-heading"><h2 id="expedition-goals-title">遠征目標</h2></div>
+            <form id="expedition-goal-form" class="quick-form">
+              <input id="expedition-name" aria-label="新目標名稱" placeholder="新目標名稱" maxlength="40" required>
+              <button id="expedition-add" class="button quiet">新增目標</button>
+            </form>
+            <ul id="expedition-goals" class="items"></ul>
+          </section>
+          <section class="panel expedition-history" aria-labelledby="expedition-history-title">
+            <div class="section-heading"><h2 id="expedition-history-title">近期紀錄</h2></div>
+            <p id="expedition-empty" class="muted">目前沒有遠征紀錄。</p>
+            <ul id="expedition-records" class="items"></ul>
+            <button id="expedition-more" type="button" class="button quiet" hidden>顯示較早紀錄</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="church" aria-labelledby="page-title" hidden>
+        <div class="panel">
+          <div class="section-heading"><h2>知遠・心靈茶館</h2></div>
+          <p id="church-status" role="status">正在確認茶館服務…</p>
+          <p id="church-help" hidden>請在工作台資料夾雙擊 <strong>start-church.cmd</strong>，於獨立視窗輸入教會密語。首次啟動會建立私密資料檔，之後請使用原密語。保持該視窗開啟，登入頁會自動開啟。</p>
+          <div class="warehouse-actions">
+            <a id="church-open" hidden class="button primary" href="http://127.0.0.1:4318/" target="_blank" rel="noopener noreferrer">開啟心靈茶館（另開分頁）</a>
+            <button id="church-check" type="button" class="button quiet">重新檢查</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="library" aria-labelledby="page-title" hidden>
+        <img id="library-book" width="1536" height="1024" alt="">
+        <section class="library-leaf" id="library-index" aria-labelledby="library-index-title">
+          <div class="library-scroll">
+            <h2 id="library-index-title">館藏目錄</h2>
+            <p id="library-book-warning" role="status" hidden>書冊素材尚未載入，請重新啟動工作台服務。</p>
+            <p id="library-error" class="error" role="alert" hidden></p>
+            <div class="library-tools">
+              <input id="library-query" type="search" aria-label="查詢標題" placeholder="查詢標題" maxlength="120">
+              <button id="library-toggle" type="button" aria-controls="library-filters" aria-expanded="false">篩選</button>
+              <button id="library-clear" type="button" aria-label="清除篩選" disabled>清除</button>
+            </div>
+            <div id="library-filters" hidden>
+              <select id="library-category-filter" aria-label="分類"><option value="">全部分類</option></select>
+              <select id="library-tag-filter" aria-label="標籤"><option value="">全部標籤</option></select>
+            </div>
+            <p id="library-status" role="status">讀取館藏中…</p>
+            <ul id="library-list" class="items"></ul>
+          </div>
+          <footer>
+            <button id="library-add" type="button" disabled>新增條目</button>
+            <label class="library-import-label">匯入館藏<input id="library-import" type="file" accept=".json,.md,.txt"></label>
+            <button id="library-shut" type="button">闔書</button>
+          </footer>
+        </section>
+        <section class="library-leaf" id="library-reader" aria-labelledby="library-read-title">
+          <header>
+            <p id="library-read-kind">公會藏書</p>
+            <h3 id="library-read-title" tabindex="-1">館藏閱覽</h3>
+          </header>
+          <div class="library-scroll" tabindex="0" aria-label="館藏正文">
+            <p id="library-read-content">選擇館藏條目可在這一頁閱讀。</p>
+            <span class="library-stamp" aria-hidden="true">公會<br>藏書</span>
+          </div>
+          <footer>
+            <button id="library-back" type="button">目錄</button>
+            <button id="library-prev" type="button" hidden>‹ 前篇</button>
+            <button id="library-read-details" type="button" hidden>詳情與編輯</button>
+            <button id="library-next" type="button" hidden>後篇 ›</button>
+          </footer>
+        </section>
+      </section>
+
+      <section id="warehouse" aria-labelledby="page-title" hidden>
+        <div class="warehouse-actions warehouse-views" role="group" aria-label="倉庫入口">
+          <button id="warehouse-reviews-entry" type="button" class="button quiet" aria-controls="warehouse-reviews" aria-pressed="true">評價</button>
+          <button id="warehouse-resources-entry" type="button" class="button quiet" aria-controls="warehouse-resources" aria-pressed="false">資源索引</button>
+        </div>
+        <div id="warehouse-reviews">
+          <p id="warehouse-error" class="error" role="alert" hidden></p>
+          <div class="panel">
+            <div class="section-heading warehouse-heading">
+              <h2>評價清單</h2>
+              <div class="warehouse-actions">
+                <button id="warehouse-manage" type="button" class="button quiet" disabled>管理分類</button>
+                <button id="warehouse-add" type="button" class="button primary" disabled>新增評價</button>
+              </div>
+            </div>
+            <div class="warehouse-filters">
+              <label>排序
+                <select id="warehouse-sort">
+                  <option value="recent">最近新增</option>
+                  <option value="oldest">最早新增</option>
+                  <option value="highest">評分高到低</option>
+                  <option value="lowest">評分低到高</option>
+                </select>
+              </label>
+              <label>篩選分類<select id="warehouse-category-filter"><option value="">全部分類</option></select></label>
+              <label>篩選星等<select id="warehouse-rating-filter"><option value="">全部星等</option></select></label>
+              <button id="warehouse-clear" type="button" class="button quiet" disabled>清除篩選</button>
+            </div>
+            <p id="warehouse-feedback" class="green warehouse-feedback" role="status"></p>
+            <p id="warehouse-empty" class="empty" role="status"></p>
+            <ul id="warehouse-list" class="items"></ul>
+          </div>
+        </div>
+        <div id="warehouse-resources" hidden>
+          <p id="resource-error" class="error" role="alert" hidden></p>
+          <div class="panel">
+            <div class="section-heading warehouse-heading">
+              <h2>資源索引</h2>
+              <div class="warehouse-actions">
+                <button id="resource-manage" type="button" class="button quiet" aria-expanded="false" aria-controls="resource-manager">管理類型</button>
+                <button id="resource-add" type="button" class="button primary" disabled>新增資源</button>
+              </div>
+            </div>
+            <section id="resource-manager" hidden aria-label="管理資源類型">
+              <form id="resource-type-form" class="warehouse-actions">
+                <label>自訂類型名稱<input id="resource-type-name" maxlength="40" required></label>
+                <button type="submit" class="button primary">新增類型</button>
+              </form>
+              <p class="muted">自訂類型使用文字內容。四種內建類型保留給素材連結與作品轉存使用。</p>
+              <ul id="resource-types" class="items"></ul>
+            </section>
+            <div class="library-filters">
+              <label>查詢名稱<input id="resource-query" type="search" maxlength="120"></label>
+              <label>類型<select id="resource-type-filter"><option value="">全部類型</option></select></label>
+              <label>資源分類<select id="resource-category-filter"><option value="">全部分類</option></select></label>
+              <button id="resource-clear" type="button" class="button quiet" disabled>清除篩選</button>
+            </div>
+            <p id="resource-status" class="empty" role="status">讀取資源中…</p>
+            <ul id="resource-list" class="items"></ul>
+          </div>
+        </div>
+      </section>
+      <section id="recurring" aria-labelledby="page-title" hidden>
+        <div class="panel guild-library-pages">
+          <div class="guild-library-index">
+            <h3>每日固定任務</h3>
+            <p class="muted">每日開啟工作台時產生當日任務。編輯與停用只影響之後的生成。</p>
+            <button id="add-recurring" type="button" class="button primary">新增固定任務</button>
+          </div>
+          <div class="guild-library-reader">
+            <ul id="recurring-list" class="items"></ul>
+            <p id="recurring-empty" class="empty" hidden>還沒有固定任務。</p>
+          </div>
+        </div>
+      </section>
+      <section id="history" aria-labelledby="page-title" hidden>
+        <div class="panel guild-library-pages">
+          <div class="guild-library-index">
+            <h3>依日期查閱</h3>
+            <form id="history-form" class="history-form">
+              <label for="history-date">查閱日期</label><input type="date" id="history-date" required>
+              <button type="submit" class="button quiet">查閱</button>
+              <label for="recorded-dates">有紀錄的日期</label><select id="recorded-dates"></select>
+            </form>
+          </div>
+          <div class="guild-library-reader">
+            <h3>過去的任務與成果</h3>
+            <div id="history-stats"></div>
+            <ul id="history-list" class="items"></ul>
+            <p id="history-empty" class="empty">尚未有過去日期的紀錄。</p>
+          </div>
+        </div>
+      </section>
+      <section id="ai-dashboard" aria-labelledby="forge-title" hidden>
+      <div id="pd-ai-forge">
+        <header class="forge-heading">
+          <span class="forge-brand">個人工作台</span>
+          <h1 id="forge-title" tabindex="-1">AI Agent 駕駛艙</h1>
+        </header>
+        <p class="forge-error" data-forge-error role="alert" hidden></p>
+        <section id="agent-cockpit" aria-labelledby="agent-overview-title">
+          <div class="ai-heading">
+            <h2 id="agent-overview-title">四角色總覽</h2>
+            <a href="#ai-workbench">前往 AI 待辦</a>
+          </div>
+          <p data-agent-status role="status">正在查詢本機 Agent 服務。</p>
+          <div class="agent-cards" data-agent-cards></div>
+          <details class="forge-paper agent-settings" data-agent-usage>
+            <summary>Agent 用量與剩餘額度</summary>
+            <section class="ai-panel" aria-labelledby="agent-budget-title">
+              <h3 id="agent-budget-title">工作台自訂預算</h3>
+              <p class="ai-muted">以台北時間每月統計本機 ADK 的 Gemini 用量。超限時顯示提醒，任務仍可執行。</p>
+              <p data-agent-budget-summary>啟用本機 ADK 服務後可設定。</p>
+              <form class="ai-form" data-agent-budget-form hidden>
+                <div class="ai-form-fields">
+                  <label>預算單位<select name="metric">
+                    <option value="requests">請求嘗試次數</option>
+                    <option value="tokens">已回報 Token</option>
+                  </select></label>
+                  <label>每月上限<input name="limit" type="number" min="1" max="1000000000000" step="1" placeholder="留空清除上限"></label>
+                </div>
+                <button type="submit" class="ai-primary">儲存自訂預算</button>
+                <span data-agent-budget-message role="status"></span>
+              </form>
+            </section>
+            <h3>Gemini 用量與供應商額度</h3>
+            <p data-gemini-quota></p>
+            <p><a href="https://aistudio.google.com/rate-limit?timeRange=last-28-days" target="_blank" rel="noopener noreferrer">在 Google AI Studio 查看 Gemini 專案額度</a></p>
+            <label class="agent-role-picker">統計期間<select data-agent-days>
+              <option value="7">近 7 日</option><option value="30">近 30 日</option>
+            </select></label>
+            <p data-agent-usage-period></p>
+            <div class="agent-usage-table">
+              <table>
+                <thead><tr><th scope="col">Agent</th><th scope="col">模型</th><th scope="col">請求嘗試</th><th scope="col">已回報 Token</th></tr></thead>
+                <tbody data-agent-usage-rows></tbody>
+              </table>
+            </div>
+            <section class="ai-panel ai-account" aria-labelledby="ai-account-title">
+            <div class="ai-heading">
+              <h2 id="ai-account-title">Codex 用量與額度</h2>
+              <span class="ai-muted">來源 · Codex 帳戶查詢</span>
+            </div>
+            <button type="button" data-sync-toggle>啟用 Codex 同步</button>
+            <p class="ai-muted ai-scope" data-sync-note role="status">ChatGPT 帳戶層級 · 尚未啟用同步</p>
+            <div class="ai-usage-grid">
+              <section class="ai-usage" aria-labelledby="ai-token-title">
+                <h3 id="ai-token-title">Token 用量</h3>
+                <div class="ai-token-total"><strong data-token-total>無資料</strong></div>
+                <p class="ai-muted" data-token-range>近 7 天</p>
+                <p class="ai-muted" data-token-time></p>
+                <details>
+                  <summary>每日 Token 紀錄</summary>
+                  <table><thead><tr><th scope="col">日期</th><th scope="col">Tokens</th></tr></thead><tbody data-token-history></tbody></table>
+                </details>
+              </section>
+              <section class="ai-usage" aria-labelledby="ai-quota-title">
+                <h3 id="ai-quota-title">額度</h3>
+                <div data-rate-windows>無資料</div>
+                <p class="ai-muted" data-rate-time></p>
+                <details>
+                  <summary>額度查詢歷史</summary>
+                  <ol class="forge-rate-history" data-rate-history></ol>
+                </details>
+              </section>
+            </div>
+          </section>
+          </details>
+          <details class="forge-paper agent-settings" data-agent-management hidden>
+            <summary>自訂 Agent 管理</summary>
+            <form class="ai-form" data-agent-create>
+              <label>新角色名稱<input name="name" required maxlength="48"></label>
+              <label>新角色職責<input name="duties" required maxlength="240"></label>
+              <label>合成任務模板<select name="templateId" required></select></label>
+              <button type="submit" class="ai-primary">新增自訂 Agent</button>
+            </form>
+            <p class="ai-muted">自訂角色從下方「Agent 執行設定」選取。停用會拒收與暫停待執行任務。封存前須先處理未完成任務。</p>
+          </details>
+          <details class="forge-paper agent-settings">
+            <summary>Agent 執行設定</summary>
+            <label class="agent-role-picker">設定角色<select data-agent-role></select></label>
+            <form class="ai-form" data-agent-settings hidden>
+              <div class="ai-form-fields">
+                <label>預設執行方式<select name="mode">
+                  <option value="offline">離線替身</option><option value="gemini">Gemini</option>
+                </select></label>
+                <label>Gemini 模型<select name="model" required></select></label>
+                <label>說話風格<select name="tone" required></select></label>
+              </div>
+              <p data-agent-gemini class="ai-muted"></p>
+              <label>System Prompt（補充角色任務規則）
+                <textarea name="prompt" maxlength="1500" rows="4"></textarea>
+              </label>
+              <fieldset><legend>裝備角色 Skills</legend><div class="agent-skills" data-agent-skills></div></fieldset>
+              <p class="ai-muted">Gemini 逐筆確認後可使用語氣、提示詞與內建 Skills。模擬任務的自訂 Skills 限本機。角色對話只可選已啟用且已審查的自訂 Skill，每次需預覽並確認外送。</p>
+              <div class="ai-actions">
+                <button type="submit" class="ai-primary">儲存角色設定</button>
+                <button type="button" data-agent-reload>載入已儲存設定</button>
+                <span data-agent-save-status role="status"></span>
+              </div>
+            </form>
+            <section class="agent-custom-detail" data-agent-custom hidden>
+              <h3 data-agent-custom-title></h3>
+              <form class="ai-form" data-agent-edit>
+                <label>角色名稱<input name="name" required maxlength="48"></label>
+                <label>角色職責<input name="duties" required maxlength="240"></label>
+                <label>合成任務模板<select name="templateId" required></select></label>
+                <button type="submit">更新角色資料</button>
+              </form>
+              <div class="ai-actions">
+                <button type="button" data-agent-lifecycle></button>
+                <button type="button" data-agent-archive>封存 Agent</button>
+                <button type="button" data-agent-arrange>安排離線合成任務</button>
+              </div>
+              <h3>任務紀錄</h3>
+              <div data-agent-runs></div>
+              <div class="ai-actions">
+                <button type="button" data-agent-newer disabled>較新紀錄</button>
+                <button type="button" data-agent-older disabled>較舊紀錄</button>
+              </div>
+            </section>
+            <p data-agent-management-status role="status"></p>
+          </details>
+          <details class="forge-paper agent-settings" data-skill-management hidden>
+            <summary>共用 Skills</summary>
+            <p class="ai-muted">在公會角色的對話框展開「共用 Skill 庫」，可各自複選並儲存。自訂指引需啟用且完成審查，每次模型外送都要另行預覽確認。停用會阻擋後續使用。</p>
+            <form class="ai-form" data-skill-create>
+              <label>Skill 名稱<input name="name" required maxlength="48"></label>
+              <label>本機指引<textarea name="description" rows="3" required maxlength="600"></textarea></label>
+              <label>來源（選填）<input name="source" maxlength="240"></label>
+              <button type="submit" class="ai-primary">新增 Skill</button>
+            </form>
+            <form class="ai-form" data-skill-edit hidden>
+              <h3>編輯 Skill</h3>
+              <label>編輯名稱<input name="name" required maxlength="48"></label>
+              <label>編輯本機指引<textarea name="description" rows="3" required maxlength="600"></textarea></label>
+              <label>編輯來源（選填）<input name="source" maxlength="240"></label>
+              <p class="ai-muted">儲存後建立新版並回到待審查。待審查的本機文字仍可用於離線任務。</p>
+              <div class="ai-actions">
+                <button type="submit" class="ai-primary">儲存 Skill 新版</button>
+                <button type="button" data-skill-cancel>取消編輯</button>
+              </div>
+            </form>
+            <p data-skill-status role="status"></p>
+            <ul class="agent-catalog-list" data-skill-list></ul>
+          </details>
+        </section>
+        <section class="forge-tools" aria-label="工具快捷欄">
+          <form class="forge-paper forge-picker" id="forge-tool-picker" hidden>
+            <strong data-picker-heading></strong>
+            <label>工具<select name="tool" required></select></label>
+            <div class="forge-custom" data-custom hidden>
+              <label>名稱<input name="customName" maxlength="24" disabled></label>
+              <label>網址<input name="customUrl" type="url" placeholder="https://" disabled></label>
+            </div>
+            <div class="ai-actions">
+              <button class="forge-paper-button" type="submit">儲存</button>
+              <button type="button" data-picker-cancel>取消</button>
+            </div>
+          </form>
+          <div class="forge-toolbar">
+            <div class="forge-slots" data-forge-slots aria-label="快捷欄格位"></div>
+            <button class="forge-toggle" data-forge-toggle type="button" aria-pressed="false" aria-label="編輯快捷欄" title="編輯快捷欄">＋</button>
+          </div>
+          <span class="forge-announcement" role="status"></span>
+        </section>
+        <div class="forge-layout" id="ai-workbench">
+          <section class="forge-table" aria-labelledby="forge-table-title">
+            <div class="forge-scene" aria-hidden="true"></div>
+            <section class="forge-work">
+              <div class="forge-work-heading">
+                <div><h2 id="forge-table-title">鐵匠台</h2><p data-task-scope aria-live="polite"></p></div>
+                <button class="forge-paper-button" type="button" data-panel-toggle="task" aria-expanded="false" aria-controls="ai-task-form">＋ 新增待辦</button>
+              </div>
+              <form class="ai-form" id="ai-task-form" hidden>
+                <label>待辦名稱<input name="name" required maxlength="72"></label>
+                <div class="ai-form-fields">
+                  <label>專案<select name="project"></select></label>
+                  <label>AI 工具<select name="tool"></select></label>
+                </div>
+                <label>來源對話連結<input name="link" maxlength="2048" placeholder="https:// 或 Codex 對話連結"></label>
+                <div class="ai-form-fields" data-codex-link>
+                  <label>Codex 對話 ID<input name="threadId" maxlength="36" placeholder="可從 Codex 對話連結帶入"></label>
+                  <label>回合 ID<input name="turnId" maxlength="100" placeholder="留空查詢最新回合"></label>
+                </div>
+                <div class="ai-actions">
+                  <button class="ai-primary" type="submit">加入待辦</button>
+                  <button type="button" data-panel-cancel="task">取消</button>
+                </div>
+              </form>
+              <details class="forge-paper" id="ai-offline-handoff">
+                <summary>離線工具交接驗證</summary>
+                <div class="ai-form">
+                  <p>用內建合成待辦試跑交接、回程與失敗提示。</p>
+                  <div class="ai-actions">
+                    <button type="button" data-offline-tool="chatgpt">建立 ChatGPT 合成待辦</button>
+                    <button type="button" data-offline-tool="claude">建立 Claude 合成待辦</button>
+                  </div>
+                </div>
+              </details>
+              <div class="forge-lanes" data-tasks aria-label="AI 任務待辦"></div>
+            </section>
+          </section>
+          <aside class="forge-ledger" aria-label="專案">
+            <section class="ai-panel" aria-labelledby="ai-projects-title">
+              <div class="ai-heading">
+                <h2 id="ai-projects-title">專案</h2>
+                <button type="button" data-panel-toggle="project" aria-expanded="false" aria-controls="ai-project-form">＋ 新增</button>
+              </div>
+              <div class="ai-projects" role="group" aria-label="依專案篩選 AI 待辦" data-projects></div>
+              <button class="ai-edit-project" type="button" data-edit-project hidden>編輯所選專案</button>
+              <form class="ai-form" id="ai-project-form" hidden>
+                <label>專案名稱<input name="name" required maxlength="48"></label>
+                <div class="ai-actions">
+                  <button class="ai-primary" type="submit">儲存專案</button>
+                  <button type="button" data-panel-cancel="project">取消</button>
+                </div>
+              </form>
+            </section>
+          </aside>
+        </div>
+        <details class="forge-paper ai-conversation-index" id="ai-conversation-index">
+          <summary>ChatGPT 對話索引</summary>
+          <div class="ai-index-body">
+            <label>選擇 ChatGPT 對話 JSON
+              <input type="file" accept=".json,application/json" data-index-file multiple>
+            </label>
+            <p class="ai-muted">解壓 ChatGPT 匯出 ZIP，選擇 conversations.json 或編號檔。預覽在瀏覽器本機處理，只儲存勾選的標題、日期、連結與專案分類。</p>
+            <p data-index-error class="forge-error" role="alert" hidden></p>
+            <p data-index-status role="status"></p>
+            <form data-index-preview hidden>
+              <h3>選擇要匯入的對話</h3>
+              <div class="ai-index-fields">
+                <label>搜尋預覽標題<input type="search" data-preview-search></label>
+                <label>匯入專案<select data-import-project></select></label>
+              </div>
+              <ul class="ai-index-list" data-preview-rows></ul>
+              <div class="ai-actions">
+                <button type="button" data-preview-back>上一頁</button>
+                <button type="button" data-preview-next>下一頁</button>
+                <span data-preview-range></span>
+              </div>
+              <p data-preview-count aria-live="polite"></p>
+              <div class="ai-actions">
+                <button class="ai-primary" type="submit" data-import-submit disabled>匯入已勾選對話</button>
+                <button type="button" data-preview-clear>清除預覽</button>
+              </div>
+            </form>
+            <h3>已匯入的對話</h3>
+            <div class="ai-index-fields">
+              <label>搜尋對話標題<input type="search" data-index-search></label>
+              <label>專案篩選<select data-index-project></select></label>
+            </div>
+            <ul class="ai-index-list" data-index-rows></ul>
+            <div class="ai-actions">
+              <button type="button" data-index-back>上一頁</button>
+              <button type="button" data-index-next>下一頁</button>
+              <span data-index-range role="status"></span>
+            </div>
+          </div>
+        </details>
+      </div>
+      </section>
+      <section id="settings" aria-labelledby="page-title" hidden>
+        <div class="panel data-panel">
+          <h2>備份與還原</h2>
+          <p class="muted">備份包含任務、活動、評分、倉庫分類與評價、遠征目標與紀錄、AI 專案與待辦、快捷設定，以及公會角色指引、Skills 配置與模擬委託歷史。還原會取代目前資料，原資料會先保存在本機備份資料夾。</p>
+          <a class="button primary" href="/api/backup" download>匯出 JSON 備份</a>
+          <form id="restore-form">
+            <label for="restore-file">選擇 JSON 備份</label>
+            <input type="file" id="restore-file" accept=".json,application/json" required>
+            <button type="submit" class="button danger">還原資料</button>
+          </form>
+          <p class="muted">資料檔與備份未加密。具備此電腦檔案存取權限的人可能讀取內容。</p>
+        </div>
+      </section>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      </dialog>
+    </main>
+  </div>
+  <dialog id="guild-commission-preview" class="library-dialog" aria-labelledby="guild-commission-preview-title">
+    <div class="section-heading">
+      <h2 id="guild-commission-preview-title" tabindex="-1">確認櫃檯模擬委託</h2>
+      <button id="guild-preview-close" class="button quiet" type="button">返回編輯</button>
+    </div>
+    <p id="guild-preview-scope" class="muted">離線模擬 · 工具及外部資料存取未啟用。</p>
+    <dl id="guild-preview-fields" class="library-meta"></dl>
+    <p id="guild-preview-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <button id="guild-preview-confirm" class="button primary" type="button">確認送出模擬委託</button>
+  </dialog>
+
+  <dialog id="library-dialog" class="library-dialog" aria-labelledby="library-dialog-title">
+    <div class="section-heading">
+      <h2 id="library-dialog-title" tabindex="-1">條目詳情</h2>
+      <button id="library-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="library-dialog-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="library-dialog-status" class="muted" role="status"></p>
+    <div id="library-detail" hidden>
+      <button id="library-edit" type="button" class="button primary">編輯條目</button>
+      <button id="library-export" type="button" class="button quiet">匯出條目</button>
+      <a id="library-reference" target="_blank" rel="noopener" class="button quiet">開啟館藏引用</a>
+      <dl id="library-meta" class="library-meta"></dl>
+      <h3>文字內容</h3>
+      <p id="library-content" class="detail-notes"></p>
+      <details id="library-history">
+        <summary>修訂紀錄</summary>
+        <ol id="library-revisions"></ol>
+      </details>
+    </div>
+    <form id="library-form" hidden>
+      <fieldset id="library-fields">
+        <label for="library-title-input">標題</label>
+        <input id="library-title-input" name="title" maxlength="120" required>
+        <label for="library-type">類型</label>
+        <select id="library-type" name="type">
+          <option value="note">學習筆記</option>
+          <option value="document">技術文件</option>
+        </select>
+        <label for="library-content-input">文字內容</label>
+        <textarea id="library-content-input" name="content" maxlength="20000" rows="6" required></textarea>
+        <label for="library-category">分類（選填）</label>
+        <input id="library-category" name="category" maxlength="40" list="library-categories">
+        <datalist id="library-categories"></datalist>
+        <label for="library-tags">標籤（選填）</label>
+        <input id="library-tags" name="tags" maxlength="382" aria-describedby="library-tags-hint">
+        <p id="library-tags-hint" class="muted">以逗號分隔，最多 12 個。</p>
+        <label for="library-source">來源文字（選填）</label>
+        <textarea id="library-source" name="source" maxlength="500" rows="2"></textarea>
+        <label for="library-url">來源連結（選填）</label>
+        <input id="library-url" name="url" type="url" maxlength="2048" placeholder="https://">
+        <button id="library-save" type="submit" class="button primary">儲存條目</button>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="resource-dialog" class="library-dialog" aria-labelledby="resource-dialog-title">
+    <div class="section-heading">
+      <h2 id="resource-dialog-title" tabindex="-1">資源詳情</h2>
+      <button id="resource-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="resource-dialog-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="resource-dialog-status" class="muted" role="status"></p>
+    <div id="resource-detail" hidden>
+      <button id="resource-edit" type="button" class="button primary">編輯資源</button>
+        <button id="resource-delete" type="button" class="button quiet danger">刪除資源</button>
+      <dl id="resource-meta" class="library-meta"></dl>
+      <a id="resource-reference" target="_blank" rel="noopener" class="button quiet">開啟資源引用</a>
+      <h3 id="resource-preview-title">文字內容</h3>
+      <p id="resource-preview" class="detail-notes"></p>
+    </div>
+    <form id="resource-form" novalidate hidden>
+      <fieldset id="resource-fields" class="warehouse-fields">
+        <label for="resource-name">名稱</label>
+        <input id="resource-name" name="name" maxlength="120" required>
+        <label for="resource-type">類型</label>
+        <select id="resource-type" name="type"></select>
+        <div id="resource-asset-fields" class="warehouse-fields">
+          <label for="resource-url">素材連結</label>
+          <input id="resource-url" name="url" type="url" maxlength="2048" placeholder="https://" required>
+          <label for="resource-description">描述（選填）</label>
+          <textarea id="resource-description" name="description" maxlength="2000" rows="3"></textarea>
+        </div>
+        <div id="resource-text-fields" class="warehouse-fields" hidden>
+          <label for="resource-content">文字內容</label>
+          <textarea id="resource-content" name="content" maxlength="20000" rows="6" required></textarea>
+        </div>
+        <label for="resource-category">資源分類（選填）</label>
+        <input id="resource-category" name="category" maxlength="40" list="resource-categories">
+        <datalist id="resource-categories"></datalist>
+        <label for="resource-source">來源（選填）</label>
+        <textarea id="resource-source" name="source" maxlength="500" rows="2"></textarea>
+        <label for="resource-license">授權（選填）</label>
+        <input id="resource-license" name="license" maxlength="500">
+        <label for="resource-source-version">來源版本（選填）</label>
+        <input id="resource-source-version" name="sourceVersion" maxlength="120">
+        <button type="submit" class="button primary">儲存資源</button>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="handoff-dialog" class="library-dialog" aria-labelledby="handoff-title">
+    <div class="section-heading">
+      <h2 id="handoff-title" tabindex="-1">研究交接</h2>
+      <button id="handoff-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="handoff-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="handoff-status" class="muted" role="status"></p>
+    <div id="handoff-details" hidden>
+      <dl class="library-meta">
+        <dt>研究名稱</dt><dd id="handoff-name"></dd>
+        <dt id="handoff-time-label">交接時間</dt><dd><time id="handoff-time" aria-labelledby="handoff-time-label"></time></dd>
+      </dl>
+      <h3>成果摘要</h3>
+      <p id="handoff-summary" class="detail-notes"></p>
+      <div class="research-transfer-actions">
+        <button id="handoff-confirm" type="button" class="button primary" hidden>確認交接</button>
+        <button id="handoff-production" type="button" class="button primary" hidden>建立製作項目</button>
+        <button id="handoff-source" type="button" class="button quiet" hidden>查看原研究</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="production-dialog" class="library-dialog" aria-labelledby="production-title">
+    <div class="section-heading">
+      <h2 id="production-title" tabindex="-1">製作項目詳情</h2>
+      <button id="production-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="production-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="production-status" class="muted" role="status"></p>
+    <div id="production-detail" hidden>
+      <dl class="library-meta">
+        <dt>名稱</dt><dd id="production-name"></dd>
+        <dt>狀態</dt><dd id="production-state"></dd>
+      </dl>
+      <h3>製作說明</h3>
+      <p id="production-description" class="detail-notes"></p>
+      <h3>Game DNA 參考</h3>
+      <p id="production-reference-name"></p>
+      <div class="research-transfer-actions">
+        <button id="production-edit" type="button" class="button primary">編輯製作項目</button>
+        <button id="production-source" type="button" class="button quiet">查看來源交接</button>
+        <button id="production-open-reference" type="button" class="button quiet" hidden>查看 Game DNA 原研究</button>
+      </div>
+      <section aria-labelledby="production-specification-label">
+        <h3 id="production-specification-label">機制設計規格</h3>
+        <p id="production-specification-name"></p>
+        <button id="production-specification" type="button" class="button quiet">建立規格</button>
+      </section>
+      <section aria-labelledby="production-outcome-label">
+        <h3 id="production-outcome-label">原型與程式成果</h3>
+        <p id="production-outcome-state"></p>
+        <button id="production-outcome" type="button" class="button quiet">新增成果</button>
+      </section>
+      <section aria-labelledby="production-verification-label">
+        <h3 id="production-verification-label">測試及人工驗收紀錄</h3>
+        <p id="production-verification-count"></p>
+        <button id="production-verification" type="button" class="button quiet">查看紀錄</button>
+      </section>
+      <section aria-labelledby="production-versions-label">
+        <h3 id="production-versions-label">作品版本與改良紀錄</h3>
+        <p id="production-versions-count"></p>
+        <button id="production-versions" type="button" class="button quiet">查看版本</button>
+      </section>
+      <section aria-labelledby="production-commission-label">
+        <h3 id="production-commission-label">鐵匠規格委託</h3>
+        <div class="research-transfer-actions">
+          <button id="production-commission" type="button" class="button quiet">委託鐵匠整理規格</button>
+          <button id="production-commission-history" type="button" class="button quiet">查看委託紀錄</button>
+        </div>
+      </section>
+    </div>
+    <form id="production-form" novalidate hidden>
+      <label for="production-input-name">名稱（必填）</label>
+      <input id="production-input-name" name="name" maxlength="120" required>
+      <label for="production-input-description">製作說明（選填）</label>
+      <textarea id="production-input-description" name="description" rows="5" maxlength="4000"></textarea>
+      <div id="production-state-field" hidden>
+        <label for="production-input-status">狀態</label>
+        <select id="production-input-status" name="status">
+          <option value="pending">待製作</option>
+          <option value="in-progress">製作中</option>
+          <option value="completed">已完成</option>
+        </select>
+      </div>
+      <section id="production-reference-field" aria-labelledby="production-reference-label" hidden>
+        <h3 id="production-reference-label">Game DNA 參考（選填）</h3>
+        <p id="production-reference-draft" role="status"></p>
+        <div class="research-transfer-actions">
+          <button id="production-choose-reference" type="button" class="button quiet">選擇 Game DNA 參考</button>
+          <button id="production-remove-reference" type="button" class="button quiet" hidden>移除參考</button>
+        </div>
+      </section>
+      <div class="research-transfer-actions">
+        <button id="production-save" type="submit" class="button primary">確認儲存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="specification-dialog" class="library-dialog" aria-labelledby="specification-title">
+    <div class="section-heading">
+      <h2 id="specification-title" tabindex="-1">機制設計規格</h2>
+      <button id="specification-close" type="button" class="button quiet">返回製作項目</button>
+    </div>
+    <p id="specification-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="specification-status" class="muted" role="status" hidden></p>
+    <div id="specification-detail" hidden>
+      <h3>規格名稱</h3>
+      <p id="specification-name" class="detail-notes"></p>
+      <h3>玩家目標</h3>
+      <p id="specification-goal" class="detail-notes"></p>
+      <h3>核心規則</h3>
+      <p id="specification-rules" class="detail-notes"></p>
+      <h3>待驗證條件</h3>
+      <p id="specification-verification" class="detail-notes"></p>
+      <button id="specification-edit" type="button" class="button primary">編輯規格</button>
+    </div>
+    <form id="specification-form" novalidate hidden>
+      <fieldset id="specification-fields" class="warehouse-fields">
+        <label for="specification-input-name">規格名稱（必填）</label>
+        <input id="specification-input-name" name="name" maxlength="120" required aria-errormessage="specification-error">
+        <label for="specification-input-goal">玩家目標（選填）</label>
+        <textarea id="specification-input-goal" name="goal" rows="2" maxlength="2000" aria-errormessage="specification-error"></textarea>
+        <label for="specification-input-rules">核心規則（必填）</label>
+        <textarea id="specification-input-rules" name="rules" rows="5" maxlength="8000" required aria-errormessage="specification-error"></textarea>
+        <label for="specification-input-verification">待驗證條件（選填）</label>
+        <textarea id="specification-input-verification" name="verification" rows="4" maxlength="4000" aria-errormessage="specification-error"></textarea>
+        <div><button type="submit" class="button primary">儲存規格</button></div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="outcome-dialog" class="library-dialog" aria-labelledby="outcome-title">
+    <div class="section-heading">
+      <h2 id="outcome-title" tabindex="-1">原型與程式成果</h2>
+      <button id="outcome-close" type="button" class="button quiet">返回製作項目</button>
+    </div>
+    <p id="outcome-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="outcome-status" class="muted" role="status" hidden></p>
+    <div id="outcome-detail" hidden>
+      <h3>原型連結</h3>
+      <p id="outcome-prototypeUrl" class="detail-notes"></p>
+      <h3>程式碼連結</h3>
+      <p id="outcome-codeUrl" class="detail-notes"></p>
+      <h3>成果說明</h3>
+      <p id="outcome-notes" class="detail-notes"></p>
+      <div class="research-transfer-actions">
+        <a id="outcome-open-prototypeUrl" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>開啟原型</a>
+        <a id="outcome-open-codeUrl" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>開啟程式碼</a>
+        <button id="outcome-edit" type="button" class="button primary">編輯成果</button>
+      </div>
+    </div>
+    <form id="outcome-form" novalidate hidden>
+      <fieldset id="outcome-fields" class="warehouse-fields" aria-describedby="outcome-hint">
+        <legend id="outcome-hint">至少填寫一項成果</legend>
+        <label for="outcome-input-prototype-url">原型連結</label>
+        <input id="outcome-input-prototype-url" name="prototypeUrl" type="url" maxlength="2048" placeholder="https://" aria-errormessage="outcome-error">
+        <label for="outcome-input-code-url">程式碼連結</label>
+        <input id="outcome-input-code-url" name="codeUrl" type="url" maxlength="2048" placeholder="https://" aria-errormessage="outcome-error">
+        <label for="outcome-input-notes">成果說明</label>
+        <textarea id="outcome-input-notes" name="notes" rows="5" maxlength="4000" aria-errormessage="outcome-error"></textarea>
+        <div><button type="submit" class="button primary">儲存成果</button></div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="verification-dialog" class="library-dialog" aria-labelledby="verification-title">
+    <div class="section-heading">
+      <h2 id="verification-title" tabindex="-1">測試及人工驗收紀錄</h2>
+      <button id="verification-close" type="button" class="button quiet">返回製作項目</button>
+    </div>
+    <p id="verification-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="verification-status" class="muted" role="status" tabindex="-1" hidden></p>
+    <button id="verification-refresh" type="button" class="button quiet" hidden>重新載入項目，保留草稿</button>
+    <button id="verification-add" type="button" class="button primary">新增紀錄</button>
+    <form id="verification-form" novalidate hidden>
+      <fieldset id="verification-fields" class="warehouse-fields">
+        <label for="verification-kind">紀錄類型（必填）</label>
+        <select id="verification-kind" name="kind" required aria-errormessage="verification-error">
+          <option value="">請選擇紀錄類型</option>
+          <option value="technical">技術測試</option>
+          <option value="acceptance">人工驗收</option>
+        </select>
+        <label for="verification-item">驗證項目（必填）</label>
+        <input id="verification-item" name="title" maxlength="120" required aria-errormessage="verification-error">
+        <label for="verification-subject">受測版本或成果（必填）</label>
+        <input id="verification-subject" name="subject" maxlength="200" required aria-errormessage="verification-error">
+        <label for="verification-result">結果（必填）</label>
+        <select id="verification-result" name="result" required aria-errormessage="verification-error">
+          <option value="">請選擇結果</option>
+          <option value="passed">通過</option>
+          <option value="failed">未通過</option>
+          <option value="blocked">受阻</option>
+        </select>
+        <label id="verification-notes-label" for="verification-notes">結果說明（選填）</label>
+        <textarea id="verification-notes" name="notes" rows="4" maxlength="4000" aria-errormessage="verification-error"></textarea>
+        <div class="research-transfer-actions">
+          <button id="verification-save" type="submit" class="button primary">儲存紀錄</button>
+          <button id="verification-cancel" type="button" class="button quiet">取消</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="verification-empty" class="empty" hidden>目前沒有測試及人工驗收紀錄。</p>
+    <ul id="verification-list" class="items"></ul>
+  </dialog>
+
+  <dialog id="versions-dialog" class="library-dialog" aria-labelledby="versions-title">
+    <div class="section-heading">
+      <h2 id="versions-title" tabindex="-1">作品版本與改良紀錄</h2>
+      <button id="versions-close" type="button" class="button quiet">返回製作項目</button>
+    </div>
+    <p id="versions-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="versions-status" class="muted" role="status" tabindex="-1" hidden></p>
+    <button id="versions-refresh" type="button" class="button quiet" hidden>重新載入項目，保留草稿</button>
+    <div id="versions-history">
+      <button id="versions-add" type="button" class="button primary">登錄版本</button>
+      <p id="versions-empty" class="empty">目前沒有作品版本。</p>
+      <ul id="versions-list" class="items"></ul>
+    </div>
+    <div id="versions-detail" hidden>
+      <p><time id="versions-time"></time></p>
+      <h3>改良說明</h3>
+      <p id="versions-notes" class="detail-notes"></p>
+    </div>
+    <section id="versions-outcome" aria-labelledby="versions-outcome-title" hidden>
+      <h3 id="versions-outcome-title">成果預覽</h3>
+      <p id="versions-no-outcome">沒有已儲存的成果。</p>
+      <div id="versions-outcome-values" hidden>
+        <dl class="library-meta">
+          <dt>原型連結</dt><dd id="versions-prototypeUrl"></dd>
+          <dt>程式碼連結</dt><dd id="versions-codeUrl"></dd>
+          <dt>成果說明</dt><dd id="versions-outcome-notes" class="detail-notes"></dd>
+        </dl>
+        <div class="research-transfer-actions">
+          <a id="versions-open-prototypeUrl" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>開啟原型</a>
+          <a id="versions-open-codeUrl" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>開啟程式碼</a>
+        </div>
+      </div>
+    </section>
+    <section id="versions-verification" aria-labelledby="versions-verification-title" hidden>
+      <h3 id="versions-verification-title">關聯紀錄</h3>
+      <p id="versions-verification-info"></p>
+      <details id="versions-verification-detail" hidden>
+        <summary>查看完整說明</summary>
+        <p id="versions-verification-notes" class="detail-notes"></p>
+      </details>
+    </section>
+    <section id="versions-transfer" aria-labelledby="versions-transfer-title" hidden>
+      <h3 id="versions-transfer-title">轉存倉庫</h3>
+      <p id="versions-transfer-empty" class="muted" hidden>此版本目前無可轉存內容。</p>
+      <button id="versions-transfer-open" type="button" class="button quiet" aria-expanded="false"
+        aria-controls="versions-transfer-choices">存入倉庫</button>
+      <div id="versions-transfer-choices" class="research-transfer-actions" role="group" aria-label="選擇轉存內容" hidden></div>
+    </section>
+    <form id="versions-form" novalidate hidden>
+      <fieldset id="versions-fields" class="warehouse-fields">
+        <label for="versions-input-name">版本名稱（必填）</label>
+        <input id="versions-input-name" name="name" maxlength="120" required aria-errormessage="versions-error">
+        <label for="versions-input-notes">改良說明（必填）</label>
+        <textarea id="versions-input-notes" name="notes" rows="4" maxlength="4000" required aria-errormessage="versions-error"></textarea>
+        <label for="versions-input-verification">測試或人工驗收紀錄（選填）</label>
+        <select id="versions-input-verification" name="verificationId"></select>
+        <button id="versions-save" type="submit" class="button primary">確認登錄</button>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="production-commission-dialog" class="library-dialog" aria-labelledby="production-commission-title">
+    <div class="section-heading">
+      <h2 id="production-commission-title" tabindex="-1">鐵匠規格委託</h2>
+      <button id="production-commission-close" type="button" class="button quiet">返回製作項目</button>
+    </div>
+    <p id="production-commission-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="production-commission-status" class="muted" role="status" hidden></p>
+    <button id="production-commission-reload" type="button" class="button quiet" hidden>重新載入預覽</button>
+    <section id="production-commission-input" aria-labelledby="production-commission-input-title" hidden>
+      <h3 id="production-commission-input-title">本次使用的內容</h3>
+      <dl class="library-meta">
+        <dt>製作項目</dt><dd id="production-commission-name"></dd>
+        <dt>Game DNA 參考</dt><dd id="production-commission-reference"></dd>
+      </dl>
+      <h4>製作說明</h4>
+      <p id="production-commission-description" class="detail-notes"></p>
+      <h4>機制設計規格</h4>
+      <p id="production-commission-specification" class="detail-notes"></p>
+    </section>
+    <button id="production-commission-confirm" type="button" class="button primary" hidden>確認送出委託</button>
+    <section id="production-commission-jobs" aria-labelledby="production-commission-jobs-title" hidden>
+      <h3 id="production-commission-jobs-title">委託紀錄</h3>
+      <p id="production-commission-empty" class="empty" hidden>目前沒有相關委託。</p>
+      <ul id="production-commission-list" class="items"></ul>
+    </section>
+    <section id="production-commission-result" aria-labelledby="production-commission-result-title" hidden>
+      <h3 id="production-commission-result-title">委託狀態</h3>
+      <p id="production-commission-job-state" role="status"></p>
+      <p id="production-commission-job-error" class="error" hidden></p>
+      <div id="production-commission-draft" hidden>
+        <h3>模擬規格草案</h3>
+        <p id="production-commission-draft-text" class="detail-notes"></p>
+        <button id="production-commission-use" type="button" class="button primary">帶入規格表單</button>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog id="game-dna-picker" class="library-dialog" aria-labelledby="game-dna-picker-title">
+    <div class="section-heading">
+      <h2 id="game-dna-picker-title">選擇 Game DNA 參考</h2>
+      <button id="game-dna-picker-close" type="button" class="button quiet">取消</button>
+    </div>
+    <label for="game-dna-picker-query">搜尋研究名稱</label>
+    <input id="game-dna-picker-query" type="search" maxlength="120" autofocus>
+    <p id="game-dna-picker-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="game-dna-picker-status" class="empty" role="status"></p>
+    <ul id="game-dna-picker-list" class="items"></ul>
+  </dialog>
+
+  <dialog id="research-dialog" class="library-dialog" aria-labelledby="research-dialog-title">
+    <div class="section-heading">
+      <h2 id="research-dialog-title" tabindex="-1">研究紀錄詳情</h2>
+      <button id="research-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="research-dialog-error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="research-dialog-status" class="muted" role="status"></p>
+    <form id="research-intake" novalidate hidden>
+      <label for="research-intake-index">期末索引</label>
+      <p id="research-intake-format" class="muted">貼上單期的一行索引，格式為「日期｜機制名稱｜核心規則｜取材偏好｜待驗證問題」。</p>
+      <textarea id="research-intake-index" name="index" rows="3" required aria-describedby="research-intake-format"></textarea>
+      <label for="research-intake-body">規格正文（選填）</label>
+      <textarea id="research-intake-body" name="body" rows="5"></textarea>
+      <label for="research-intake-url">來源網址（選填）</label>
+      <textarea id="research-intake-url" name="url" rows="1" placeholder="https://" inputmode="url"></textarea>
+      <button type="submit" class="button primary">預覽研究紀錄</button>
+    </form>
+    <form id="research-lab-intake" novalidate hidden>
+      <label for="research-lab-name">構想名稱（必填）</label>
+      <input id="research-lab-name" name="name" required>
+      <label for="research-lab-mechanism">核心機制（必填）</label>
+      <textarea id="research-lab-mechanism" name="summary" rows="3" required></textarea>
+      <label for="research-lab-batch">批次編號（選填）</label>
+      <input id="research-lab-batch" name="batch" placeholder="YYYY-MM-DD-NN" aria-describedby="research-lab-batch-hint">
+      <p id="research-lab-batch-hint" class="muted">例如 2028-02-29-01。</p>
+      <label for="research-lab-body">構想正文（選填）</label>
+      <textarea id="research-lab-body" name="observations" rows="5"></textarea>
+      <label for="research-lab-url">Notion 來源網址（選填）</label>
+      <textarea id="research-lab-url" name="url" rows="1" placeholder="https://" inputmode="url"></textarea>
+      <button type="submit" class="button primary">預覽研究紀錄</button>
+    </form>
+    <button id="research-back-preview" type="button" class="button quiet" hidden>返回收錄預覽</button>
+    <div id="research-detail" hidden>
+      <button id="research-edit" type="button" class="button primary">編輯研究紀錄</button>
+      <div id="research-transfer-actions" class="research-transfer-actions" hidden>
+        <button id="research-to-library" type="button" class="button quiet">存入圖書館</button>
+        <button id="research-to-warehouse" type="button" class="button quiet">存入倉庫</button>
+        <button id="research-to-forge" type="button" class="button quiet">交接至鐵匠鋪</button>
+      </div>
+      <p id="research-transfer-hint" class="muted" hidden>標為「已整理」後才可存入圖書館、倉庫或交接至鐵匠鋪。</p>
+      <dl id="research-meta" class="library-meta"></dl>
+      <h3>研究問題</h3>
+      <p id="research-detail-question" class="detail-notes"></p>
+      <h3>觀察</h3>
+      <p id="research-detail-observations" class="detail-notes"></p>
+      <h3>成果摘要</h3>
+      <p id="research-detail-summary" class="detail-notes"></p>
+    </div>
+    <form id="research-form" novalidate hidden>
+      <fieldset id="research-fields" class="warehouse-fields">
+        <div id="research-duplicates" hidden>
+          <p role="status" id="research-duplicate-status"></p>
+          <ul id="research-duplicate-list" class="items"></ul>
+        </div>
+        <label for="research-name">主題名稱</label>
+        <input id="research-name" name="name" maxlength="120" required>
+        <label for="research-question">研究問題（選填）</label>
+        <textarea id="research-question" name="question" maxlength="2000" rows="2"></textarea>
+        <div id="research-status-field">
+          <label for="research-status">狀態</label>
+          <select id="research-status" name="status"></select>
+        </div>
+        <label for="research-observations">觀察（選填）</label>
+        <textarea id="research-observations" name="observations" maxlength="20000" rows="4"></textarea>
+        <label id="research-summary-label" for="research-summary">成果摘要（標為已整理時必填）</label>
+        <textarea id="research-summary" name="summary" maxlength="4000" rows="3"></textarea>
+        <label for="research-source">來源說明（選填）</label>
+        <input id="research-source" name="source" maxlength="500">
+        <label for="research-url">來源網址（選填）</label>
+        <input id="research-url" name="url" type="url" maxlength="2048" placeholder="https://">
+        <label for="research-category">分類（選填）</label>
+        <input id="research-category" name="category" maxlength="40" list="research-categories">
+        <datalist id="research-categories"></datalist>
+        <label for="research-tags">標籤（選填）</label>
+        <input id="research-tags" name="tags" maxlength="382" aria-describedby="research-tags-hint">
+        <p id="research-tags-hint" class="muted">以逗號分隔，最多 12 個，每個最多 30 字元。</p>
+        <label class="research-check"><input name="featured" type="checkbox">設為精選</label>
+        <button type="submit" class="button primary">儲存研究紀錄</button>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="warehouse-editor" aria-labelledby="warehouse-editor-title">
+    <div class="section-heading">
+      <h2 id="warehouse-editor-title">新增評價</h2>
+      <button id="warehouse-editor-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="warehouse-editor-error" class="error" role="alert" hidden></p>
+    <form id="warehouse-review-form" novalidate>
+      <fieldset id="warehouse-review-fields" class="warehouse-fields">
+        <label for="warehouse-name">名稱</label>
+        <input id="warehouse-name" maxlength="120" required>
+        <label for="warehouse-category">分類</label>
+        <div class="warehouse-category-field">
+          <select id="warehouse-category" required></select>
+          <button id="warehouse-editor-category" type="button" class="button quiet">新增分類</button>
+        </div>
+        <fieldset id="warehouse-rating-fields" aria-describedby="warehouse-rating-hint">
+          <legend>星等 <span id="warehouse-rating-value" class="gold numeric">— / 5</span></legend>
+          <div id="warehouse-rating-input" class="warehouse-stars warehouse-star-picker"></div>
+          <p id="warehouse-rating-hint" class="muted">選星星左半給半星、右半給整星。使用鍵盤可用方向鍵調整。</p>
+        </fieldset>
+        <label for="warehouse-notes">文字評價 <span class="muted">選填</span></label>
+        <textarea id="warehouse-notes" maxlength="2000" rows="4"></textarea>
+        <button type="submit" class="button primary">儲存評價</button>
+      </fieldset>
+    </form>
+  </dialog>
+  <dialog id="warehouse-categories" aria-labelledby="warehouse-categories-title">
+    <div class="section-heading">
+      <h2 id="warehouse-categories-title">管理分類</h2>
+      <button id="warehouse-categories-close" type="button" class="button quiet">關閉</button>
+    </div>
+    <p id="warehouse-categories-error" class="error" role="alert" hidden></p>
+    <p id="warehouse-categories-feedback" class="green" role="status"></p>
+    <form id="warehouse-category-form">
+      <fieldset id="warehouse-category-fields" class="warehouse-fields">
+        <label for="warehouse-category-name">分類名稱</label>
+        <input id="warehouse-category-name" maxlength="40" required>
+        <button type="submit" class="button primary">新增分類</button>
+      </fieldset>
+    </form>
+    <ul id="warehouse-category-list" class="items"></ul>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="section-heading"><h2 id="editor-title">任務設定</h2><button id="close-editor" type="button" class="button quiet">關閉</button></div>
+      <div id="editor-error" class="error" role="alert" hidden></div>
+      <div id="task-date-field" hidden><label for="task-date">日期</label><input id="task-date" type="date"></div>
+      <label for="name">名稱</label><input id="name" name="name" maxlength="120" required>
+      <label for="notes">備註 <span class="muted">選填</span></label><textarea id="notes" name="notes" maxlength="2000" rows="3"></textarea>
+      <div class="form-grid">
+        <div><label for="importance">重要程度</label><select id="importance" name="importance"><option value="low">低</option><option value="normal" selected>普通</option><option value="high">高</option></select></div>
+        <div><label for="type">任務類型</label><select id="type" name="type"><option value="check">一般勾選</option><option value="quantity">數量型</option></select></div>
+      </div>
+      <div class="form-grid" id="quantity-fields" hidden>
+        <div><label for="target">目標值</label><input id="target" name="target" type="number" min="0.01" max="1000000" step="any"></div>
+        <div><label for="unit">單位</label><input id="unit" name="unit" maxlength="24" placeholder="例如：頁"></div>
+      </div>
+      <fieldset id="recurring-schedule-fields" hidden>
+        <legend>範本重複週期</legend>
+        <label>週期 <select id="recurring-frequency"><option value="daily">每日</option><option value="weekly">每週指定星期</option><option value="monthly">每月指定日期</option></select></label>
+        <div id="recurring-weekdays" hidden class="recurring-weekdays" aria-label="指定星期">
+          <label><input type="checkbox" value="1">一</label><label><input type="checkbox" value="2">二</label><label><input type="checkbox" value="3">三</label>
+          <label><input type="checkbox" value="4">四</label><label><input type="checkbox" value="5">五</label><label><input type="checkbox" value="6">六</label><label><input type="checkbox" value="0">日</label>
+        </div>
+        <label id="recurring-month-day-field" hidden>每月日期 <input id="recurring-month-day" type="number" min="1" max="31" step="1" value="1"></label>
+        <p class="muted">XP 依重要程度：低 5、普通 10、高 20。每月無指定日期時略過。</p>
+      </fieldset>
+      <label class="check-label" id="include-today" hidden><input type="checkbox" id="include-input" name="includeToday" checked> 立即套用至今日</label>
+      <button type="submit" class="button primary">儲存任務</button>
+    </form>
+  </dialog>
+  <dialog id="planner-detail" class="planner-dialog" aria-labelledby="planner-detail-title">
+    <div class="section-heading">
+      <h2 id="planner-detail-title"></h2>
+      <button type="button" class="button quiet" data-close-dialog="planner-detail">關閉</button>
+    </div>
+    <div id="planner-detail-error" class="error" role="alert" hidden></div>
+    <dl id="planner-detail-meta" class="planner-detail-meta"></dl>
+    <h3>詳細內容</h3>
+    <p id="planner-detail-notes" class="detail-notes"></p>
+    <div id="planner-detail-actions" class="planner-actions"></div>
+  </dialog>
+  <dialog id="event-editor" class="planner-dialog" aria-labelledby="event-editor-title">
+    <form id="event-form">
+      <div class="section-heading">
+        <h2 id="event-editor-title">新增活動</h2>
+        <button type="button" class="button quiet" data-close-dialog="event-editor">關閉</button>
+      </div>
+      <div id="event-editor-error" class="error" role="alert" hidden></div>
+      <label for="event-name">活動名稱</label><input id="event-name" name="name" maxlength="120" required>
+      <div class="form-grid">
+        <div><label for="event-date">日期</label><input id="event-date" name="date" type="date" required></div>
+        <div><label for="event-category">類別</label><input id="event-category" name="category" maxlength="40" required></div>
+      </div>
+      <div class="form-grid event-times">
+        <fieldset><legend>開始時間</legend><div class="time-parts">
+          <select id="start-hour" aria-label="開始小時"></select><span aria-hidden="true">:</span>
+          <select id="start-minute" aria-label="開始分鐘"></select>
+        </div></fieldset>
+        <fieldset><legend>結束時間</legend><div class="time-parts">
+          <select id="end-hour" aria-label="結束小時"></select><span aria-hidden="true">:</span>
+          <select id="end-minute" aria-label="結束分鐘"></select>
+        </div></fieldset>
+      </div>
+      <label for="event-notes">詳細內容 <span class="muted">選填</span></label><textarea id="event-notes" name="notes" maxlength="2000" rows="5"></textarea>
+      <button type="submit" class="button primary">儲存活動</button>
+    </form>
+  </dialog>
+</body>
+</html>
