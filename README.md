@@ -2,6 +2,10 @@
 
 > **v0.3.0-rc.35｜2D 與 Agent 為正式展示基準，3D 地圖為未驗收預覽。** [歷次測試範圍](docs/TEST_REPORT.md) · [3D 場景對照](docs/TERRITORY_3D.md)
 
+![個人工作台｜公會圖書館法典介面](docs/Guild-Library-Codex.png)
+
+[查看公會彈窗總覽](docs/Guild-Dialog-Overview.png)
+
 從大廳安排今日任務，在礦山整理研究，把成果交給鐵匠做成原型。需要 AI 協助時，七位角色共用同一套對話介面，各自保留對話、模型偏好與 Skill。
 
 這是一套 **Windows 本機、單人使用**的工作台。任務、行事曆、筆記和專注計時不需要雲端金鑰。
